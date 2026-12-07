@@ -38,7 +38,7 @@ Do not run `ruflo init` in the setup script: it runs outside the repo and writes
 
 ## MCP policy
 
-`.harness/mcp-policy.json` is Ruflo's own policy (policyVersion 2), with `approvedServers: ["ruflo"]`. `RUFLO_MCP_ENFORCE_POLICY=1` in `.claude/settings.json` turns it on: MCP tools that run shell, network or file writes (`terminal_execute`, `http_fetch`, `hooks_fast-apply`, `hooks_codemod`, `github_*`, `browser_*`) are denied. Memory, swarm, hooks and agent tools are not affected. Claude Code's own Bash, Edit and Write tools follow `.claude/settings.json`, not this policy.
+`.harness/mcp-policy.json` is Ruflo's own policy (policyVersion 2), with `approvedServers: ["ruflo"]`. `RUFLO_MCP_ENFORCE_POLICY=1` in `.claude/settings.json` turns it on: MCP tools that run shell or network (`terminal_execute`, `http_fetch`, `github_*`, `browser_*`) are denied. File writes are allowed (`allowFileWrite: true`) so Tier-1 routing can use `hooks_codemod`; this also allows `hooks_fast-apply`, since the policy has no per-tool switch. Memory, swarm, hooks and agent tools are not affected. Claude Code's own Bash, Edit and Write tools follow `.claude/settings.json`, not this policy.
 
 ## Model routing
 

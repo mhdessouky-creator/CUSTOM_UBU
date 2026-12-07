@@ -1,5 +1,5 @@
 {
-  "$comment": "MCP governance for the ruflo MCP server (from the ruflo-core plugin). Copied from ruflo main (.harness/mcp-policy.json, policyVersion 2). Default-deny: shell, network and file-write MCP tools (terminal_execute, http_fetch, hooks_fast-apply, hooks_codemod, github_*, browser_*) are blocked when RUFLO_MCP_ENFORCE_POLICY=1. Claude Code's own Bash/Edit/Write tools are governed separately by .claude/settings.json.",
+  "$comment": "MCP governance for the ruflo MCP server (from the ruflo-core plugin). Copied from ruflo main (.harness/mcp-policy.json, policyVersion 2). Default-deny: shell and network MCP tools (terminal_execute, http_fetch, github_*, browser_*) are blocked when RUFLO_MCP_ENFORCE_POLICY=1. allowFileWrite is true so Tier-1 routing works: it lets hooks_codemod and hooks_fast-apply write project files (the enforcer has no per-tool allow, so both go together). Claude Code's own Bash/Edit/Write tools are governed separately by .claude/settings.json.",
   "schema": 1,
   "policyVersion": 2,
   "harnessId": "claude-code-workshop",
@@ -7,7 +7,7 @@
   "defaultDeny": true,
   "allowShell": false,
   "allowNetwork": false,
-  "allowFileWrite": false,
+  "allowFileWrite": true,
   "requireApprovalForDangerous": true,
   "auditLog": true,
   "toolTimeoutMs": 600000,

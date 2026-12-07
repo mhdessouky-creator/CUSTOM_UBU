@@ -103,8 +103,10 @@ SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
 ## Swarm & Routing
 
 ### Config
-- **Topology**: hierarchical-mesh (anti-drift)
-- **Max Agents**: 15
+- **Topology**: hierarchical (prevents drift via central coordination)
+- **Max Agents**: 8 (smaller team = less drift)
+- **Strategy**: specialized (clear roles, no overlap)
+- **Consensus**: raft (leader maintains authoritative state)
 - **Memory**: hybrid
 - **HNSW**: Enabled
 - **Neural**: Enabled
@@ -115,15 +117,15 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 
 ### Agent Routing
 
-| Task | Agents | Topology |
-|------|--------|----------|
-| Bug Fix | researcher, coder, tester | hierarchical |
-| Feature | architect, coder, tester, reviewer | hierarchical |
-| Refactor | architect, coder, reviewer | hierarchical |
-| Performance | perf-engineer, coder | hierarchical |
-| Security | security-architect, auditor | hierarchical |
-| Memory | memory-specialist, perf-engineer | hierarchical |
-| Docs | researcher, api-docs | mesh |
+| Code | Task | Agents | Topology |
+|------|------|--------|----------|
+| 1 | Bug Fix | coordinator, researcher, coder, tester | hierarchical/specialized |
+| 3 | Feature | coordinator, architect, coder, tester, reviewer | hierarchical/specialized |
+| 5 | Refactor | coordinator, architect, coder, reviewer | hierarchical/specialized |
+| 7 | Performance | coordinator, perf-engineer, coder | hierarchical/specialized |
+| 9 | Security | coordinator, security-architect, auditor | hierarchical/specialized |
+| 11 | Memory | coordinator, memory-specialist, perf-engineer | hierarchical/specialized |
+| 13 | Docs | researcher, api-docs | mesh/balanced |
 
 - Coding swarms: hierarchical, 6-8 agents, specialized roles, short task cycles with a verification gate.
 - Call the MCP coordination tool and spawn the Agent-tool workers in the same message; MCP coordinates, agents do the work.
@@ -140,7 +142,7 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 | 2 | Haiku | Simple tasks, low complexity |
 | 3 | Sonnet/Opus | Architecture, security, complex reasoning |
 
-- Tier 1 is blocked here: `hooks_codemod` writes files from inside the MCP server, and `.harness/mcp-policy.json` sets `allowFileWrite: false`. Make those edits with Claude Code's Edit tool instead.
+- Tier 1 is allowed: `.harness/mcp-policy.json` sets `allowFileWrite: true` so `hooks_codemod` (and `hooks_fast-apply`) can write project files. Shell and network MCP tools stay denied.
 - Agent Booster is a fast-apply merge engine, not the Tier-1 path (ADR-143).
 - Check for `[TASK_MODEL_RECOMMENDATION]` in hook output before spawning agents.
 
@@ -168,7 +170,7 @@ npx @claude-flow/cli@3.84.1 hooks post-task --task-id "[id]" --success true --st
 
 ### MCP Tools (use `ToolSearch("keyword")` to discover)
 
-The server is `ruflo` from the ruflo-core plugin: tool names are `mcp__plugin_ruflo-core_ruflo__<tool>`. Shell, network and file-write tools are denied by `.harness/mcp-policy.json`.
+The server is `ruflo` from the ruflo-core plugin: tool names are `mcp__plugin_ruflo-core_ruflo__<tool>`. Shell and network tools are denied by `.harness/mcp-policy.json`; file-write tools are allowed.
 
 | Category | Key Tools |
 |----------|-----------|

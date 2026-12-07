@@ -188,8 +188,8 @@
       }
     },
     "swarm": {
-      "topology": "hierarchical-mesh",
-      "maxAgents": 15
+      "topology": "hierarchical",
+      "maxAgents": 8
     },
     "memory": {
       "backend": "hybrid",

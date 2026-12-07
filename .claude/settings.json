@@ -94,7 +94,7 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/ruflo-bun.sh\" daemon start",
-            "timeout": 90000
+            "timeout": 120
           }
         ]
       }

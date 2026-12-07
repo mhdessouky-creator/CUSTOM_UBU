@@ -9,6 +9,7 @@
 # Ruflo runtime state (regenerated per session)
 .swarm/*
 !.swarm/model-router-state.json
+!.swarm/ewc-fisher.json
 .claude-flow/metrics/
 .claude-flow/learning/
 .claude/settings.json.bak*

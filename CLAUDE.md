@@ -122,6 +122,11 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 | Refactor | architect, coder, reviewer | hierarchical |
 | Performance | perf-engineer, coder | hierarchical |
 | Security | security-architect, auditor | hierarchical |
+| Memory | memory-specialist, perf-engineer | hierarchical |
+| Docs | researcher, api-docs | mesh |
+
+- Coding swarms: hierarchical, 6-8 agents, specialized roles, short task cycles with a verification gate.
+- Call the MCP coordination tool and spawn the Agent-tool workers in the same message; MCP coordinates, agents do the work.
 
 ### When to Swarm
 - **YES**: 3+ files, new features, cross-module refactoring, API changes, security, performance
@@ -131,9 +136,13 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 
 | Tier | Handler | Use Cases |
 |------|---------|-----------|
-| 1 | Agent Booster (WASM) | Simple transforms — skip LLM, use Edit directly |
+| 1 | Deterministic codemod (`hooks_codemod`) | Structural transforms with no LLM: `var-to-const`, `remove-console`, `add-logging` |
 | 2 | Haiku | Simple tasks, low complexity |
 | 3 | Sonnet/Opus | Architecture, security, complex reasoning |
+
+- Tier 1 is blocked here: `hooks_codemod` writes files from inside the MCP server, and `.harness/mcp-policy.json` sets `allowFileWrite: false`. Make those edits with Claude Code's Edit tool instead.
+- Agent Booster is a fast-apply merge engine, not the Tier-1 path (ADR-143).
+- Check for `[TASK_MODEL_RECOMMENDATION]` in hook output before spawning agents.
 
 - `ruflo hooks model-route --task "..."` picks the tier. Pass it to the Agent tool as the alias `haiku`, `sonnet` or `opus`; Claude Code maps aliases to the current models (Haiku 5.5, Sonnet 5.5, Opus 5.5).
 - Never pass a full model ID taken from Ruflo's output: ruflo 3.84.1 hardcodes older IDs (`claude-sonnet-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`) for its direct-API path (`agent_execute`), which needs `ANTHROPIC_API_KEY` and is not used here.
@@ -158,6 +167,8 @@ npx @claude-flow/cli@3.84.1 hooks post-task --task-id "[id]" --success true --st
 ```
 
 ### MCP Tools (use `ToolSearch("keyword")` to discover)
+
+The server is `ruflo` from the ruflo-core plugin: tool names are `mcp__plugin_ruflo-core_ruflo__<tool>`. Shell, network and file-write tools are denied by `.harness/mcp-policy.json`.
 
 | Category | Key Tools |
 |----------|-----------|

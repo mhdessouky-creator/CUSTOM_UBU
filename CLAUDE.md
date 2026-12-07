@@ -140,6 +140,11 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 
 ## Memory & Learning
 
+### Persistence across cloud sessions
+- Memory lives in `.swarm/` (gitignored). `scripts/memory-sync.sh` keeps it in `.claude-flow/memory/ruflo-memory.json`: imported at SessionStart, exported by the Stop hook.
+- When `.claude-flow/memory/ruflo-memory.json` has changed, commit and push it with the rest of the work. Uncommitted memory is lost when the session ends.
+- Never store secrets in memory: the file is committed (ruflo-rag-memory also refuses them).
+
 ### Before Any Task
 ```bash
 npx @claude-flow/cli@3.84.1 memory search --query "[task keywords]" --namespace patterns

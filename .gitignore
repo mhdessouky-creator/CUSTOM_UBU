@@ -19,3 +19,4 @@ node_modules/
 .claude-flow/daemon*.marker
 .claude-flow/policy/
 .claude-flow/rag-mod/
+.claude-flow/system/

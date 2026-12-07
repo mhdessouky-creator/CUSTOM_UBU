@@ -49,7 +49,9 @@ Do not run `ruflo init` in the setup script: it runs outside the repo and writes
 `ruflo-rag-memory` gives semantic store/search/recall over AgentDB (`/recall`, `/memory-search`, `/memory-bridge`) and refuses to store secrets.
 
 - **Embeddings** come with the global `ruflo@3.84.1` install: local ONNX model `Xenova/all-MiniLM-L6-v2`, 384 dimensions. No extra package.
-- **Storage** is `.swarm/` (AgentDB SQLite), gitignored. A cloud session starts on a fresh machine, so memory does not carry over between sessions.
+- **Storage** is `.swarm/` (AgentDB SQLite), gitignored: binary database files and WAL files change on every read and do not merge.
+- **Across sessions**, `scripts/memory-sync.sh` carries memory through `.claude-flow/memory/ruflo-memory.json`, which is committed. The SessionStart hook imports it (merge, skips duplicates; embeddings are rebuilt on import), and the Stop hook exports it. The file only changes when memory content changes. Commit and push it, or it is lost with the session.
+- **Ruflo skill** (`npx skills add ruvnet/ruflo --skill ruflo`) is not installed: it copies the whole Ruflo repo (193 MB) and its `SKILL.md` (v3.31.0) points to `mcp__claude-flow__*` tools and `ruflo init`, which do not match this setup. `CLAUDE.md` covers the same ground.
 
 ## Not included
 

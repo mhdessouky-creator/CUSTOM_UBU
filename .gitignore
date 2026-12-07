@@ -17,3 +17,4 @@ node_modules/
 .claude-flow/daemon-state.json
 .claude-flow/daemon.lock
 .claude-flow/daemon*.marker
+.claude-flow/policy/

@@ -112,7 +112,7 @@ SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
 - **Neural**: Enabled
 
 ```bash
-npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --strategy specialized
+ruflo swarm init --topology hierarchical --max-agents 8 --strategy specialized
 ```
 
 ### Agent Routing
@@ -144,7 +144,8 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 
 - Tier 1 is allowed: `.harness/mcp-policy.json` sets `allowFileWrite: true` so `hooks_codemod` (and `hooks_fast-apply`) can write project files. Shell and network MCP tools stay denied.
 - Agent Booster is a fast-apply merge engine, not the Tier-1 path (ADR-143).
-- Check for `[TASK_MODEL_RECOMMENDATION]` in hook output before spawning agents.
+- Before spawning an agent for a non-trivial task, get a tier with `hooks_model-route` (or the `/ruflo-intelligence:intelligence-route` skill) and pass that `model` to the Agent tool.
+- After the task, record the result with `hooks_model-outcome` (`success`, `failure` or `escalated`). The router learns only from these calls.
 
 - `ruflo hooks model-route --task "..."` picks the tier. Pass it to the Agent tool as the alias `haiku`, `sonnet` or `opus`; Claude Code maps aliases to the current models (Haiku 5.5, Sonnet 5.5, Opus 5.5).
 - Never pass a full model ID taken from Ruflo's output: ruflo 3.84.1 hardcodes older IDs (`claude-sonnet-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`) for its direct-API path (`agent_execute`), which needs `ANTHROPIC_API_KEY` and is not used here.
@@ -158,14 +159,14 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 
 ### Before Any Task
 ```bash
-npx @claude-flow/cli@3.84.1 memory search --query "[task keywords]" --namespace patterns
-npx @claude-flow/cli@3.84.1 hooks route --task "[task description]"
+ruflo memory search --query "[task keywords]" --namespace patterns
+ruflo hooks route --task "[task description]"
 ```
 
 ### After Success
 ```bash
-npx @claude-flow/cli@3.84.1 memory store --namespace patterns --key "[name]" --value "[what worked]"
-npx @claude-flow/cli@3.84.1 hooks post-task --task-id "[id]" --success true --store-results true
+ruflo memory store --namespace patterns --key "[name]" --value "[what worked]"
+ruflo hooks post-task --task-id "[id]" --success true --store-results true
 ```
 
 ### MCP Tools (use `ToolSearch("keyword")` to discover)
@@ -193,7 +194,7 @@ The server is `ruflo` from the ruflo-core plugin: tool names are `mcp__plugin_ru
 | `document` | After API changes |
 
 ```bash
-npx @claude-flow/cli@3.84.1 hooks worker dispatch --trigger audit
+ruflo hooks worker dispatch --trigger audit
 ```
 
 ## Agents
@@ -219,42 +220,23 @@ npm run build && npm test
 ## CLI Quick Reference
 
 ```bash
-npx @claude-flow/cli@3.84.1 init --wizard           # Setup
-npx @claude-flow/cli@3.84.1 swarm init --v3-mode     # Start swarm
-npx @claude-flow/cli@3.84.1 memory search --query "" # Vector search
-npx @claude-flow/cli@3.84.1 hooks route --task ""    # Route to agent
-npx @claude-flow/cli@3.84.1 doctor --fix             # Diagnostics
-npx @claude-flow/cli@3.84.1 security scan            # Security scan
-npx @claude-flow/cli@3.84.1 performance benchmark    # Benchmarks
+ruflo init --wizard           # Setup
+ruflo swarm init --v3-mode     # Start swarm
+ruflo memory search --query "" # Vector search
+ruflo hooks route --task ""    # Route to agent
+ruflo doctor --fix             # Diagnostics
+ruflo security scan            # Security scan
+ruflo performance benchmark    # Benchmarks
 ```
 
 26 commands, 140+ subcommands. Use `--help` on any command for details.
 
-## Phone (RuFlo / Orca app)
+## Setup (Claude Code cloud sessions)
 
-The RuFlo phone app and the Orca phone app can pair with this computer over LAN or Tailscale, end-to-end encrypted. It is opt-in: nothing is installed until you run setup.
-
-```bash
-npx @claude-flow/cli@3.84.1 phone setup                  # install the phone host (opt-in)
-npx @claude-flow/cli@3.84.1 phone daemon start [--full]  # run the host in the background
-npx @claude-flow/cli@3.84.1 phone pair [--full]          # pair a phone
-npx @claude-flow/cli@3.84.1 phone devices                # list phones; phone revoke <deviceId> removes one
-```
-
-- The MCP tools `phone_status`, `phone_setup`, `phone_daemon`, `phone_pair`, `phone_devices` and `phone_revoke` do the same and can pair phones, including with full access when the daemon runs with `--full`.
-- Pairing codes, QR codes and pairing links are credentials: never echo, log or paste them. `phone_pair` shows the QR in a window or a file, never in its output.
-- Full access means the phone can run any command on this computer as you. Revoke phones you no longer use.
-
-## Setup
-
-```bash
-claude mcp add claude-flow -- npx -y ruflo@3.84.1 mcp start
-npx ruflo@3.84.1 doctor --fix
-```
-
-> The background `daemon` is optional. It runs interval workers that each spawn
-> a headless `claude` session, so it consumes tokens continuously. Start it only
-> if you want those sweeps: `npx ruflo@3.84.1 daemon start` (self-stops after 12h
-> by default; `--ttl 0` to disable, `daemon status --all` to audit running daemons).
+- The environment setup script runs `npm install -g --no-audit --no-fund ruflo@3.84.1`, so `ruflo` is on PATH pinned to 3.84.1.
+- Plugins install from `enabledPlugins` in `.claude/settings.json`. The MCP server `ruflo` comes from ruflo-core: do NOT run `claude mcp add`, it would start a second server.
+- Hooks, memory import/export and learned state (`.swarm/model-router-state.json`, `.swarm/ewc-fisher.json`, `.claude-flow/neural/`) need no manual step. Commit and push them when they change.
+- The daemon auto-starts with AI workers off, so it spends no tokens. It stops after 30 minutes idle.
+- Diagnostics: `ruflo doctor`.
 
 **Agent tool** handles execution (agents, files, code, git). **MCP tools** handle coordination (swarm, memory, hooks). **CLI** is the same via Bash.

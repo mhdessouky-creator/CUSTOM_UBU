@@ -1,0 +1,34 @@
+{
+  "$comment": "MCP governance for the ruflo MCP server (from the ruflo-core plugin). Copied from ruflo main (.harness/mcp-policy.json, policyVersion 2). Default-deny: shell, network and file-write MCP tools (terminal_execute, http_fetch, hooks_fast-apply, hooks_codemod, github_*, browser_*) are blocked when RUFLO_MCP_ENFORCE_POLICY=1. Claude Code's own Bash/Edit/Write tools are governed separately by .claude/settings.json.",
+  "schema": 1,
+  "policyVersion": 2,
+  "harnessId": "claude-code-workshop",
+  "rationale": "ADR-022 default-deny posture. Most of the claude-flow MCP server's tools are pure-data operations (read/write via AgentDB, route via embeddings, dispatch via hooks); a small, named, independently-traced subset (terminal_execute, http_fetch, hooks_fast-apply, hooks_codemod, the 5 github_* tools since 2026-12-01, and 28 browser_* tools since 2026-12-02) performs shell/network/file-write directly inside this server's own tool surface and is exactly what allowShell/allowNetwork/allowFileWrite below govern — not the native-Claude-Code Bash/Write/Edit/WebFetch layer, which remains a separate, independently configured permission system.",
+  "defaultDeny": true,
+  "allowShell": false,
+  "allowNetwork": false,
+  "allowFileWrite": false,
+  "requireApprovalForDangerous": true,
+  "auditLog": true,
+  "toolTimeoutMs": 600000,
+  "maxToolCallsPerTurn": 200,
+  "$comment_maxToolCallsPerTurn": "Despite the field name, this is a wall-clock rate limit (at most this many calls per rolling turnWindowMs), not a literal per-conversational-turn counter -- MCP has no protocol-level 'turn' concept to count against. Treat and document this as rate limiting to policy consumers.",
+  "turnWindowMs": 60000,
+  "dangerousPatterns": [
+    "Bash\\(rm\\b",
+    "Bash\\(sudo\\b",
+    "Bash\\(chmod\\s+777\\b",
+    "Bash\\(curl.+\\|\\s*(sh|bash)\\b",
+    "Bash\\(wget.+\\|\\s*(sh|bash)\\b",
+    "Bash\\(ssh\\b",
+    "Bash\\(git\\s+push.*--force\\b",
+    "Bash\\(npm\\s+publish\\b"
+  ],
+  "approvedServers": [
+    "ruflo"
+  ],
+  "references": {
+    "adr": "v3/docs/adr/ADR-150-metaharness-integration-surfaces.md",
+    "constraint": "Ruflo remains operational if every MetaHarness package is removed."
+  }
+}

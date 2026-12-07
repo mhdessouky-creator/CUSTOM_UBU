@@ -137,7 +137,8 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_FLOW_V3_ENABLED": "true",
-    "CLAUDE_FLOW_HOOKS_ENABLED": "true"
+    "CLAUDE_FLOW_HOOKS_ENABLED": "true",
+    "RUFLO_MCP_ENFORCE_POLICY": "1"
   },
   "claudeFlow": {
     "version": "3.0.0",
@@ -148,8 +149,9 @@
       "shell": "bash"
     },
     "modelPreferences": {
-      "default": "claude-sonnet-5",
-      "routing": "claude-haiku-4-5-20251001"
+      "default": "sonnet",
+      "routing": "haiku",
+      "complex": "opus"
     },
     "agentTeams": {
       "enabled": true,
@@ -243,9 +245,6 @@
       "threatModel": true
     }
   },
-  "enabledMcpjsonServers": [
-    "claude-flow"
-  ],
   "extraKnownMarketplaces": {
     "ruflo": {
       "source": {
@@ -255,6 +254,10 @@
     }
   },
   "enabledPlugins": {
+    "ruflo-core@ruflo": true,
+    "ruflo-swarm@ruflo": true,
+    "ruflo-mods@ruflo": true,
+    "ruflo-agentdb@ruflo": true,
     "ruflo-console@ruflo": true
   }
 }

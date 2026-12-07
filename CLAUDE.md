@@ -135,6 +135,9 @@ npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents 8 --
 | 2 | Haiku | Simple tasks, low complexity |
 | 3 | Sonnet/Opus | Architecture, security, complex reasoning |
 
+- `ruflo hooks model-route --task "..."` picks the tier. Pass it to the Agent tool as the alias `haiku`, `sonnet` or `opus`; Claude Code maps aliases to the current models (Haiku 5.5, Sonnet 5.5, Opus 5.5).
+- Never pass a full model ID taken from Ruflo's output: ruflo 3.84.1 hardcodes older IDs (`claude-sonnet-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`) for its direct-API path (`agent_execute`), which needs `ANTHROPIC_API_KEY` and is not used here.
+
 ## Memory & Learning
 
 ### Before Any Task

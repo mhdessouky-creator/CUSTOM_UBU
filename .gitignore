@@ -1,0 +1,13 @@
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# Ruflo runtime state (regenerated per session)
+.swarm/
+.claude-flow/metrics/
+.claude-flow/learning/
+.claude/settings.json.bak*

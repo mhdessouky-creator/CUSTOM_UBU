@@ -11,3 +11,9 @@
 .claude-flow/metrics/
 .claude-flow/learning/
 .claude/settings.json.bak*
+node_modules/
+.claude-flow/models/
+.claude-flow/daemon.pid
+.claude-flow/daemon-state.json
+.claude-flow/daemon.lock
+.claude-flow/daemon*.marker

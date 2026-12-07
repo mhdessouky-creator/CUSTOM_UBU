@@ -52,6 +52,11 @@
             "type": "command",
             "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/scripts/memory-sync.sh\" import",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/scripts/session-context.sh\"",
+            "timeout": 15
           }
         ],
         "matcher": "startup|resume"
@@ -178,7 +183,8 @@
     "CLAUDE_FLOW_HOOKS_ENABLED": "true",
     "RUFLO_MCP_ENFORCE_POLICY": "1",
     "CLAUDE_FLOW_MCP_TOOLS": "agentdb,hooks,embeddings,memory,neural,transfer,ruvllm,swarm,guidance,task,aidefence,claims,agent,hive-mind,mission,metaharness,system,policy,session",
-    "CLAUDE_FLOW_MAX_UNCERTAINTY": "0.7"
+    "CLAUDE_FLOW_MAX_UNCERTAINTY": "0.7",
+    "CLAUDE_CODE_ENABLE_FUNCTION_HOOKS": "1"
   },
   "claudeFlow": {
     "version": "3.84.1",
@@ -301,6 +307,15 @@
     "ruflo-console@ruflo": true,
     "ruflo-rag-memory@ruflo": true,
     "ruflo-knowledge-graph@ruflo": true,
-    "ruflo-intelligence@ruflo": true
+    "ruflo-intelligence@ruflo": true,
+    "ruflo-protector@ruflo": true
+  },
+  "pluginConfigs": {
+    "ruflo-console@ruflo": {
+      "options": {
+        "cli": "ruflo",
+        "panel": "auto"
+      }
+    }
   }
 }

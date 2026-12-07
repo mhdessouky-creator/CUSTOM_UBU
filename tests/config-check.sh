@@ -12,6 +12,10 @@ check "claudeFlow.version" "$(jq -r '.claudeFlow.version' "$S")" 3.84.1
 check "SessionStart matcher" "$(jq -r '[.hooks.SessionStart[].matcher]|unique|join(",")' "$S")" "startup|resume"
 check "env CLAUDE_FLOW_MCP_TOOLS set" "$(jq -r '.env.CLAUDE_FLOW_MCP_TOOLS|type' "$S")" string
 check "env CLAUDE_FLOW_MAX_UNCERTAINTY set" "$(jq -r '.env.CLAUDE_FLOW_MAX_UNCERTAINTY|type' "$S")" string
+check "env CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1" "$(jq -r ".env.CLAUDE_CODE_ENABLE_FUNCTION_HOOKS" "$S")" 1
+check "console uses global ruflo" "$(jq -r ".pluginConfigs[\"ruflo-console@ruflo\"].options.cli" "$S")" ruflo
+check "session-context hook wired" "$(jq "[.hooks.SessionStart[].hooks[].command|select(test(\"session-context.sh\"))]|length" "$S")" 1
+check "session-context runs" "$(sh scripts/session-context.sh 2>/dev/null | grep -c "END RUFLO SESSION CONTEXT")" 1
 check "no wildcard MCP allow" "$(jq '[.permissions.allow[]|select(test("^mcp__.*\\*$"))]|length' "$S")" 0
 check "no stale claude-flow refs" "$(grep -rlE 'npx (-y )?claude-flow|mcp__claude-flow__' .claude/agents .claude/commands .claude/skills "$S" CLAUDE.md 2>/dev/null | wc -l | tr -d ' ')" 0
 # Every ruflo-core MCP tool name and every `ruflo <cmd>` must exist in the installed ruflo.

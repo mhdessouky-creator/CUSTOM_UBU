@@ -253,6 +253,8 @@ Enabled in `.claude/settings.json` → `enabledPlugins` (marketplace `ruflo` = g
 - The MCP server `ruflo` comes from the ruflo-core plugin (`mcp__plugin_ruflo-core_ruflo__*`): do NOT run `claude mcp add`, it would start a second server.
 - Memory lives in `.swarm/`; `scripts/memory-sync.sh` imports it at SessionStart and exports it to `.claude-flow/memory/ruflo-memory.json` at Stop. Commit and push that file and the learned state (`.swarm/model-router-state.json`, `.swarm/ewc-fisher.json`, `.claude-flow/neural/`) when they change; never store secrets in memory.
 - `.harness/mcp-policy.json` denies shell and network MCP tools and allows file-write tools.
+- The setup script also adds the `ruflo` marketplace and installs every plugin in `enabledPlugins` at user scope, before Claude starts.
+- At SessionStart, `scripts/session-context.sh` prints the environment, paths, detected plugins (OK / MISSING), tools and console into context. The upstream `ruflo` skill is in `.claude/skills/ruflo/SKILL.md`.
 - Config gate: `sh tests/config-check.sh` must exit 0. Diagnostics: `ruflo doctor`.
 
 > The background `daemon` is optional. It runs interval workers that each spawn

@@ -83,3 +83,45 @@ shellcheck exit=0   (no findings; 2 SC2016 suppressions on the embedded JavaScri
 - The `context` phase in a real run. It was skipped as instructed and only exercised in the dry run.
 - `BOOTSTRAP_INSTALL_REMOTE=1`.
 - A `claude -p` probe to confirm that the 27 plugins load in the trusted copy. Load-after-trust is V2L's evidence, not re-run here.
+
+## Revision R1 (fixes V3S D1 and D2)
+
+Scratch: `R=/tmp/claude-0/s/793831093468/scratchpad/ruflo-run/t3s-r1`, with `HOME=$R/home`, `BUN_INSTALL=$R/bun` and `BOOTSTRAP_SKIP_REINSTALL=1`. The project was copied again after the integrator's change, so there is now 1 directory marketplace and 29 plugins, all `@ruflo-local`. Logs are in `$R/*.log`. The script is 538 lines; the help text is most of the growth.
+
+### Changes
+
+- **D1:** `usage()` now uses `awk`. It prints the title and the whole block between the 2nd and 3rd `# ====` rules.
+- **D2, name validation:** this is done in the discovery node program, with values passed through `process.argv`.
+  - Marketplace keys, MCP server names (from project, plugin and user scope) and bare `RUFLO_PLUGINS` entries must match `^[A-Za-z0-9][A-Za-z0-9._-]*$`.
+  - `enabledPlugins` keys must split into exactly two such parts at `@`.
+  - A marketplace location must have no control characters and must not start with `-`.
+- **D2, rejections:** invalid names produce `REJECT` rows. They are counted, listed in the summary, and fail the plugins phase.
+- **D2, defence in depth:** `row()` replaces control characters in every field.
+- **Other hardening:**
+  - `install_remote` matches with `grep -qF --`.
+  - The fallback command is quoted with `printf %q`.
+  - The script runs no jq or python, and no value is interpolated into code.
+
+### Results
+
+| Check | Result |
+|---|---|
+| `shellcheck` 0.11.0 | exit 0, no findings (`$R/lint.log`) |
+| `bash -n` | exit 0 |
+| `--help` | exit 0, 42 lines covering phases, usage, all env vars including `BOOTSTRAP_TRUST_PROJECT`, and exit codes (`$R/help.log`). An unknown option exits 2. |
+| `--dry-run --project $R/proj` | exit 0. Output: `read: 1 marketplaces, 29 plugins, 3 MCP servers`, `ruflo-local validates`, `29 plugins found`, `0 remote`, MCP `provided by plugin ruflo-core:ruflo, project .mcp.json:claude-flow`, untrusted. Fallback: `claude --plugin-dir ./.plugins` (`$R/dryrun.log`) |
+| Crafted keys (`$R/crafted`, `--dry-run --only mcp,plugins`) | exit 1, 5 rejections, nothing forged (`$R/crafted.log`) |
+
+The crafted-key run rejected these five names:
+
+```
+! rejected invalid name: marketplace name "evil\nMKT\tfake\tdirectory\t/\tok"
+! rejected invalid name: marketplace remote-x location "--malicious-option"
+! rejected invalid name: enabledPlugins key "x@fx\nPLUG\tforged@evil\tenabled\tfound\nMCP\tproject .mcp.json\truflo\t{}"
+! rejected invalid name: enabledPlugins key "a@b@c"
+! rejected invalid name: MCP server name (project .mcp.json) "ruflo\nMCP\tplugin x\truflo"
+· no project or plugin ruflo server found          <- forged MCP rows no longer suppress registration
+✗ plugins    1 found, 0 missing, 0 remote, 5 rejected
+```
+
+`forged@evil` and the fake `fake` marketplace appear only inside the quoted rejection text. They are not listed as plugins or marketplaces.

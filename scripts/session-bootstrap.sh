@@ -77,6 +77,7 @@ DISCOVERED=0
 declare -a MKTS=()      # name  type  location  state
 declare -a PLUGS=()     # name@marketplace  origin  status
 declare -a MCPS=()      # source  server  config-json
+declare -a REJECTS=()   # names that failed validation
 MCP_DECISION="not evaluated"
 TRUST_STATE="not evaluated"
 
@@ -122,7 +123,9 @@ on_error() { fail "unexpected error at line $1 (see $BOOTSTRAP_LOG)"; }
 trap 'on_error $LINENO' ERR
 
 # ---- Arguments -------------------------------------------------------------
-usage() { sed -n '3,/^# ====/p' "${BASH_SOURCE[0]}" | sed '$d; s/^# \{0,1\}//'; }
+# Help = the header comment: the title (line 3) and everything between the
+# second and third "# ====" rules.
+usage() { awk '/^# ====/ { n++; next } n == 1 || n == 2 { sub(/^# ?/, ""); print } n > 2 { exit }' "${BASH_SOURCE[0]}"; }
 
 parse_args() {
   while (( $# )); do
@@ -187,21 +190,29 @@ readonly DISCOVER_JS='
 const fs=require("fs"),path=require("path");
 const [root,extra]=process.argv.slice(1);
 const rd=f=>{try{return JSON.parse(fs.readFileSync(f,"utf8"))}catch(e){return e.code==="ENOENT"?null:{__err:e.message}}};
-const rows=[],row=(...a)=>rows.push(a.join("\t"));
+// Names from project JSON must match NAME; anything else is rejected (no forged rows).
+const NAME=/^[A-Za-z0-9][A-Za-z0-9._-]*$/, ok=n=>typeof n==="string"&&NAME.test(n);
+const okKey=k=>{const p=k.split("@");return p.length===2&&ok(p[0])&&ok(p[1]);};
+const rows=[],row=(...a)=>rows.push(a.map(x=>String(x).replace(/[\x00-\x1f\x7f]/g,"?")).join("\t"));
+const reject=(what,v)=>row("REJECT",what+" "+JSON.stringify(String(v)).slice(0,100));
+const mcp=(src,sn,c)=>ok(sn)?row("MCP",src,sn,JSON.stringify(c)):reject("MCP server name ("+src+")",sn);
 const s=rd(path.join(root,".claude/settings.json"));
 if(!s) row("NOTE","no .claude/settings.json"); else if(s.__err) row("NOTE","settings.json unreadable: "+s.__err);
 const S=s&&!s.__err?s:{}, mk={};
 for(const [n,v] of Object.entries(S.extraKnownMarketplaces||{})){
-  const src=(v&&v.source)||{}, t=src.source||"unknown";
+  if(!ok(n)){reject("marketplace name",n);continue;}
+  const src=(v&&v.source)||{}, t=src.source||"unknown", loc=src.repo||src.url||src.path||"";
+  if(/[\x00-\x1f\x7f]/.test(loc)||!/^[A-Za-z0-9.\/~]/.test(loc)){reject("marketplace "+n+" location",loc);continue;}
   if(t==="directory"){
     const abs=path.resolve(root,src.path||""), m=rd(path.join(abs,".claude-plugin/marketplace.json"));
     mk[n]={t,abs,m:m&&!m.__err?m:null};
     row("MKT",n,t,abs,m?(m.__err?"bad-manifest":"ok"):"no-manifest");
-  } else { mk[n]={t}; row("MKT",n,t,src.repo||src.url||src.path||"?","remote"); }
+  } else { mk[n]={t}; row("MKT",n,ok(t)?t:"unknown",loc,"remote"); }
 }
 const want=new Map();
-for(const [k,v] of Object.entries(S.enabledPlugins||{})) if(v===true) want.set(k,"enabled");
+for(const [k,v] of Object.entries(S.enabledPlugins||{})) if(v===true){ if(okKey(k)) want.set(k,"enabled"); else reject("enabledPlugins key",k); }
 for(const k of (extra||"").split(/[\s,]+/).filter(Boolean)){
+  if(!(ok(k)||okKey(k))){reject("RUFLO_PLUGINS entry",k);continue;}
   const d=Object.keys(mk).find(n=>mk[n].m&&(mk[n].m.plugins||[]).some(e=>e.name===k));
   const key=k.includes("@")?k:k+"@"+(d||"?"); if(!want.has(key)) want.set(key,"extra");
 }
@@ -218,15 +229,15 @@ for(const [k,origin] of want){
     if(!e) st="missing (not in marketplace.json)";
     else if(!fs.existsSync(path.join(pd,".claude-plugin/plugin.json"))) st="missing (no plugin.json)";
     else { st="found"; local.add(name); const mc=rd(path.join(pd,".mcp.json")), sv=mc&&!mc.__err?(mc.mcpServers||mc):{};
-      for(const sn of Object.keys(sv)) row("MCP","plugin "+name,sn,JSON.stringify(sv[sn])); } }
+      for(const sn of Object.keys(sv)) mcp("plugin "+name,sn,sv[sn]); } }
   res.push([k,origin,st,name]);
 }
 for(const [k,origin,st,name] of res)
   row("PLUG",k,origin,st==="remote"&&local.has(name)?"remote (same name enabled locally: not installed)":st);
 const pm=rd(path.join(root,".mcp.json"));
-if(pm&&!pm.__err) for(const [sn,c] of Object.entries(pm.mcpServers||{})) row("MCP","project .mcp.json",sn,JSON.stringify(c));
+if(pm&&!pm.__err) for(const [sn,c] of Object.entries(pm.mcpServers||{})) mcp("project .mcp.json",sn,c);
 const u=rd(path.join(process.env.HOME||"",".claude.json"));
-if(u&&!u.__err) for(const [sn,c] of Object.entries(u.mcpServers||{})) row("MCP","user scope",sn,JSON.stringify(c));
+if(u&&!u.__err) for(const [sn,c] of Object.entries(u.mcpServers||{})) mcp("user scope",sn,c);
 console.log(rows.join("\n"));
 '
 
@@ -242,6 +253,7 @@ discover_project() {
       PLUG) PLUGS+=("$a"$'\t'"$b"$'\t'"$c") ;;
       MCP)  MCPS+=("$a"$'\t'"$b"$'\t'"$c") ;;
       NOTE) warn "$a" ;;
+      REJECT) REJECTS+=("$a"); warn "rejected invalid name: $a" ;;
     esac
   done <<<"$out"
 }
@@ -346,7 +358,7 @@ phase_mcp() {
 # ---- Phase 3 — Plugins (as declared in .claude/settings.json) --------------
 install_remote() {
   local mkt="$1" loc="$2" entry key st
-  if claude plugin marketplace list --json 2>/dev/null | grep -q "\"$mkt\""; then
+  if claude plugin marketplace list --json 2>/dev/null | grep -qF -- "\"$mkt\""; then
     ok "remote marketplace '$mkt' present"
   elif ! run_retry claude plugin marketplace add "$loc"; then
     fail "could not add marketplace $loc"; return 1
@@ -354,7 +366,7 @@ install_remote() {
   for entry in "${PLUGS[@]}"; do
     IFS=$'\t' read -r key _ st <<<"$entry"
     [[ "$key" == *"@$mkt" && "$st" == "remote" ]] || continue
-    if claude plugin list --json 2>/dev/null | grep -q "\"$key\""; then ok "$key already installed"
+    if claude plugin list --json 2>/dev/null | grep -qF -- "\"$key\""; then ok "$key already installed"
     elif run_retry claude plugin install --scope user "$key"; then ok "$key installed"
     else fail "$key install failed"; return 1
     fi
@@ -364,6 +376,7 @@ install_remote() {
 phase_plugins() {
   phase_header 3 "Plugins — from .claude/settings.json"
   if ! discover_project; then warn "no project; skipped"; record plugins skip "no project"; return 0; fi
+  if (( ${#REJECTS[@]} )); then fail "${#REJECTS[@]} invalid names in project JSON were ignored"; fi
   if (( ${#MKTS[@]} == 0 && ${#PLUGS[@]} == 0 )); then
     info "project declares no marketplaces or plugins"; record plugins ok "none declared"; return 0
   fi
@@ -392,8 +405,8 @@ phase_plugins() {
     esac
   done
   ok "$found plugins found in directory marketplaces"
-  if (( missing )); then failed=1; fi
-  if (( failed )); then record plugins fail "$found found, $missing missing, $remote remote"; return 1; fi
+  if (( missing || ${#REJECTS[@]} )); then failed=1; fi
+  if (( failed )); then record plugins fail "$found found, $missing missing, $remote remote, ${#REJECTS[@]} rejected"; return 1; fi
   record plugins ok "$found found, $remote remote"
 }
 
@@ -478,8 +491,9 @@ phase_verify() {
     for entry in "${MKTS[@]}"; do
       IFS=$'\t' read -r name type loc state <<<"$entry"
       say "    $name  $type  $loc  ($state)"
-      [[ "$type" == "directory" ]] && dirs+=" --plugin-dir ./${loc#"$PROJECT_ROOT"/}"
+      [[ "$type" == "directory" ]] && dirs+=" --plugin-dir $(printf '%q' "./${loc#"$PROJECT_ROOT"/}")"
     done
+    for entry in "${REJECTS[@]}"; do say "  Rejected: $entry"; done
     say "  Plugins (${#PLUGS[@]}):"
     for entry in "${PLUGS[@]}"; do
       IFS=$'\t' read -r key origin st <<<"$entry"
@@ -487,7 +501,7 @@ phase_verify() {
     done
     say "  MCP:   $MCP_DECISION"
     say "  Trust: $PROJECT_ROOT -> $TRUST_STATE"
-    [[ -n "$dirs" ]] && say "  Fallback without trust:  cd $PROJECT_ROOT && claude$dirs"
+    [[ -n "$dirs" ]] && say "  Fallback without trust:  cd $(printf '%q' "$PROJECT_ROOT") && claude$dirs"
     say ""
   fi
   local phase status message mark

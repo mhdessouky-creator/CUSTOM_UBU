@@ -1,0 +1,14 @@
+url: https://github.com/proffesor-for-testing/agentic-qe.git
+path: plugins/agentic-qe-fleet
+ref: v3.15.17
+sha: b177b2315521376b83f2eed40e4994fd7581d067
+ls-remote refs/tags/v3.15.17: b177b2315521376b83f2eed40e4994fd7581d067	refs/tags/v3.15.17
+ruflo marketplace source: ruflo SHA 097b09ae850a71b8fda938f49469e35b9c1f8d91, marketplace.json L56-62
+plugin.json name: agentic-qe-fleet
+plugin.json version: 3.15.17
+staged by: T4.Q (external plugin copy writer)
+staged at (UTC): 2026-12-07T22:43:25Z
+extraction: git archive --format=tar b177b2315521376b83f2eed40e4994fd7581d067 plugins/agentic-qe-fleet | tar -x (contents unmodified; modes preserved)
+clone used: /tmp/claude-0/s/793831093468/scratchpad/ruflo-run/ext/agentic-qe (blobless, --no-checkout)
+staged path: /tmp/claude-0/s/793831093468/scratchpad/ruflo-run/stage/w4/agentic-qe-fleet
+manifest: /tmp/claude-0/s/793831093468/scratchpad/ruflo-run/stage/w4/MANIFEST.tsv

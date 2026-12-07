@@ -1,0 +1,147 @@
+{
+  "name": "ruflo-local",
+  "owner": {
+    "name": "ruvnet",
+    "url": "https://github.com/ruvnet"
+  },
+  "metadata": {
+    "description": "Vendored ruflo plugins (ruvnet/ruflo @ 097b09ae850a71b8fda938f49469e35b9c1f8d91; agentic-qe-fleet @ b177b2315521376b83f2eed40e4994fd7581d067)"
+  },
+  "plugins": [
+    {
+      "name": "ruflo-core",
+      "source": "./ruflo-core",
+      "description": "Core Ruflo MCP tools, commands, and Claude Code orchestration patterns"
+    },
+    {
+      "name": "ruflo-swarm",
+      "source": "./ruflo-swarm",
+      "description": "Agent teams, swarm coordination, Monitor streams, and worktree isolation"
+    },
+    {
+      "name": "ruflo-autopilot",
+      "source": "./ruflo-autopilot",
+      "description": "Autonomous /loop-driven task completion with learning, prediction, and progress tracking"
+    },
+    {
+      "name": "ruflo-loop-workers",
+      "source": "./ruflo-loop-workers",
+      "description": "Cache-aware /loop workers and CronCreate background automation"
+    },
+    {
+      "name": "ruflo-workflows",
+      "source": "./ruflo-workflows",
+      "description": "Visual workflow automation with templates, orchestration, and lifecycle management"
+    },
+    {
+      "name": "ruflo-agentdb",
+      "source": "./ruflo-agentdb",
+      "description": "AgentDB memory controllers with HNSW vector search, RuVector embeddings, and causal graphs"
+    },
+    {
+      "name": "ruflo-ruvector",
+      "source": "./ruflo-ruvector",
+      "description": "Self-learning vector database \u2014 HNSW, FlashAttention-3, Graph RAG, hybrid search, DiskANN, and Brain AGI"
+    },
+    {
+      "name": "ruflo-knowledge-graph",
+      "source": "./ruflo-knowledge-graph",
+      "description": "Knowledge graph construction \u2014 entity extraction, relation mapping, and pathfinder graph traversal"
+    },
+    {
+      "name": "ruflo-intelligence",
+      "source": "./ruflo-intelligence",
+      "description": "Self-learning neural intelligence with SONA patterns, trajectory learning, and model routing"
+    },
+    {
+      "name": "ruflo-adr",
+      "source": "./ruflo-adr",
+      "description": "ADR lifecycle management \u2014 create, index, supersede, and link Architecture Decision Records to code"
+    },
+    {
+      "name": "ruflo-ddd",
+      "source": "./ruflo-ddd",
+      "description": "Domain-Driven Design scaffolding \u2014 bounded contexts, aggregate roots, domain events, and anti-corruption layers"
+    },
+    {
+      "name": "ruflo-sparc",
+      "source": "./ruflo-sparc",
+      "description": "SPARC methodology \u2014 Specification, Pseudocode, Architecture, Refinement, Completion phases with quality gates"
+    },
+    {
+      "name": "ruflo-security-audit",
+      "source": "./ruflo-security-audit",
+      "description": "Security review, dependency scanning, policy gates, and CVE monitoring"
+    },
+    {
+      "name": "ruflo-aidefence",
+      "source": "./ruflo-aidefence",
+      "description": "AI safety scanning, PII detection, prompt injection defense, and adaptive threat learning"
+    },
+    {
+      "name": "ruflo-protector",
+      "source": "./ruflo-protector",
+      "description": "Project Anatole: an optional, learning watchdog for unattended agents (OWASP-mapped rules, a per-project baseline, learn / notify / enforce modes). Enabled by ruflo init in learn mode."
+    },
+    {
+      "name": "ruflo-testgen",
+      "source": "./ruflo-testgen",
+      "description": "Test gap detection, coverage analysis, and automated test generation"
+    },
+    {
+      "name": "ruflo-browser",
+      "source": "./ruflo-browser",
+      "description": "Agentic browser automation with Playwright for testing, scraping, and UI interaction"
+    },
+    {
+      "name": "agentic-qe-fleet",
+      "source": "./agentic-qe-fleet",
+      "description": "Agentic QE (external: maintained in proffesor-for-testing/agentic-qe, pinned to v3.15.17): a quality-engineering fleet with 11 QE agents, 9 skills, 9 commands, the agentic-qe MCP server pinned to the plugin version, and the aqe-mod guard that refuses destructive operations on AQE learning data"
+    },
+    {
+      "name": "ruflo-docs",
+      "source": "./ruflo-docs",
+      "description": "Documentation generation, drift detection, and API docs automation"
+    },
+    {
+      "name": "ruflo-ruvllm",
+      "source": "./ruflo-ruvllm",
+      "description": "RuVLLM local inference with chat formatting, MicroLoRA fine-tuning, and SONA adaptation"
+    },
+    {
+      "name": "ruflo-agent",
+      "source": "./ruflo-agent",
+      "description": "Agent runtimes \u2014 local WASM-sandboxed agents (rvagent) + Anthropic Claude Managed Agents (cloud); one interface, local-vs-cloud backends"
+    },
+    {
+      "name": "ruflo-plugin-creator",
+      "source": "./ruflo-plugin-creator",
+      "description": "Scaffold, validate, and publish new Claude Code plugins with proper structure"
+    },
+    {
+      "name": "ruflo-migrations",
+      "source": "./ruflo-migrations",
+      "description": "Schema migration management \u2014 generate, validate, dry-run, and rollback database migrations"
+    },
+    {
+      "name": "ruflo-observability",
+      "source": "./ruflo-observability",
+      "description": "Structured logging, distributed tracing, and metrics \u2014 correlate agent swarm activity with application telemetry"
+    },
+    {
+      "name": "ruflo-goals",
+      "source": "./ruflo-goals",
+      "description": "Long-horizon goal planning, deep research orchestration, and adaptive replanning using GOAP"
+    },
+    {
+      "name": "ruflo-federation",
+      "source": "./ruflo-federation",
+      "description": "Cross-installation agent federation with zero-trust security, PII-gated data flow, and compliance-grade audit trails"
+    },
+    {
+      "name": "ruflo-iot-cognitum",
+      "source": "./ruflo-iot-cognitum",
+      "description": "IoT device lifecycle, telemetry anomaly detection, fleet management, and witness chain verification for Cognitum Seed hardware"
+    }
+  ]
+}

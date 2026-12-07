@@ -10,18 +10,18 @@ ruflo adapts small low-rank (LoRA) weights from task outcomes. The fast path is 
 ## Check the backend
 
 ```bash
-npx @claude-flow/cli neural benchmark -i 1000     # MicroLoRA table: average adaptation time in microseconds
-npx @claude-flow/cli neural status
+ruflo neural benchmark -i 1000     # MicroLoRA table: average adaptation time in microseconds
+ruflo neural status
 ```
 
 The benchmark's MicroLoRA table only appears when the WASM module loads. Measured: about 2 µs per 256-dim adaptation. If you see `RuVector JS fallback (install @ruvector/learning-wasm ...)`, the optional dependency was skipped. Reinstall without `--omit=optional`.
 
 ## Learn from work
 
-1. Record the task as a trajectory: `mcp__claude-flow__hooks_intelligence_trajectory-start`, then `..._trajectory-step` for each decision, then `..._trajectory-end` with the outcome.
-2. Store a reusable pattern: `mcp__claude-flow__hooks_intelligence_pattern-store`.
-3. Train: `mcp__claude-flow__neural_train`, or on the CLI `npx @claude-flow/cli neural train -p coordination`.
-4. Reuse: `mcp__claude-flow__hooks_intelligence_pattern-search` before the next similar task.
+1. Record the task as a trajectory: `mcp__plugin_ruflo-core_ruflo__hooks_intelligence_trajectory-start`, then `..._trajectory-step` for each decision, then `..._trajectory-end` with the outcome.
+2. Store a reusable pattern: `mcp__plugin_ruflo-core_ruflo__hooks_intelligence_pattern-store`.
+3. Train: `mcp__plugin_ruflo-core_ruflo__neural_train`, or on the CLI `ruflo neural train -p coordination`.
+4. Reuse: `mcp__plugin_ruflo-core_ruflo__hooks_intelligence_pattern-search` before the next similar task.
 
 ## Good practice
 

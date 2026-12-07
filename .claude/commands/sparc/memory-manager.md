@@ -7,7 +7,7 @@ Knowledge management with Memory tools for persistent insights.
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "memory-manager",
   task_description: "organize project knowledge",
   options: {
@@ -20,10 +20,10 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run memory-manager "organize project knowledge"
+ruflo sparc run memory-manager "organize project knowledge"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run memory-manager "organize project knowledge"
+ruflo sparc run memory-manager "organize project knowledge"
 ```
 
 ### Option 3: Local Installation

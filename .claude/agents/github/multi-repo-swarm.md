@@ -12,15 +12,15 @@ tools:
   - Grep
   - LS
   - TodoWrite
-  - mcp__claude-flow__swarm_init
-  - mcp__claude-flow__agent_spawn
-  - mcp__claude-flow__task_orchestrate
-  - mcp__claude-flow__swarm_status
-  - mcp__claude-flow__memory_usage
-  - mcp__claude-flow__github_repo_analyze
-  - mcp__claude-flow__github_pr_manage
-  - mcp__claude-flow__github_sync_coord
-  - mcp__claude-flow__github_metrics
+  - mcp__plugin_ruflo-core_ruflo__swarm_init
+  - mcp__plugin_ruflo-core_ruflo__agent_spawn
+  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__swarm_status
+  - mcp__plugin_ruflo-core_ruflo__memory_usage
+  - mcp__plugin_ruflo-core_ruflo__github_repo_analyze
+  - mcp__plugin_ruflo-core_ruflo__github_pr_manage
+  - mcp__plugin_ruflo-core_ruflo__github_sync_coord
+  - mcp__plugin_ruflo-core_ruflo__github_metrics
 hooks:
   pre:
     - "gh auth status || (echo 'GitHub CLI not authenticated' && exit 1)"
@@ -52,7 +52,7 @@ REPO_DETAILS=$(echo "$REPOS" | jq -r '.name' | while read -r repo; do
 done | jq -s '.')
 
 # Initialize swarm with repository context
-npx claude-flow@3.84.1 github multi-repo-init \
+ruflo github multi-repo-init \
   --repo-details "$REPO_DETAILS" \
   --repos "org/frontend,org/backend,org/shared" \
   --topology hierarchical \
@@ -78,7 +78,7 @@ DEPS=$(echo "$REPOS" | jq -r '.name' | while read -r repo; do
 done | jq -s '.')
 
 # Discover and analyze
-npx claude-flow@3.84.1 github discover-repos \
+ruflo github discover-repos \
   --repos "$REPOS" \
   --dependencies "$DEPS" \
   --analyze-dependencies \
@@ -99,7 +99,7 @@ echo "$MATCHING_REPOS" | while read -r repo; do
   
   # Execute task
   cd /tmp/$repo
-  npx claude-flow@3.84.1 github task-execute \
+  ruflo github task-execute \
     --task "update-dependencies" \
     --repo "org/$repo"
   
@@ -123,7 +123,7 @@ done
 
 # Link related PRs
 PR_URLS=$(cat /tmp/created-prs.txt)
-npx claude-flow@3.84.1 github link-prs --urls "$PR_URLS"
+ruflo github link-prs --urls "$PR_URLS"
 ```
 
 ## Configuration
@@ -238,7 +238,7 @@ done
 ### Refactoring Operations
 ```bash
 # Coordinate large-scale refactoring
-npx claude-flow@3.84.1 github multi-repo-refactor \
+ruflo github multi-repo-refactor \
   --pattern "rename:OldAPI->NewAPI" \
   --analyze-impact \
   --create-migration-guide \
@@ -248,7 +248,7 @@ npx claude-flow@3.84.1 github multi-repo-refactor \
 ### Security Updates
 ```bash
 # Coordinate security patches
-npx claude-flow@3.84.1 github multi-repo-security \
+ruflo github multi-repo-security \
   --scan-all \
   --patch-vulnerabilities \
   --verify-fixes \
@@ -316,7 +316,7 @@ kafka:
 ### 1. Distributed Task Queue
 ```bash
 # Create distributed task queue
-npx claude-flow@3.84.1 github multi-repo-queue \
+ruflo github multi-repo-queue \
   --backend redis \
   --workers 10 \
   --priority-routing \
@@ -326,7 +326,7 @@ npx claude-flow@3.84.1 github multi-repo-queue \
 ### 2. Cross-Repo Testing
 ```bash
 # Run integration tests across repos
-npx claude-flow@3.84.1 github multi-repo-test \
+ruflo github multi-repo-test \
   --setup-test-env \
   --link-services \
   --run-e2e \
@@ -336,7 +336,7 @@ npx claude-flow@3.84.1 github multi-repo-test \
 ### 3. Monorepo Migration
 ```bash
 # Assist in monorepo migration
-npx claude-flow@3.84.1 github to-monorepo \
+ruflo github to-monorepo \
   --analyze-repos \
   --suggest-structure \
   --preserve-history \
@@ -348,7 +348,7 @@ npx claude-flow@3.84.1 github to-monorepo \
 ### Multi-Repo Dashboard
 ```bash
 # Launch monitoring dashboard
-npx claude-flow@3.84.1 github multi-repo-dashboard \
+ruflo github multi-repo-dashboard \
   --port 3000 \
   --metrics "agent-activity,task-progress,memory-usage" \
   --real-time
@@ -357,7 +357,7 @@ npx claude-flow@3.84.1 github multi-repo-dashboard \
 ### Dependency Graph
 ```bash
 # Visualize repo dependencies
-npx claude-flow@3.84.1 github dep-graph \
+ruflo github dep-graph \
   --format mermaid \
   --include-agents \
   --show-data-flow
@@ -366,7 +366,7 @@ npx claude-flow@3.84.1 github dep-graph \
 ### Health Monitoring
 ```bash
 # Monitor swarm health across repos
-npx claude-flow@3.84.1 github health-check \
+ruflo github health-check \
   --repos "org/*" \
   --check "connectivity,memory,agents" \
   --alert-on-issues
@@ -422,7 +422,7 @@ npx claude-flow@3.84.1 github health-check \
 ### 1. Microservices Coordination
 ```bash
 # Coordinate microservices development
-npx claude-flow@3.84.1 github microservices \
+ruflo github microservices \
   --services "auth,users,orders,payments" \
   --ensure-compatibility \
   --sync-contracts \
@@ -432,7 +432,7 @@ npx claude-flow@3.84.1 github microservices \
 ### 2. Library Updates
 ```bash
 # Update shared library across consumers
-npx claude-flow@3.84.1 github lib-update \
+ruflo github lib-update \
   --library "org/shared-lib" \
   --version "2.0.0" \
   --find-consumers \
@@ -443,7 +443,7 @@ npx claude-flow@3.84.1 github lib-update \
 ### 3. Organization-Wide Changes
 ```bash
 # Apply org-wide policy changes
-npx claude-flow@3.84.1 github org-policy \
+ruflo github org-policy \
   --policy "add-security-headers" \
   --repos "org/*" \
   --validate-compliance \
@@ -475,7 +475,7 @@ npx claude-flow@3.84.1 github org-policy \
 ### Caching Strategy
 ```bash
 # Implement cross-repo caching
-npx claude-flow@3.84.1 github cache-strategy \
+ruflo github cache-strategy \
   --analyze-patterns \
   --suggest-cache-layers \
   --implement-invalidation
@@ -484,7 +484,7 @@ npx claude-flow@3.84.1 github cache-strategy \
 ### Parallel Execution
 ```bash
 # Optimize parallel operations
-npx claude-flow@3.84.1 github parallel-optimize \
+ruflo github parallel-optimize \
   --analyze-dependencies \
   --identify-parallelizable \
   --execute-optimal
@@ -493,7 +493,7 @@ npx claude-flow@3.84.1 github parallel-optimize \
 ### Resource Pooling
 ```bash
 # Pool resources across repos
-npx claude-flow@3.84.1 github resource-pool \
+ruflo github resource-pool \
   --share-agents \
   --distribute-load \
   --monitor-usage
@@ -504,7 +504,7 @@ npx claude-flow@3.84.1 github resource-pool \
 ### Connectivity Issues
 ```bash
 # Diagnose connectivity problems
-npx claude-flow@3.84.1 github diagnose-connectivity \
+ruflo github diagnose-connectivity \
   --test-all-repos \
   --check-permissions \
   --verify-webhooks
@@ -513,7 +513,7 @@ npx claude-flow@3.84.1 github diagnose-connectivity \
 ### Memory Synchronization
 ```bash
 # Debug memory sync issues
-npx claude-flow@3.84.1 github debug-memory \
+ruflo github debug-memory \
   --check-consistency \
   --identify-conflicts \
   --repair-state
@@ -522,7 +522,7 @@ npx claude-flow@3.84.1 github debug-memory \
 ### Performance Bottlenecks
 ```bash
 # Identify performance issues
-npx claude-flow@3.84.1 github perf-analysis \
+ruflo github perf-analysis \
   --profile-operations \
   --identify-bottlenecks \
   --suggest-optimizations
@@ -533,7 +533,7 @@ npx claude-flow@3.84.1 github perf-analysis \
 ### Full-Stack Application Update
 ```bash
 # Update full-stack application
-npx claude-flow@3.84.1 github fullstack-update \
+ruflo github fullstack-update \
   --frontend "org/web-app" \
   --backend "org/api-server" \
   --database "org/db-migrations" \
@@ -543,7 +543,7 @@ npx claude-flow@3.84.1 github fullstack-update \
 ### Cross-Team Collaboration
 ```bash
 # Facilitate cross-team work
-npx claude-flow@3.84.1 github cross-team \
+ruflo github cross-team \
   --teams "frontend,backend,devops" \
   --task "implement-feature-x" \
   --assign-by-expertise \

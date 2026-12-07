@@ -7,8 +7,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" pre-bash'",
-            "timeout": 5000,
-            "onFailure": "block"
+            "timeout": 5
           }
         ]
       }
@@ -20,7 +19,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" post-edit'",
-            "timeout": 10000
+            "timeout": 10
           }
         ]
       }
@@ -31,7 +30,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" route'",
-            "timeout": 10000
+            "timeout": 10
           }
         ]
       }
@@ -42,7 +41,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" session-restore'",
-            "timeout": 15000
+            "timeout": 15
           },
           {
             "type": "command",
@@ -52,9 +51,10 @@
           {
             "type": "command",
             "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/scripts/memory-sync.sh\" import",
-            "timeout": 30000
+            "timeout": 30
           }
-        ]
+        ],
+        "matcher": "startup|resume"
       }
     ],
     "SessionEnd": [
@@ -63,7 +63,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" session-end'",
-            "timeout": 10000
+            "timeout": 10
           }
         ]
       }
@@ -79,7 +79,7 @@
           {
             "type": "command",
             "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/scripts/memory-sync.sh\" export",
-            "timeout": 30000
+            "timeout": 30
           }
         ]
       }
@@ -91,7 +91,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" session-end'",
-            "timeout": 5000
+            "timeout": 5
           }
         ]
       },
@@ -101,7 +101,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" session-end'",
-            "timeout": 6000
+            "timeout": 6
           }
         ]
       }
@@ -112,7 +112,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" subagent-start'",
-            "timeout": 5000
+            "timeout": 5
           }
         ]
       }
@@ -123,7 +123,7 @@
           {
             "type": "command",
             "command": "sh -c 'D=\"${CLAUDE_PROJECT_DIR:-.}\"; [ -f \"$D/.claude/helpers/hook-handler.cjs\" ] || D=\"${HOME}\"; exec node \"$D/.claude/helpers/hook-handler.cjs\" subagent-stop'",
-            "timeout": 5000
+            "timeout": 5
           }
         ]
       }
@@ -135,9 +135,37 @@
   },
   "permissions": {
     "allow": [
-      "Bash(npx @claude-flow*)",
-      "Bash(npx claude-flow*)",
-      "mcp__claude-flow__*"
+      "Bash(ruflo --version)",
+      "Bash(ruflo doctor*)",
+      "Bash(ruflo memory search*)",
+      "Bash(ruflo memory list*)",
+      "Bash(ruflo hooks route*)",
+      "Bash(ruflo swarm status*)",
+      "mcp__plugin_ruflo-core_ruflo__memory_search",
+      "mcp__plugin_ruflo-core_ruflo__memory_retrieve",
+      "mcp__plugin_ruflo-core_ruflo__memory_list",
+      "mcp__plugin_ruflo-core_ruflo__memory_stats",
+      "mcp__plugin_ruflo-core_ruflo__memory_search_unified",
+      "mcp__plugin_ruflo-core_ruflo__swarm_status",
+      "mcp__plugin_ruflo-core_ruflo__swarm_health",
+      "mcp__plugin_ruflo-core_ruflo__agent_list",
+      "mcp__plugin_ruflo-core_ruflo__agent_status",
+      "mcp__plugin_ruflo-core_ruflo__system_status",
+      "mcp__plugin_ruflo-core_ruflo__system_health",
+      "mcp__plugin_ruflo-core_ruflo__hooks_list",
+      "mcp__plugin_ruflo-core_ruflo__hooks_route",
+      "mcp__plugin_ruflo-core_ruflo__hooks_model-route",
+      "mcp__plugin_ruflo-core_ruflo__hooks_model-stats",
+      "mcp__plugin_ruflo-core_ruflo__guidance_brain",
+      "mcp__plugin_ruflo-core_ruflo__guidance_recommend",
+      "mcp__plugin_ruflo-core_ruflo__guidance_discover",
+      "mcp__plugin_ruflo-core_ruflo__guidance_capabilities",
+      "mcp__plugin_ruflo-core_ruflo__guidance_quickref",
+      "mcp__plugin_ruflo-core_ruflo__task_list",
+      "mcp__plugin_ruflo-core_ruflo__task_status",
+      "mcp__plugin_ruflo-core_ruflo__mission_get",
+      "mcp__plugin_ruflo-core_ruflo__mission_events",
+      "mcp__plugin_ruflo-core_ruflo__policy_status"
     ],
     "deny": [
       "Read(./.env)",
@@ -148,10 +176,12 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_FLOW_V3_ENABLED": "true",
     "CLAUDE_FLOW_HOOKS_ENABLED": "true",
-    "RUFLO_MCP_ENFORCE_POLICY": "1"
+    "RUFLO_MCP_ENFORCE_POLICY": "1",
+    "CLAUDE_FLOW_MCP_TOOLS": "agentdb,hooks,embeddings,memory,neural,transfer,ruvllm,swarm,guidance,task,aidefence,claims,agent,hive-mind,mission,metaharness,system,policy,session",
+    "CLAUDE_FLOW_MAX_UNCERTAINTY": "0.7"
   },
   "claudeFlow": {
-    "version": "3.0.0",
+    "version": "3.84.1",
     "enabled": true,
     "platform": {
       "os": "linux",

@@ -7,7 +7,7 @@ Deep code and data analysis with batch processing capabilities.
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "analyzer",
   task_description: "analyze codebase performance",
   options: {
@@ -20,10 +20,10 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run analyzer "analyze codebase performance"
+ruflo sparc run analyzer "analyze codebase performance"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run analyzer "analyze codebase performance"
+ruflo sparc run analyzer "analyze codebase performance"
 ```
 
 ### Option 3: Local Installation

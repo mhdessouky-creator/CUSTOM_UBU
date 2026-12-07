@@ -8,14 +8,14 @@ Performance optimization through specialized analysis.
 ### Using MCP Tools
 ```javascript
 // Initialize optimization swarm
-mcp__claude-flow__swarm_init({
+mcp__plugin_ruflo-core_ruflo__swarm_init({
   "topology": "mesh",
   "maxAgents": 6,
   "strategy": "adaptive"
 })
 
 // Orchestrate optimization task
-mcp__claude-flow__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__task_orchestrate({
   "task": "optimize performance",
   "strategy": "parallel",
   "priority": "high"
@@ -23,32 +23,32 @@ mcp__claude-flow__task_orchestrate({
 ```
 
 ### Using CLI (Fallback)
-`npx @claude-flow/cli@3.84.1 swarm "optimize performance" --strategy optimization`
+`ruflo swarm "optimize performance" --strategy optimization`
 
 ## Agent Roles
 
 ### Agent Spawning with MCP
 ```javascript
 // Spawn optimization agents
-mcp__claude-flow__agent_spawn({
+mcp__plugin_ruflo-core_ruflo__agent_spawn({
   "type": "optimizer",
   "name": "Performance Profiler",
   "capabilities": ["profiling", "bottleneck-detection"]
 })
 
-mcp__claude-flow__agent_spawn({
+mcp__plugin_ruflo-core_ruflo__agent_spawn({
   "type": "analyst",
   "name": "Memory Analyzer",
   "capabilities": ["memory-analysis", "leak-detection"]
 })
 
-mcp__claude-flow__agent_spawn({
+mcp__plugin_ruflo-core_ruflo__agent_spawn({
   "type": "optimizer",
   "name": "Code Optimizer",
   "capabilities": ["code-optimization", "refactoring"]
 })
 
-mcp__claude-flow__agent_spawn({
+mcp__plugin_ruflo-core_ruflo__agent_spawn({
   "type": "tester",
   "name": "Benchmark Runner",
   "capabilities": ["benchmarking", "performance-testing"]
@@ -60,18 +60,18 @@ mcp__claude-flow__agent_spawn({
 ### Performance Analysis
 ```javascript
 // Analyze bottlenecks
-mcp__claude-flow__bottleneck_analyze({
+mcp__plugin_ruflo-core_ruflo__bottleneck_analyze({
   "component": "all",
   "metrics": ["cpu", "memory", "io", "network"]
 })
 
 // Run benchmarks
-mcp__claude-flow__benchmark_run({
+mcp__plugin_ruflo-core_ruflo__benchmark_run({
   "suite": "performance"
 })
 
 // WASM optimization
-mcp__claude-flow__wasm_optimize({
+mcp__plugin_ruflo-core_ruflo__wasm_optimize({
   "operation": "simd-acceleration"
 })
 ```
@@ -79,18 +79,18 @@ mcp__claude-flow__wasm_optimize({
 ### Optimization Operations
 ```javascript
 // Optimize topology
-mcp__claude-flow__topology_optimize({
+mcp__plugin_ruflo-core_ruflo__topology_optimize({
   "swarmId": "optimization-swarm"
 })
 
 // DAA optimization
-mcp__claude-flow__daa_optimization({
+mcp__plugin_ruflo-core_ruflo__daa_optimization({
   "target": "performance",
   "metrics": ["speed", "memory", "efficiency"]
 })
 
 // Load balancing
-mcp__claude-flow__load_balance({
+mcp__plugin_ruflo-core_ruflo__load_balance({
   "swarmId": "optimization-swarm",
   "tasks": optimizationTasks
 })
@@ -99,19 +99,19 @@ mcp__claude-flow__load_balance({
 ### Monitoring and Reporting
 ```javascript
 // Performance report
-mcp__claude-flow__performance_report({
+mcp__plugin_ruflo-core_ruflo__performance_report({
   "format": "detailed",
   "timeframe": "7d"
 })
 
 // Trend analysis
-mcp__claude-flow__trend_analysis({
+mcp__plugin_ruflo-core_ruflo__trend_analysis({
   "metric": "performance",
   "period": "30d"
 })
 
 // Cost analysis
-mcp__claude-flow__cost_analysis({
+mcp__plugin_ruflo-core_ruflo__cost_analysis({
   "timeframe": "30d"
 })
 ```

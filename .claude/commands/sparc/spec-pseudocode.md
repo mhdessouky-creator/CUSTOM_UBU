@@ -19,7 +19,7 @@ Write pseudocode as a series of md files with phase_number_name.md and flow logi
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "spec-pseudocode",
   task_description: "define payment flow requirements",
   options: {
@@ -32,16 +32,16 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run spec-pseudocode "define payment flow requirements"
+ruflo sparc run spec-pseudocode "define payment flow requirements"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run spec-pseudocode "define payment flow requirements"
+ruflo sparc run spec-pseudocode "define payment flow requirements"
 
 # With namespace
-npx @claude-flow/cli@3.84.1 sparc run spec-pseudocode "your task" --namespace spec-pseudocode
+ruflo sparc run spec-pseudocode "your task" --namespace spec-pseudocode
 
 # Non-interactive mode
-npx @claude-flow/cli@3.84.1 sparc run spec-pseudocode "your task" --non-interactive
+ruflo sparc run spec-pseudocode "your task" --non-interactive
 ```
 
 ### Option 3: Local Installation
@@ -55,7 +55,7 @@ npx @claude-flow/cli@3.84.1 sparc run spec-pseudocode "your task" --non-interact
 ### Using MCP Tools (Preferred)
 ```javascript
 // Store mode-specific context
-mcp__claude-flow__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_usage {
   action: "store",
   key: "spec-pseudocode_context",
   value: "important decisions",
@@ -63,7 +63,7 @@ mcp__claude-flow__memory_usage {
 }
 
 // Query previous work
-mcp__claude-flow__memory_search {
+mcp__plugin_ruflo-core_ruflo__memory_search {
   pattern: "spec-pseudocode",
   namespace: "spec-pseudocode",
   limit: 5
@@ -73,8 +73,8 @@ mcp__claude-flow__memory_search {
 ### Using NPX CLI (Fallback)
 ```bash
 # Store mode-specific context
-npx @claude-flow/cli@3.84.1 memory store --key "spec-pseudocode_context" --value "important decisions" --namespace spec-pseudocode
+ruflo memory store --key "spec-pseudocode_context" --value "important decisions" --namespace spec-pseudocode
 
 # Query previous work
-npx @claude-flow/cli@3.84.1 memory search --query "spec-pseudocode" --limit 5
+ruflo memory search --query "spec-pseudocode" --limit 5
 ```

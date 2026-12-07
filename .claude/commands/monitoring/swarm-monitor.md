@@ -4,7 +4,7 @@ Real-time swarm monitoring.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 swarm monitor [options]
+ruflo swarm monitor [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 swarm monitor [options]
 ## Examples
 ```bash
 # Start monitoring
-npx @claude-flow/cli@3.84.1 swarm monitor
+ruflo swarm monitor
 
 # Custom interval
-npx @claude-flow/cli@3.84.1 swarm monitor --interval 5000
+ruflo swarm monitor --interval 5000
 
 # With metrics
-npx @claude-flow/cli@3.84.1 swarm monitor --metrics
+ruflo swarm monitor --metrics
 ```

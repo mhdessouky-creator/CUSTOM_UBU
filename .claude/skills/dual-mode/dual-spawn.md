@@ -51,7 +51,7 @@ Spawn multiple headless Codex workers to run tasks in parallel while you continu
 
 ```bash
 # Initialize coordination
-npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical --max-agents {{workers}}
+ruflo swarm init --topology hierarchical --max-agents {{workers}}
 
 # Spawn workers
 {{#each workers}}
@@ -77,5 +77,5 @@ Use `/dual-collect` to gather results:
 
 Or check manually:
 ```bash
-npx @claude-flow/cli@3.84.1 memory list --namespace results
+ruflo memory list --namespace results
 ```

@@ -2,7 +2,7 @@
 name: github-project-management
 description: |
   Comprehensive GitHub project management with swarm-coordinated issue tracking, project board automation, and sprint planning
-allowed-tools: "mcp__github__*, mcp__claude-flow__*, Bash, Read, Write, TodoWrite"
+allowed-tools: "mcp__github__*, mcp__plugin_ruflo-core_ruflo__*, Bash, Read, Write, TodoWrite"
 ---
 
 # GitHub Project Management
@@ -36,7 +36,7 @@ gh issue create \
   --label "enhancement,swarm-ready"
 
 # Initialize swarm for issue
-npx claude-flow@3.84.1 hooks pre-task --description "Feature implementation"
+ruflo hooks pre-task --description "Feature implementation"
 ```
 
 ### Project Board Quick Setup
@@ -65,10 +65,10 @@ npx ruv-swarm github board-init \
 
 ```javascript
 // Initialize issue management swarm
-mcp__claude-flow__swarm_init { topology: "star", maxAgents: 3 }
-mcp__claude-flow__agent_spawn { agentType: "coordinator", name: "Issue Coordinator" }
-mcp__claude-flow__agent_spawn { agentType: "researcher", name: "Requirements Analyst" }
-mcp__claude-flow__agent_spawn { agentType: "coder", name: "Implementation Planner" }
+mcp__plugin_ruflo-core_ruflo__swarm_init { topology: "star", maxAgents: 3 }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coordinator", name: "Issue Coordinator" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "researcher", name: "Requirements Analyst" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coder", name: "Implementation Planner" }
 
 // Create comprehensive issue
 mcp__github__create_issue {
@@ -93,7 +93,7 @@ mcp__github__create_issue {
 }
 
 // Set up automated tracking
-mcp__claude-flow__task_create {
+mcp__plugin_ruflo-core_ruflo__task_create {
   type: "coordination",
   description: "Monitor and coordinate issue progress with automated updates",
   priority: "normal"

@@ -70,8 +70,8 @@ swarm status                       // ❌ Don't check repeatedly
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 swarm init --topology hierarchical
-npx @claude-flow/cli@3.84.1 swarm status  # Only after completion
+ruflo swarm init --topology hierarchical
+ruflo swarm status  # Only after completion
 ```
 
 ## Options

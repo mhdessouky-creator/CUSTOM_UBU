@@ -7,7 +7,7 @@ Deep research with parallel WebSearch/WebFetch and Memory coordination.
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "researcher",
   task_description: "research AI trends 2024",
   options: {
@@ -20,10 +20,10 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run researcher "research AI trends 2024"
+ruflo sparc run researcher "research AI trends 2024"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run researcher "research AI trends 2024"
+ruflo sparc run researcher "research AI trends 2024"
 ```
 
 ### Option 3: Local Installation

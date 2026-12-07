@@ -4,8 +4,8 @@ Persist memory across sessions.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 memory export --output <file> [options]
-npx @claude-flow/cli@3.84.1 memory import --input <file> [options]
+ruflo memory export --output <file> [options]
+ruflo memory import --input <file> [options]
 ```
 
 ## Options
@@ -21,8 +21,8 @@ Exports are JSON; embeddings are not included (the import re-embeds).
 ## Examples
 ```bash
 # Export memory
-npx @claude-flow/cli@3.84.1 memory export --output memory-backup.json
+ruflo memory export --output memory-backup.json
 
 # Import memory
-npx @claude-flow/cli@3.84.1 memory import --input memory-backup.json
+ruflo memory import --input memory-backup.json
 ```

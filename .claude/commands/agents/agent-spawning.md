@@ -17,8 +17,8 @@ Task("Tester", "Create tests...", "tester")
 
 MCP tools are ONLY for coordination:
 ```javascript
-mcp__claude-flow__swarm_init { topology: "mesh" }
-mcp__claude-flow__agent_spawn { agentType: "researcher" }
+mcp__plugin_ruflo-core_ruflo__swarm_init { topology: "mesh" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "researcher" }
 ```
 
 ## Best Practices

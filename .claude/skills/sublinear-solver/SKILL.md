@@ -20,7 +20,7 @@ npx sublinear-time-solver --help
 
 ## When it does not
 
-- PageRank or personalized PageRank on ruflo's knowledge graph. Use `mcp__claude-flow__agentdb_graph-pathfinder` (default `personalized-pagerank`). Measured with sublinear-time-solver 1.7.2's `computePageRank`: 1.2 s at 500 nodes and 68 s at 2,000 nodes. The built-in power iteration takes milliseconds at those sizes.
+- PageRank or personalized PageRank on ruflo's knowledge graph. Use `mcp__plugin_ruflo-core_ruflo__agentdb_graph-pathfinder` (default `personalized-pagerank`). Measured with sublinear-time-solver 1.7.2's `computePageRank`: 1.2 s at 500 nodes and 68 s at 2,000 nodes. The built-in power iteration takes milliseconds at those sizes.
 - Matrices that are not diagonally dominant. The methods' convergence guarantees do not hold.
 
 ## CLI workflow

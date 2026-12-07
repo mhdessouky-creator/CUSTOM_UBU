@@ -199,9 +199,9 @@ npx agentdb@latest mcp start
 ```
 
 Inside a ruflo session the equivalent operations are already registered as MCP tools, for example
-`mcp__claude-flow__agentdb_hierarchical-store`, `mcp__claude-flow__agentdb_hierarchical-recall`,
-`mcp__claude-flow__agentdb_causal-edge`, `mcp__claude-flow__agentdb_graph-query` and
-`mcp__claude-flow__agentdb_context-synthesize`.
+`mcp__plugin_ruflo-core_ruflo__agentdb_hierarchical-store`, `mcp__plugin_ruflo-core_ruflo__agentdb_hierarchical-recall`,
+`mcp__plugin_ruflo-core_ruflo__agentdb_causal-edge`, `mcp__plugin_ruflo-core_ruflo__agentdb_graph-query` and
+`mcp__plugin_ruflo-core_ruflo__agentdb_context-synthesize`.
 
 ---
 

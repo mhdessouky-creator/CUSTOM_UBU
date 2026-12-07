@@ -11,7 +11,7 @@ Manage the agent pool for automatic scaling and resource optimization.
 ## Usage
 
 ```bash
-npx @claude-flow/cli@3.84.1 agent pool [options]
+ruflo agent pool [options]
 ```
 
 ## Options
@@ -28,19 +28,19 @@ npx @claude-flow/cli@3.84.1 agent pool [options]
 
 ```bash
 # View current pool status
-npx @claude-flow/cli@3.84.1 agent pool
+ruflo agent pool
 
 # Set pool size
-npx @claude-flow/cli@3.84.1 agent pool --size 5
+ruflo agent pool --size 5
 
 # Configure auto-scaling
-npx @claude-flow/cli@3.84.1 agent pool --min 2 --max 15 --auto-scale
+ruflo agent pool --min 2 --max 15 --auto-scale
 
 # Pre-warm agents for fast response
-npx @claude-flow/cli@3.84.1 agent pool --warmup
+ruflo agent pool --warmup
 
 # Disable auto-scaling
-npx @claude-flow/cli@3.84.1 agent pool --auto-scale false
+ruflo agent pool --auto-scale false
 ```
 
 ## Output
@@ -89,7 +89,7 @@ Auto-Scale Rules
 Pre-warm agents to reduce cold-start latency:
 
 ```bash
-npx @claude-flow/cli@3.84.1 agent pool --warmup
+ruflo agent pool --warmup
 
 # Pre-warms default agent types:
 # - coder (2 instances)
@@ -122,6 +122,6 @@ agent:
 
 ## Related Commands
 
-- `npx @claude-flow/cli@3.84.1 agent spawn` - Manual agent spawning
-- `npx @claude-flow/cli@3.84.1 agent list` - View active agents
-- `npx @claude-flow/cli@3.84.1 swarm scale` - Swarm-level scaling
+- `ruflo agent spawn` - Manual agent spawning
+- `ruflo agent list` - View active agents
+- `ruflo swarm scale` - Swarm-level scaling

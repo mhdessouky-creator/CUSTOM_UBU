@@ -1012,10 +1012,10 @@ fi
 ```javascript
 [Single Message - Parallel Execution]:
   // Initialize coordination
-  mcp__claude-flow__swarm_init { topology: "hierarchical", maxAgents: 5 }
-  mcp__claude-flow__agent_spawn { agentType: "reviewer", name: "Senior Reviewer" }
-  mcp__claude-flow__agent_spawn { agentType: "tester", name: "QA Engineer" }
-  mcp__claude-flow__agent_spawn { agentType: "coordinator", name: "Merge Coordinator" }
+  mcp__plugin_ruflo-core_ruflo__swarm_init { topology: "hierarchical", maxAgents: 5 }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Senior Reviewer" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "tester", name: "QA Engineer" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coordinator", name: "Merge Coordinator" }
 
   // Create and manage PR using gh CLI
   Bash("gh pr create --title 'Feature: Add authentication' --base main")

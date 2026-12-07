@@ -4,7 +4,7 @@ Export workflows for sharing.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 workflow export [options]
+ruflo workflow export [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 workflow export [options]
 ## Examples
 ```bash
 # Export workflow
-npx @claude-flow/cli@3.84.1 workflow export --name "deploy-api"
+ruflo workflow export --name "deploy-api"
 
 # As YAML
-npx @claude-flow/cli@3.84.1 workflow export --name "test-suite" --format yaml
+ruflo workflow export --name "test-suite" --format yaml
 
 # With history
-npx @claude-flow/cli@3.84.1 workflow export --name "deploy-api" --include-history
+ruflo workflow export --name "deploy-api" --include-history
 ```

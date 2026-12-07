@@ -7,7 +7,7 @@ Specialized swarm management with batch coordination capabilities.
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "swarm-coordinator",
   task_description: "manage development swarm",
   options: {
@@ -20,10 +20,10 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run swarm-coordinator "manage development swarm"
+ruflo sparc run swarm-coordinator "manage development swarm"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run swarm-coordinator "manage development swarm"
+ruflo sparc run swarm-coordinator "manage development swarm"
 ```
 
 ### Option 3: Local Installation

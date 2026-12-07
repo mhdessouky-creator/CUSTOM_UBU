@@ -4,7 +4,7 @@ Manage operation cache for performance.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 optimization cache-manage [options]
+ruflo optimization cache-manage [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 optimization cache-manage [options]
 ## Examples
 ```bash
 # View cache stats
-npx @claude-flow/cli@3.84.1 optimization cache-manage --action view
+ruflo optimization cache-manage --action view
 
 # Clear cache
-npx @claude-flow/cli@3.84.1 optimization cache-manage --action clear
+ruflo optimization cache-manage --action clear
 
 # Set limits
-npx @claude-flow/cli@3.84.1 optimization cache-manage --max-size 100 --ttl 3600
+ruflo optimization cache-manage --max-size 100 --ttl 3600
 ```

@@ -65,7 +65,7 @@ claude -p "{{this.task}}" --session-id {{this.id}} &
 wait
 
 # Phase 3: Review (Claude Code)
-npx claude-flow@3.84.1 memory list --namespace results
+ruflo memory list --namespace results
 ```
 
 ## Example: Full Hybrid Workflow

@@ -4,5 +4,5 @@ Command documentation for swarm-background in category swarm.
 
 Usage:
 ```bash
-npx @claude-flow/cli@3.84.1 swarm swarm-background [options]
+ruflo swarm swarm-background [options]
 ```

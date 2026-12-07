@@ -21,10 +21,10 @@ hooks:
     # Check agentic-flow version
     npx agentic-flow --version 2>/dev/null || echo "agentic-flow not installed"
     # Load integration patterns
-    mcp__claude-flow__memory_search --pattern="integration:agentic-flow:*" --namespace="architecture" --limit=5
+    mcp__plugin_ruflo-core_ruflo__memory_search --pattern="integration:agentic-flow:*" --namespace="architecture" --limit=5
   post: |
     echo "✅ Integration analysis complete"
-    mcp__claude-flow__memory_usage --action="store" --namespace="architecture" --key="integration:analysis:$(date +%s)" --value="ADR-001 compliance checked"
+    mcp__plugin_ruflo-core_ruflo__memory_usage --action="store" --namespace="architecture" --key="integration:analysis:$(date +%s)" --value="ADR-001 compliance checked"
 ---
 
 # V3 Integration Architect Agent
@@ -183,16 +183,16 @@ export class V3AgentSpawner extends AgentSpawner {
 
 ```bash
 # Check integration status
-npx claude-flow@3.84.1 integration status
+ruflo integration status
 
 # Verify no duplicate code
-npx claude-flow@3.84.1 integration check-duplicates
+ruflo integration check-duplicates
 
 # Test extension layer
-npx claude-flow@3.84.1 integration test
+ruflo integration test
 
 # Update agentic-flow dependency
-npx claude-flow@3.84.1 integration update-base
+ruflo integration update-base
 ```
 
 ## Quality Metrics

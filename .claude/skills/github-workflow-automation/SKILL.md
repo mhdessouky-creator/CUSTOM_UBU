@@ -55,7 +55,7 @@ gh run view <run-id> --json jobs,conclusion | \
 
 ```bash
 # Usage example
-npx claude-flow@3.84.1 github gh-coordinator \
+ruflo github gh-coordinator \
   "Coordinate multi-repo release across 5 repositories"
 ```
 
@@ -81,7 +81,7 @@ gh pr create --title "Feature: New capability" \
 
 ```bash
 # Create coordinated issue workflow
-npx claude-flow@3.84.1 github issue-tracker \
+ruflo github issue-tracker \
   "Manage sprint issues with automated tracking"
 ```
 
@@ -93,7 +93,7 @@ npx claude-flow@3.84.1 github issue-tracker \
 
 ```bash
 # Automated release management
-npx claude-flow@3.84.1 github release-manager \
+ruflo github release-manager \
   "Create v2.0.0 release with changelog and deployment"
 ```
 
@@ -105,7 +105,7 @@ npx claude-flow@3.84.1 github release-manager \
 
 ```bash
 # Optimize repository structure
-npx claude-flow@3.84.1 github repo-architect \
+ruflo github repo-architect \
   "Restructure monorepo with optimal organization"
 ```
 
@@ -131,7 +131,7 @@ gh pr view 123 --json files | \
 
 ```bash
 # Orchestrate CI/CD pipeline
-npx claude-flow@3.84.1 github ci-orchestrator \
+ruflo github ci-orchestrator \
   "Setup parallel test execution with smart caching"
 ```
 
@@ -519,19 +519,19 @@ run().catch(error => core.setFailed(error.message));
 #### Initialize GitHub Swarm
 ```javascript
 // Step 1: Initialize swarm coordination
-mcp__claude-flow__swarm_init {
+mcp__plugin_ruflo-core_ruflo__swarm_init {
   topology: "hierarchical",
   maxAgents: 8
 }
 
 // Step 2: Spawn specialized agents
-mcp__claude-flow__agent_spawn { agentType: "coordinator", name: "GitHub Coordinator" }
-mcp__claude-flow__agent_spawn { agentType: "reviewer", name: "Code Reviewer" }
-mcp__claude-flow__agent_spawn { agentType: "tester", name: "QA Agent" }
-mcp__claude-flow__agent_spawn { agentType: "analyst", name: "Security Analyst" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coordinator", name: "GitHub Coordinator" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Code Reviewer" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "tester", name: "QA Agent" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "analyst", name: "Security Analyst" }
 
 // Step 3: Orchestrate GitHub workflow
-mcp__claude-flow__task_create {
+mcp__plugin_ruflo-core_ruflo__task_create {
   type: "review",
   description: "Complete PR review and merge workflow",
   priority: "high"
@@ -541,17 +541,17 @@ mcp__claude-flow__task_create {
 #### GitHub Hooks Integration
 ```bash
 # Pre-task: Setup GitHub context
-npx claude-flow@3.84.1 hooks pre-task \
+ruflo hooks pre-task \
   --description "PR review workflow" \
   --context "pr-123"
 
 # During task: Track progress
-npx claude-flow@3.84.1 hooks notify \
+ruflo hooks notify \
   --message "Completed security scan" \
   --type "github-action"
 
 # Post-task: Export results
-npx claude-flow@3.84.1 hooks post-task \
+ruflo hooks post-task \
   --task-id "pr-review-123" \
   --export-github-summary
 ```
@@ -899,7 +899,7 @@ jobs:
 #### Example 3: Multi-Repo Synchronization
 ```bash
 # Synchronize multiple repositories
-npx claude-flow@3.84.1 github sync-coordinator \
+ruflo github sync-coordinator \
   "Synchronize version updates across:
    - github.com/org/repo-a
    - github.com/org/repo-b

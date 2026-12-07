@@ -89,23 +89,23 @@ tester: Read, Write, Bash, Glob
 
 ### Swarm Tools
 ```
-hierarchical-coordinator: mcp__claude-flow__swarm_*, mcp__claude-flow__agent_*
-mesh-coordinator: mcp__claude-flow__swarm_*, mcp__claude-flow__coordination_*
-adaptive-coordinator: mcp__claude-flow__topology_*, mcp__claude-flow__swarm_*
+hierarchical-coordinator: mcp__plugin_ruflo-core_ruflo__swarm_*, mcp__plugin_ruflo-core_ruflo__agent_*
+mesh-coordinator: mcp__plugin_ruflo-core_ruflo__swarm_*, mcp__plugin_ruflo-core_ruflo__coordination_*
+adaptive-coordinator: mcp__plugin_ruflo-core_ruflo__topology_*, mcp__plugin_ruflo-core_ruflo__swarm_*
 ```
 
 ### GitHub Tools
 ```
 pr-manager: mcp__github__*, Bash (gh CLI)
-code-review-swarm: mcp__github__*, mcp__claude-flow__swarm_*
-release-manager: mcp__github__*, mcp__claude-flow__workflow_*
+code-review-swarm: mcp__github__*, mcp__plugin_ruflo-core_ruflo__swarm_*
+release-manager: mcp__github__*, mcp__plugin_ruflo-core_ruflo__workflow_*
 ```
 
 ## Querying Capabilities
 
 ```bash
 # List all capabilities for an agent type
-npx @claude-flow/cli@3.84.1 agent spawn -t coder --help
+ruflo agent spawn -t coder --help
 
 # View agent definition
 cat .claude/agents/core/coder.md

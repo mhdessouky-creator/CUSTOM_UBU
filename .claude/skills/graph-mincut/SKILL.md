@@ -11,8 +11,8 @@ A minimum cut is the cheapest set of edges whose removal splits a graph in two. 
 
 | Question | Call |
 |---|---|
-| Natural split points in this codebase | `npx @claude-flow/cli analyze boundaries src/` (alias `mincut`) |
-| Which cluster this knowledge-graph node is in, and what its weakest boundary is | `mcp__claude-flow__agentdb_graph-pathfinder` with `algorithm: "dynamic-mincut"` |
+| Natural split points in this codebase | `ruflo analyze boundaries src/` (alias `mincut`) |
+| Which cluster this knowledge-graph node is in, and what its weakest boundary is | `mcp__plugin_ruflo-core_ruflo__agentdb_graph-pathfinder` with `algorithm: "dynamic-mincut"` |
 | Ranked neighbours, influence | same tool with `algorithm: "personalized-pagerank"` |
 
 Example pathfinder call:

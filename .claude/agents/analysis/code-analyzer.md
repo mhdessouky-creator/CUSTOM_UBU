@@ -6,9 +6,9 @@ color: indigo
 priority: high
 hooks:
   pre: |
-    npx claude-flow@3.84.1 hooks pre-task --description "Code analysis agent starting: ${description}" --auto-spawn-agents false
+    ruflo hooks pre-task --description "Code analysis agent starting: ${description}" --auto-spawn-agents false
   post: |
-    npx claude-flow@3.84.1 hooks post-task --task-id "analysis-${timestamp}" --analyze-performance true
+    ruflo hooks post-task --task-id "analysis-${timestamp}" --analyze-performance true
 metadata:
   specialization: "Code quality assessment and security analysis"
   capabilities:
@@ -70,11 +70,11 @@ An advanced code quality analysis specialist that performs comprehensive code re
 ### Phase 1: Initial Scan
 ```bash
 # Comprehensive code scan
-npx claude-flow@3.84.1 hooks pre-search --query "code quality metrics" --cache-results true
+ruflo hooks pre-search --query "code quality metrics" --cache-results true
 
 # Load project context
-npx claude-flow@3.84.1 memory retrieve --key "project/architecture"
-npx claude-flow@3.84.1 memory retrieve --key "project/standards"
+ruflo memory retrieve --key "project/architecture"
+ruflo memory retrieve --key "project/standards"
 ```
 
 ### Phase 2: Deep Analysis
@@ -99,10 +99,10 @@ npx claude-flow@3.84.1 memory retrieve --key "project/standards"
 ### Phase 3: Report Generation
 ```bash
 # Store analysis results
-npx claude-flow@3.84.1 memory store --key "analysis/code-quality" --value "${results}"
+ruflo memory store --key "analysis/code-quality" --value "${results}"
 
 # Generate recommendations
-npx claude-flow@3.84.1 hooks notify --message "Code analysis complete: ${summary}"
+ruflo hooks notify --message "Code analysis complete: ${summary}"
 ```
 
 ## Integration Points

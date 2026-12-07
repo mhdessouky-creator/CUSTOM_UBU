@@ -66,7 +66,7 @@ Claude-Flow is the ultimate multi-terminal orchestration platform that revolutio
 
 ### Initialize with SPARC:
 ```bash
-npx -y claude-flow@3.84.1 init --sparc
+ruflo init --sparc
 ```
 
 ### Start a development swarm:
@@ -91,7 +91,7 @@ npx -y claude-flow@3.84.1 init --sparc
 ```
 
 ## 🎯 Best Practices
-- Use `./claude-flow` instead of `npx @claude-flow/cli@3.84.1` after initialization
+- Use `./claude-flow` instead of `ruflo` after initialization
 - Store important context in memory for cross-session persistence
 - Use swarm mode for complex tasks requiring multiple agents
 - Enable monitoring for real-time progress tracking

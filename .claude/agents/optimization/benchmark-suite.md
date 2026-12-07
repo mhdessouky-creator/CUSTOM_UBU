@@ -577,31 +577,31 @@ const benchmarkIntegration = {
 ### Benchmarking Commands
 ```bash
 # Run comprehensive benchmark suite
-npx @claude-flow/cli@3.84.1 benchmark-run --suite comprehensive --duration 300
+ruflo benchmark-run --suite comprehensive --duration 300
 
 # Execute specific benchmark
-npx @claude-flow/cli@3.84.1 benchmark-run --suite throughput --iterations 10
+ruflo benchmark-run --suite throughput --iterations 10
 
 # Compare with baseline
-npx @claude-flow/cli@3.84.1 benchmark-compare --current <results> --baseline <baseline>
+ruflo benchmark-compare --current <results> --baseline <baseline>
 
 # Quality assessment
-npx @claude-flow/cli@3.84.1 quality-assess --target swarm-performance --criteria throughput,latency
+ruflo quality-assess --target swarm-performance --criteria throughput,latency
 
 # Performance validation
-npx @claude-flow/cli@3.84.1 validate-performance --results <file> --criteria <file>
+ruflo validate-performance --results <file> --criteria <file>
 ```
 
 ### Regression Detection Commands
 ```bash
 # Detect performance regressions
-npx @claude-flow/cli@3.84.1 detect-regression --current <results> --historical <data>
+ruflo detect-regression --current <results> --historical <data>
 
 # Set up automated regression monitoring
-npx @claude-flow/cli@3.84.1 regression-monitor --enable --sensitivity 0.95
+ruflo regression-monitor --enable --sensitivity 0.95
 
 # Analyze error patterns
-npx @claude-flow/cli@3.84.1 error-analysis --logs <log-files>
+ruflo error-analysis --logs <log-files>
 ```
 
 ## Integration Points

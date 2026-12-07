@@ -62,10 +62,10 @@ Pre-task and post-task hooks for SONA learning are available via:
 
 ```bash
 # Pre-task: Initialize trajectory
-npx claude-flow@3.84.1 hooks pre-task --description "$TASK"
+ruflo hooks pre-task --description "$TASK"
 
 # Post-task: Record outcome
-npx claude-flow@3.84.1 hooks post-task --task-id "$ID" --success true
+ruflo hooks post-task --task-id "$ID" --success true
 ```
 
 ## References

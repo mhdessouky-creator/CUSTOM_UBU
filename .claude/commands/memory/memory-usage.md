@@ -4,11 +4,11 @@ Manage persistent memory storage.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 memory store --key <key> --value <data> [--namespace <namespace>]
-npx @claude-flow/cli@3.84.1 memory retrieve --key <key> [--namespace <namespace>]
-npx @claude-flow/cli@3.84.1 memory list [--namespace <namespace>] [--limit <n>]
-npx @claude-flow/cli@3.84.1 memory delete --key <key> [--namespace <namespace>] [--force]
-npx @claude-flow/cli@3.84.1 memory purge --namespace <namespace> [--dry-run] [--force]
+ruflo memory store --key <key> --value <data> [--namespace <namespace>]
+ruflo memory retrieve --key <key> [--namespace <namespace>]
+ruflo memory list [--namespace <namespace>] [--limit <n>]
+ruflo memory delete --key <key> [--namespace <namespace>] [--force]
+ruflo memory purge --namespace <namespace> [--dry-run] [--force]
 ```
 
 `memory purge` permanently deletes every entry in a namespace.
@@ -24,17 +24,17 @@ npx @claude-flow/cli@3.84.1 memory purge --namespace <namespace> [--dry-run] [--
 ## Examples
 ```bash
 # Store memory
-npx @claude-flow/cli@3.84.1 memory store --key "project-config" --value '{"api": "v2"}'
+ruflo memory store --key "project-config" --value '{"api": "v2"}'
 
 # Retrieve memory
-npx @claude-flow/cli@3.84.1 memory retrieve --key "project-config"
+ruflo memory retrieve --key "project-config"
 
 # List entries
-npx @claude-flow/cli@3.84.1 memory list --limit 20
+ruflo memory list --limit 20
 
 # Delete one key
-npx @claude-flow/cli@3.84.1 memory delete --key "project-config" --force
+ruflo memory delete --key "project-config" --force
 
 # Preview permanently deleting every entry in a namespace
-npx @claude-flow/cli@3.84.1 memory purge --namespace "stale-cache" --dry-run
+ruflo memory purge --namespace "stale-cache" --dry-run
 ```

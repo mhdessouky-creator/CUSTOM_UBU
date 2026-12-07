@@ -544,10 +544,10 @@ Flow Nexus swarms integrate seamlessly with Claude Flow hooks:
 
 ```bash
 # Pre-task coordination setup
-npx claude-flow@3.84.1 hooks pre-task --description "Initialize swarm"
+ruflo hooks pre-task --description "Initialize swarm"
 
 # Post-task metrics export
-npx claude-flow@3.84.1 hooks post-task --task-id "swarm-execution"
+ruflo hooks post-task --task-id "swarm-execution"
 ```
 
 ## Common Use Cases

@@ -9,9 +9,9 @@ Two engines, for two different jobs:
 
 | You have | Use | Engine |
 |---|---|---|
-| An intent with a fixed rule: `var-to-const`, `remove-console`, `add-logging` | `mcp__claude-flow__hooks_codemod` | TypeScript compiler, formatting-preserving |
-| The new code for part of a file, such as a rewritten function | `mcp__claude-flow__hooks_fast-apply` | agent-booster (Morph-style fast apply) |
-| A change that needs judgement (add types, error handling, refactors) | `mcp__claude-flow__hooks_model-route`, then edit normally | a model |
+| An intent with a fixed rule: `var-to-const`, `remove-console`, `add-logging` | `mcp__plugin_ruflo-core_ruflo__hooks_codemod` | TypeScript compiler, formatting-preserving |
+| The new code for part of a file, such as a rewritten function | `mcp__plugin_ruflo-core_ruflo__hooks_fast-apply` | agent-booster (Morph-style fast apply) |
+| A change that needs judgement (add types, error handling, refactors) | `mcp__plugin_ruflo-core_ruflo__hooks_model-route`, then edit normally | a model |
 
 ## hooks_codemod
 
@@ -35,11 +35,11 @@ The result reports `confidence` (0-1) and `strategy` (for example `exact_replace
 
 ## Routing first
 
-`mcp__claude-flow__hooks_model-route` with `{"task": "..."}` returns `[CODEMOD_AVAILABLE]` when a codemod can do the whole job. Then call `hooks_codemod` instead of spending a model call.
+`mcp__plugin_ruflo-core_ruflo__hooks_model-route` with `{"task": "..."}` returns `[CODEMOD_AVAILABLE]` when a codemod can do the whole job. Then call `hooks_codemod` instead of spending a model call.
 
 ## CLI equivalents
 
 ```bash
-npx @claude-flow/cli mcp exec -t hooks_codemod -p '{"intent":"var-to-const","file":"src/a.js","dryRun":true}'
-npx @claude-flow/cli mcp exec -t hooks_fast-apply -p '{"file":"src/math.ts","edit":"<new function code>"}'
+ruflo mcp exec -t hooks_codemod -p '{"intent":"var-to-const","file":"src/a.js","dryRun":true}'
+ruflo mcp exec -t hooks_fast-apply -p '{"file":"src/math.ts","edit":"<new function code>"}'
 ```

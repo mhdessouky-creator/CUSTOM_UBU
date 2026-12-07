@@ -4,7 +4,7 @@ Hive Mind collective intelligence system for advanced swarm coordination.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 hive-mind [subcommand] [options]
+ruflo hive-mind [subcommand] [options]
 ```
 
 ## Subcommands
@@ -17,11 +17,11 @@ npx @claude-flow/cli@3.84.1 hive-mind [subcommand] [options]
 ## Examples
 ```bash
 # Initialize hive mind
-npx @claude-flow/cli@3.84.1 hive-mind init
+ruflo hive-mind init
 
 # Spawn swarm
-npx @claude-flow/cli@3.84.1 hive-mind spawn "Build microservices"
+ruflo hive-mind spawn "Build microservices"
 
 # Check status
-npx @claude-flow/cli@3.84.1 hive-mind status
+ruflo hive-mind status
 ```

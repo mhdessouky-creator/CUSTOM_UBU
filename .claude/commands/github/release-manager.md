@@ -16,7 +16,7 @@ Automated release coordination and deployment with ruv-swarm orchestration for s
 - `mcp__github__create_branch`
 - `mcp__github__push_files`
 - `mcp__github__create_issue`
-- `mcp__claude-flow__*` (all swarm coordination tools)
+- `mcp__plugin_ruflo-core_ruflo__*` (all swarm coordination tools)
 - `TodoWrite`, `TodoRead`, `Task`, `Bash`, `Read`, `Write`, `Edit`
 
 ## Usage Patterns
@@ -24,12 +24,12 @@ Automated release coordination and deployment with ruv-swarm orchestration for s
 ### 1. Coordinated Release Preparation
 ```javascript
 // Initialize release management swarm
-mcp__claude-flow__swarm_init { topology: "hierarchical", maxAgents: 6 }
-mcp__claude-flow__agent_spawn { agentType: "coordinator", name: "Release Coordinator" }
-mcp__claude-flow__agent_spawn { agentType: "tester", name: "QA Engineer" }
-mcp__claude-flow__agent_spawn { agentType: "reviewer", name: "Release Reviewer" }
-mcp__claude-flow__agent_spawn { agentType: "coder", name: "Version Manager" }
-mcp__claude-flow__agent_spawn { agentType: "analyst", name: "Deployment Analyst" }
+mcp__plugin_ruflo-core_ruflo__swarm_init { topology: "hierarchical", maxAgents: 6 }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coordinator", name: "Release Coordinator" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "tester", name: "QA Engineer" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Release Reviewer" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coder", name: "Version Manager" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "analyst", name: "Deployment Analyst" }
 
 // Create release preparation branch
 mcp__github__create_branch {
@@ -40,7 +40,7 @@ mcp__github__create_branch {
 }
 
 // Orchestrate release preparation
-mcp__claude-flow__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__task_orchestrate {
   task: "Prepare release v1.0.72 with comprehensive testing and validation",
   strategy: "sequential",
   priority: "critical"
@@ -179,13 +179,13 @@ This release is production-ready with comprehensive validation and testing.
 ```javascript
 [Single Message - Complete Release Management]:
   // Initialize comprehensive release swarm
-  mcp__claude-flow__swarm_init { topology: "star", maxAgents: 8 }
-  mcp__claude-flow__agent_spawn { agentType: "coordinator", name: "Release Director" }
-  mcp__claude-flow__agent_spawn { agentType: "tester", name: "QA Lead" }
-  mcp__claude-flow__agent_spawn { agentType: "reviewer", name: "Senior Reviewer" }
-  mcp__claude-flow__agent_spawn { agentType: "coder", name: "Version Controller" }
-  mcp__claude-flow__agent_spawn { agentType: "analyst", name: "Performance Analyst" }
-  mcp__claude-flow__agent_spawn { agentType: "researcher", name: "Compatibility Checker" }
+  mcp__plugin_ruflo-core_ruflo__swarm_init { topology: "star", maxAgents: 8 }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coordinator", name: "Release Director" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "tester", name: "QA Lead" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Senior Reviewer" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coder", name: "Version Controller" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "analyst", name: "Performance Analyst" }
+  mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "researcher", name: "Compatibility Checker" }
   
   // Create release branch and prepare files using gh CLI
   Bash("gh api repos/:owner/:repo/git/refs --method POST -f ref='refs/heads/release/v1.0.72' -f sha=$(gh api repos/:owner/:repo/git/refs/heads/main --jq '.object.sha')")
@@ -224,7 +224,7 @@ This release is production-ready with comprehensive validation and testing.
   ]}
   
   // Store release state
-  mcp__claude-flow__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_usage {
     action: "store", 
     key: "release/v1.0.72/status",
     value: {
@@ -322,7 +322,7 @@ jobs:
           cd claude-code-flow/claude-code-flow && npm install && npm test
           cd ../../ruv-swarm/npm && npm install && npm test:all
       - name: Validate Release
-        run: npx @claude-flow/cli@3.84.1 release validate
+        run: ruflo release validate
 ```
 
 ## Monitoring and Metrics

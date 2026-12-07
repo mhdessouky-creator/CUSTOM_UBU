@@ -68,15 +68,15 @@ Lead (you) ←→ architect ←→ developer ←→ tester ←→ reviewer
 ```javascript
 // ALL agents in ONE message, each knows WHO to message next
 Agent({ prompt: "Research the codebase. SendMessage findings to 'architect'.",
-  subagent_type: "researcher", name: "researcher", run_in_background: true })
+  subagent_type: "ruflo-core:researcher", name: "researcher", run_in_background: true })
 Agent({ prompt: "Wait for 'researcher'. Design solution. SendMessage to 'coder'.",
-  subagent_type: "system-architect", name: "architect", run_in_background: true })
+  subagent_type: "ruflo-swarm:architect", name: "architect", run_in_background: true })
 Agent({ prompt: "Wait for 'architect'. Implement it. SendMessage to 'tester'.",
-  subagent_type: "coder", name: "coder", run_in_background: true })
+  subagent_type: "ruflo-core:coder", name: "coder", run_in_background: true })
 Agent({ prompt: "Wait for 'coder'. Write tests. SendMessage results to 'reviewer'.",
-  subagent_type: "tester", name: "tester", run_in_background: true })
+  subagent_type: "tdd-london-swarm", name: "tester", run_in_background: true })
 Agent({ prompt: "Wait for 'tester'. Review code quality and security.",
-  subagent_type: "reviewer", name: "reviewer", run_in_background: true })
+  subagent_type: "ruflo-core:reviewer", name: "reviewer", run_in_background: true })
 
 // Kick off the pipeline
 SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
@@ -119,13 +119,13 @@ ruflo swarm init --topology hierarchical --max-agents 8 --strategy specialized
 
 | Code | Task | Agents | Topology |
 |------|------|--------|----------|
-| 1 | Bug Fix | coordinator, researcher, coder, tester | hierarchical/specialized |
-| 3 | Feature | coordinator, architect, coder, tester, reviewer | hierarchical/specialized |
-| 5 | Refactor | coordinator, architect, coder, reviewer | hierarchical/specialized |
-| 7 | Performance | coordinator, perf-engineer, coder | hierarchical/specialized |
-| 9 | Security | coordinator, security-architect, auditor | hierarchical/specialized |
-| 11 | Memory | coordinator, memory-specialist, perf-engineer | hierarchical/specialized |
-| 13 | Docs | researcher, api-docs | mesh/balanced |
+| 1 | Bug Fix | ruflo-swarm:coordinator, ruflo-core:researcher, ruflo-core:coder, tdd-london-swarm | hierarchical/specialized |
+| 3 | Feature | ruflo-swarm:coordinator, ruflo-swarm:architect, ruflo-core:coder, tdd-london-swarm, ruflo-core:reviewer | hierarchical/specialized |
+| 5 | Refactor | ruflo-swarm:coordinator, ruflo-swarm:architect, ruflo-core:coder, ruflo-core:reviewer | hierarchical/specialized |
+| 7 | Performance | ruflo-swarm:coordinator, performance-engineer, ruflo-core:coder | hierarchical/specialized |
+| 9 | Security | ruflo-swarm:coordinator, security-architect, ruflo-core:reviewer | hierarchical/specialized |
+| 11 | Memory | ruflo-swarm:coordinator, swarm-memory-manager, performance-engineer | hierarchical/specialized |
+| 13 | Docs | ruflo-core:researcher, api-docs | mesh/balanced |
 
 - Coding swarms: hierarchical, 6-8 agents, specialized roles, short task cycles with a verification gate.
 - Call the MCP coordination tool and spawn the Agent-tool workers in the same message; MCP coordinates, agents do the work.
@@ -199,14 +199,14 @@ ruflo hooks worker dispatch --trigger audit
 
 ## Agents
 
-**Core**: `coder`, `reviewer`, `tester`, `planner`, `researcher`
+**Core (plugin)**: `ruflo-core:coder`, `ruflo-core:reviewer`, `ruflo-core:researcher`, `ruflo-swarm:architect`, `ruflo-swarm:coordinator`; testing: `tdd-london-swarm`, `production-validator`; planning: `planner`
 **Architecture**: `system-architect`, `backend-dev`, `mobile-dev`
-**Security**: `security-architect`, `security-auditor`
+**Security**: `security-architect`, `security-architect-aidefence`, `security-manager`
 **Performance**: `performance-engineer`, `perf-analyzer`
 **Coordination**: `hierarchical-coordinator`, `mesh-coordinator`, `adaptive-coordinator`
 **GitHub**: `pr-manager`, `code-review-swarm`, `issue-tracker`, `release-manager`
 
-Any string works as a custom agent type.
+Use only agent names that exist in `.claude/agents` or an enabled plugin; an unknown name fails.
 
 ## Build & Test
 

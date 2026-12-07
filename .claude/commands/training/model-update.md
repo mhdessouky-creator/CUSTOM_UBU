@@ -4,7 +4,7 @@ Update neural models with new data.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 training model-update [options]
+ruflo training model-update [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 training model-update [options]
 ## Examples
 ```bash
 # Update all models
-npx @claude-flow/cli@3.84.1 training model-update
+ruflo training model-update
 
 # Specific model
-npx @claude-flow/cli@3.84.1 training model-update --model agent-selector
+ruflo training model-update --model agent-selector
 
 # Incremental with validation
-npx @claude-flow/cli@3.84.1 training model-update --incremental --validate
+ruflo training model-update --incremental --validate
 ```

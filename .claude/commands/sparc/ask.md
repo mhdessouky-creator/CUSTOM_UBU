@@ -36,7 +36,7 @@ Help users craft `new_task` messages to delegate effectively, and always remind 
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "ask",
   task_description: "help me choose the right mode",
   options: {
@@ -49,16 +49,16 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run ask "help me choose the right mode"
+ruflo sparc run ask "help me choose the right mode"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run ask "help me choose the right mode"
+ruflo sparc run ask "help me choose the right mode"
 
 # With namespace
-npx @claude-flow/cli@3.84.1 sparc run ask "your task" --namespace ask
+ruflo sparc run ask "your task" --namespace ask
 
 # Non-interactive mode
-npx @claude-flow/cli@3.84.1 sparc run ask "your task" --non-interactive
+ruflo sparc run ask "your task" --non-interactive
 ```
 
 ### Option 3: Local Installation
@@ -72,7 +72,7 @@ npx @claude-flow/cli@3.84.1 sparc run ask "your task" --non-interactive
 ### Using MCP Tools (Preferred)
 ```javascript
 // Store mode-specific context
-mcp__claude-flow__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_usage {
   action: "store",
   key: "ask_context",
   value: "important decisions",
@@ -80,7 +80,7 @@ mcp__claude-flow__memory_usage {
 }
 
 // Query previous work
-mcp__claude-flow__memory_search {
+mcp__plugin_ruflo-core_ruflo__memory_search {
   pattern: "ask",
   namespace: "ask",
   limit: 5
@@ -90,8 +90,8 @@ mcp__claude-flow__memory_search {
 ### Using NPX CLI (Fallback)
 ```bash
 # Store mode-specific context
-npx @claude-flow/cli@3.84.1 memory store --key "ask_context" --value "important decisions" --namespace ask
+ruflo memory store --key "ask_context" --value "important decisions" --namespace ask
 
 # Query previous work
-npx @claude-flow/cli@3.84.1 memory search --query "ask" --limit 5
+ruflo memory search --query "ask" --limit 5
 ```

@@ -19,15 +19,15 @@ Orchestrates multi-agent swarms using agentic-flow's advanced coordination syste
 
 ```bash
 # Initialize swarm
-npx @claude-flow/cli@3.84.1 swarm init --topology mesh --max-agents 5
+ruflo swarm init --topology mesh --max-agents 5
 
 # Spawn agents
-npx @claude-flow/cli@3.84.1 agent spawn --type coder
-npx @claude-flow/cli@3.84.1 agent spawn --type tester
-npx @claude-flow/cli@3.84.1 agent spawn --type reviewer
+ruflo agent spawn --type coder
+ruflo agent spawn --type tester
+ruflo agent spawn --type reviewer
 
 # Create a task (queued; assign it with `task assign`)
-npx @claude-flow/cli@3.84.1 task create \
+ruflo task create \
   --type implementation \
   --description "Build REST API with tests"
 ```
@@ -147,13 +147,13 @@ const metrics = await swarm.getMetrics();
 
 ```bash
 # Pre-task coordination
-npx @claude-flow/cli@3.84.1 hooks pre-task --description "Build API"
+ruflo hooks pre-task --description "Build API"
 
 # Post-task synchronization
-npx @claude-flow/cli@3.84.1 hooks post-task --task-id "task-123"
+ruflo hooks post-task --task-id "task-123"
 
 # Session restore
-npx @claude-flow/cli@3.84.1 hooks session-restore --session-id "swarm-001"
+ruflo hooks session-restore --session-id "swarm-001"
 ```
 
 ## Best Practices

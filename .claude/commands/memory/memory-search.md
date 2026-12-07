@@ -4,7 +4,7 @@ Search through stored memory.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 memory search --query <text> [options]
+ruflo memory search --query <text> [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 memory search --query <text> [options]
 ## Examples
 ```bash
 # Search memory
-npx @claude-flow/cli@3.84.1 memory search --query "authentication"
+ruflo memory search --query "authentication"
 
 # Keyword search
-npx @claude-flow/cli@3.84.1 memory search --query "api" --type keyword
+ruflo memory search --query "api" --type keyword
 
 # Limited results
-npx @claude-flow/cli@3.84.1 memory search --query "config" --limit 10
+ruflo memory search --query "config" --limit 10
 ```

@@ -7,7 +7,7 @@ Performance optimization with systematic analysis and improvements.
 
 ### Option 1: Using MCP Tools (Preferred in Claude Code)
 ```javascript
-mcp__claude-flow__sparc_mode {
+mcp__plugin_ruflo-core_ruflo__sparc_mode {
   mode: "optimizer",
   task_description: "optimize application performance",
   options: {
@@ -20,10 +20,10 @@ mcp__claude-flow__sparc_mode {
 ### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
 # Use when running from terminal or MCP tools unavailable
-npx @claude-flow/cli@3.84.1 sparc run optimizer "optimize application performance"
+ruflo sparc run optimizer "optimize application performance"
 
 # For alpha features
-npx claude-flow@3.84.1 sparc run optimizer "optimize application performance"
+ruflo sparc run optimizer "optimize application performance"
 ```
 
 ### Option 3: Local Installation

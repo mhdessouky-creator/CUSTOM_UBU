@@ -54,14 +54,14 @@ Collect and aggregate results from headless Codex workers stored in shared memor
 
 ```bash
 # List all results
-npx claude-flow@3.84.1 memory list --namespace {{namespace}}
+ruflo memory list --namespace {{namespace}}
 
 # Search for specific patterns
-npx claude-flow@3.84.1 memory search -q "{{filter}}" -n {{namespace}}
+ruflo memory search -q "{{filter}}" -n {{namespace}}
 
 # Get detailed entries
 {{#each results}}
-npx claude-flow@3.84.1 memory get -k "{{this.key}}" -n {{namespace}}
+ruflo memory get -k "{{this.key}}" -n {{namespace}}
 {{/each}}
 ```
 

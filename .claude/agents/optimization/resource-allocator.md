@@ -600,34 +600,34 @@ const resourceIntegration = {
 ### Resource Management Commands
 ```bash
 # Analyze resource usage
-npx @claude-flow/cli@3.84.1 metrics-collect --components ["cpu", "memory", "network"]
+ruflo metrics-collect --components ["cpu", "memory", "network"]
 
 # Optimize resource allocation
-npx @claude-flow/cli@3.84.1 daa-resource-alloc --resources <resource-config>
+ruflo daa-resource-alloc --resources <resource-config>
 
 # Predictive scaling
-npx @claude-flow/cli@3.84.1 swarm-scale --swarm-id <id> --target-size <size>
+ruflo swarm-scale --swarm-id <id> --target-size <size>
 
 # Performance profiling
-npx @claude-flow/cli@3.84.1 performance-report --format detailed --timeframe 24h
+ruflo performance-report --format detailed --timeframe 24h
 
 # Circuit breaker configuration
-npx @claude-flow/cli@3.84.1 fault-tolerance --strategy circuit-breaker --config <config>
+ruflo fault-tolerance --strategy circuit-breaker --config <config>
 ```
 
 ### Optimization Commands
 ```bash
 # Run performance optimization
-npx @claude-flow/cli@3.84.1 optimize-performance --swarm-id <id> --strategy adaptive
+ruflo optimize-performance --swarm-id <id> --strategy adaptive
 
 # Generate resource forecasts
-npx @claude-flow/cli@3.84.1 forecast-resources --time-horizon 3600 --confidence 0.95
+ruflo forecast-resources --time-horizon 3600 --confidence 0.95
 
 # Profile system performance
-npx @claude-flow/cli@3.84.1 profile-performance --duration 60000 --components all
+ruflo profile-performance --duration 60000 --components all
 
 # Analyze bottlenecks
-npx @claude-flow/cli@3.84.1 bottleneck-analyze --component swarm-coordination
+ruflo bottleneck-analyze --component swarm-coordination
 ```
 
 ## Integration Points

@@ -1,7 +1,7 @@
 ---
 name: github-modes
 description: Comprehensive GitHub integration modes for workflow orchestration, PR management, and repository coordination with batch optimization
-tools: mcp__claude-flow__swarm_init, mcp__claude-flow__agent_spawn, mcp__claude-flow__task_orchestrate, Bash, TodoWrite, Read, Write
+tools: mcp__plugin_ruflo-core_ruflo__swarm_init, mcp__plugin_ruflo-core_ruflo__agent_spawn, mcp__plugin_ruflo-core_ruflo__task_orchestrate, Bash, TodoWrite, Read, Write
 color: purple
 type: development
 capabilities:
@@ -163,11 +163,11 @@ All GitHub modes can be enhanced with ruv-swarm coordination:
 
 ```javascript
 // Initialize swarm for GitHub workflow
-mcp__claude-flow__swarm_init { topology: "hierarchical", maxAgents: 5 }
-mcp__claude-flow__agent_spawn { agentType: "coordinator", name: "GitHub Coordinator" }
-mcp__claude-flow__agent_spawn { agentType: "reviewer", name: "Code Reviewer" }
-mcp__claude-flow__agent_spawn { agentType: "tester", name: "QA Agent" }
+mcp__plugin_ruflo-core_ruflo__swarm_init { topology: "hierarchical", maxAgents: 5 }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coordinator", name: "GitHub Coordinator" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Code Reviewer" }
+mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "tester", name: "QA Agent" }
 
 // Execute GitHub workflow with coordination
-mcp__claude-flow__task_orchestrate { task: "GitHub workflow", strategy: "parallel" }
+mcp__plugin_ruflo-core_ruflo__task_orchestrate { task: "GitHub workflow", strategy: "parallel" }
 ```

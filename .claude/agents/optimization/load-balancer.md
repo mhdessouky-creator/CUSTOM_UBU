@@ -353,28 +353,28 @@ class CircuitBreaker {
 ### Load Balancing Commands
 ```bash
 # Initialize load balancer
-npx @claude-flow/cli@3.84.1 agent spawn load-balancer --type coordinator
+ruflo agent spawn load-balancer --type coordinator
 
 # Start load balancing
-npx @claude-flow/cli@3.84.1 load-balance --swarm-id <id> --strategy adaptive
+ruflo load-balance --swarm-id <id> --strategy adaptive
 
 # Monitor load distribution
-npx @claude-flow/cli@3.84.1 agent-metrics --type load-balancer
+ruflo agent-metrics --type load-balancer
 
 # Adjust balancing parameters
-npx @claude-flow/cli@3.84.1 config-manage --action update --config '{"stealThreshold": 5, "agingBoost": 10}'
+ruflo config-manage --action update --config '{"stealThreshold": 5, "agingBoost": 10}'
 ```
 
 ### Performance Monitoring
 ```bash
 # Real-time load monitoring
-npx @claude-flow/cli@3.84.1 performance-report --format detailed
+ruflo performance-report --format detailed
 
 # Bottleneck analysis
-npx @claude-flow/cli@3.84.1 bottleneck-analyze --component swarm-coordination
+ruflo bottleneck-analyze --component swarm-coordination
 
 # Resource utilization tracking
-npx @claude-flow/cli@3.84.1 metrics-collect --components ["load-balancer", "task-queue"]
+ruflo metrics-collect --components ["load-balancer", "task-queue"]
 ```
 
 ## Integration Points

@@ -4,7 +4,7 @@ Optimize swarm topology for current workload.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 optimization topology-optimize [options]
+ruflo optimization topology-optimize [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 optimization topology-optimize [options]
 ## Examples
 ```bash
 # Analyze and suggest
-npx @claude-flow/cli@3.84.1 optimization topology-optimize --analyze-first
+ruflo optimization topology-optimize --analyze-first
 
 # Optimize for speed
-npx @claude-flow/cli@3.84.1 optimization topology-optimize --target speed
+ruflo optimization topology-optimize --target speed
 
 # Apply changes
-npx @claude-flow/cli@3.84.1 optimization topology-optimize --target efficiency --apply
+ruflo optimization topology-optimize --target efficiency --apply
 ```

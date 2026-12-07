@@ -4,7 +4,7 @@ View agent performance metrics.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 agent metrics [options]
+ruflo agent metrics [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 agent metrics [options]
 ## Examples
 ```bash
 # All agents metrics
-npx @claude-flow/cli@3.84.1 agent metrics
+ruflo agent metrics
 
 # Specific agent
-npx @claude-flow/cli@3.84.1 agent metrics --agent-id agent-001
+ruflo agent metrics --agent-id agent-001
 
 # Last hour
-npx @claude-flow/cli@3.84.1 agent metrics --period 1h
+ruflo agent metrics --period 1h
 ```

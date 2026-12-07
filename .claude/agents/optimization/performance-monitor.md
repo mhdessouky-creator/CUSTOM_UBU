@@ -582,31 +582,31 @@ class DashboardProvider {
 ### Monitoring Commands
 ```bash
 # Start comprehensive monitoring
-npx @claude-flow/cli@3.84.1 performance-report --format detailed --timeframe 24h
+ruflo performance-report --format detailed --timeframe 24h
 
 # Real-time bottleneck analysis
-npx @claude-flow/cli@3.84.1 bottleneck-analyze --component swarm-coordination
+ruflo bottleneck-analyze --component swarm-coordination
 
 # Health check all components
-npx @claude-flow/cli@3.84.1 health-check --components ["swarm", "agents", "coordination"]
+ruflo health-check --components ["swarm", "agents", "coordination"]
 
 # Collect specific metrics
-npx @claude-flow/cli@3.84.1 metrics-collect --components ["cpu", "memory", "network"]
+ruflo metrics-collect --components ["cpu", "memory", "network"]
 
 # Monitor SLA compliance
-npx @claude-flow/cli@3.84.1 sla-monitor --service swarm-coordination --threshold 99.9
+ruflo sla-monitor --service swarm-coordination --threshold 99.9
 ```
 
 ### Alert Configuration
 ```bash
 # Configure performance alerts
-npx @claude-flow/cli@3.84.1 alert-config --metric cpu_usage --threshold 80 --severity warning
+ruflo alert-config --metric cpu_usage --threshold 80 --severity warning
 
 # Set up anomaly detection
-npx @claude-flow/cli@3.84.1 anomaly-setup --models ["statistical", "ml", "time_series"]
+ruflo anomaly-setup --models ["statistical", "ml", "time_series"]
 
 # Configure notification channels
-npx @claude-flow/cli@3.84.1 notification-config --channels ["slack", "email", "webhook"]
+ruflo notification-config --channels ["slack", "email", "webhook"]
 ```
 
 ## Integration Points

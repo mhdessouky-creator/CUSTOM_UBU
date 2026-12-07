@@ -4,7 +4,7 @@ Automatically select optimal workflow based on task type.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 automation workflow-select [options]
+ruflo automation workflow-select [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 automation workflow-select [options]
 ## Examples
 ```bash
 # Select workflow for task
-npx @claude-flow/cli@3.84.1 automation workflow-select --task "Deploy to production"
+ruflo automation workflow-select --task "Deploy to production"
 
 # With constraints
-npx @claude-flow/cli@3.84.1 automation workflow-select --constraints "no-downtime,rollback"
+ruflo automation workflow-select --constraints "no-downtime,rollback"
 
 # Preview mode
-npx @claude-flow/cli@3.84.1 automation workflow-select --task "Database migration" --preview
+ruflo automation workflow-select --task "Database migration" --preview
 ```

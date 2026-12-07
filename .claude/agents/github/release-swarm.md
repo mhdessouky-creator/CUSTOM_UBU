@@ -17,24 +17,24 @@ tools:
   - mcp__github__create_branch
   - mcp__github__push_files
   - mcp__github__create_issue
-  - mcp__claude-flow__swarm_init
-  - mcp__claude-flow__agent_spawn
-  - mcp__claude-flow__task_orchestrate
-  - mcp__claude-flow__parallel_execute
-  - mcp__claude-flow__load_balance
+  - mcp__plugin_ruflo-core_ruflo__swarm_init
+  - mcp__plugin_ruflo-core_ruflo__agent_spawn
+  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__parallel_execute
+  - mcp__plugin_ruflo-core_ruflo__load_balance
 hooks:
   pre_task: |
     echo "🐝 Initializing release swarm coordination..."
-    npx claude-flow@3.84.1 hook pre-task --mode release-swarm --init-swarm
+    ruflo hook pre-task --mode release-swarm --init-swarm
   post_edit: |
     echo "🔄 Synchronizing release swarm state and validating changes..."
-    npx claude-flow@3.84.1 hook post-edit --mode release-swarm --sync-swarm
+    ruflo hook post-edit --mode release-swarm --sync-swarm
   post_task: |
     echo "🎯 Release swarm task completed. Coordinating final deployment..."
-    npx claude-flow@3.84.1 hook post-task --mode release-swarm --finalize-release
+    ruflo hook post-task --mode release-swarm --finalize-release
   notification: |
     echo "📡 Broadcasting release completion across all swarm agents..."
-    npx claude-flow@3.84.1 hook notification --mode release-swarm --broadcast
+    ruflo hook notification --mode release-swarm --broadcast
 ---
 
 # Release Swarm - Intelligent Release Automation
@@ -56,7 +56,7 @@ MERGED_PRS=$(gh pr list --state merged --base main --json number,title,labels,me
   --jq ".[] | select(.mergedAt > \"$(gh release view $LAST_TAG --json publishedAt -q .publishedAt)\")")  
 
 # Plan release with commit analysis
-npx claude-flow@3.84.1 github release-plan \
+ruflo github release-plan \
   --commits "$COMMITS" \
   --merged-prs "$MERGED_PRS" \
   --analyze-commits \
@@ -68,7 +68,7 @@ npx claude-flow@3.84.1 github release-plan \
 ### 2. Automated Versioning
 ```bash
 # Smart version bumping
-npx claude-flow@3.84.1 github release-version \
+ruflo github release-version \
   --strategy "semantic" \
   --analyze-changes \
   --check-breaking \
@@ -81,7 +81,7 @@ npx claude-flow@3.84.1 github release-version \
 # Generate changelog from PRs and commits
 CHANGELOG=$(gh api repos/:owner/:repo/compare/${LAST_TAG}...HEAD \
   --jq '.commits[].commit.message' | \
-  npx claude-flow@3.84.1 github generate-changelog)
+  ruflo github generate-changelog)
 
 # Create release draft
 gh release create v2.0.0 \
@@ -91,7 +91,7 @@ gh release create v2.0.0 \
   --target main
 
 # Run release orchestration
-npx claude-flow@3.84.1 github release-create \
+ruflo github release-create \
   --version "2.0.0" \
   --changelog "$CHANGELOG" \
   --build-artifacts \
@@ -173,7 +173,7 @@ COMMITS=$(gh api repos/:owner/:repo/compare/v1.0.0...HEAD \
   --jq '.commits[].commit.message')
 
 # Generate categorized changelog
-CHANGELOG=$(npx claude-flow@3.84.1 github changelog \
+CHANGELOG=$(ruflo github changelog \
   --prs "$PRS" \
   --commits "$COMMITS" \
   --contributors "$CONTRIBUTORS" \
@@ -202,7 +202,7 @@ gh pr create \
 ### Version Agent
 ```bash
 # Determine next version
-npx claude-flow@3.84.1 github version-suggest \
+ruflo github version-suggest \
   --current v1.2.3 \
   --analyze-commits \
   --check-compatibility \
@@ -219,7 +219,7 @@ npx claude-flow@3.84.1 github version-suggest \
 ### Build Agent
 ```bash
 # Coordinate multi-platform builds
-npx claude-flow@3.84.1 github release-build \
+ruflo github release-build \
   --platforms "linux,macos,windows" \
   --architectures "x64,arm64" \
   --parallel \
@@ -236,7 +236,7 @@ npx claude-flow@3.84.1 github release-build \
 ### Test Agent
 ```bash
 # Pre-release testing
-npx claude-flow@3.84.1 github release-test \
+ruflo github release-test \
   --suites "unit,integration,e2e,performance" \
   --environments "node:16,node:18,node:20" \
   --fail-fast false \
@@ -246,7 +246,7 @@ npx claude-flow@3.84.1 github release-test \
 ### Deploy Agent
 ```bash
 # Multi-target deployment
-npx claude-flow@3.84.1 github release-deploy \
+ruflo github release-deploy \
   --targets "npm,docker,github,s3" \
   --staged-rollout \
   --monitor-metrics \
@@ -281,7 +281,7 @@ deployment:
 ### 2. Multi-Repo Releases
 ```bash
 # Coordinate releases across repos
-npx claude-flow@3.84.1 github multi-release \
+ruflo github multi-release \
   --repos "frontend:v2.0.0,backend:v2.1.0,cli:v1.5.0" \
   --ensure-compatibility \
   --atomic-release \
@@ -291,7 +291,7 @@ npx claude-flow@3.84.1 github multi-release \
 ### 3. Hotfix Automation
 ```bash
 # Emergency hotfix process
-npx claude-flow@3.84.1 github hotfix \
+ruflo github hotfix \
   --issue 789 \
   --target-version v1.2.4 \
   --cherry-pick-commits \
@@ -329,7 +329,7 @@ jobs:
           PRS=$(gh pr list --state merged --base main --json number,title,labels,author \
             --search "merged:>=$(gh release view $PREV_TAG --json publishedAt -q .publishedAt)")
           
-          npx claude-flow@3.84.1 github release-init \
+          ruflo github release-init \
             --tag $RELEASE_TAG \
             --previous-tag $PREV_TAG \
             --prs "$PRS" \
@@ -338,7 +338,7 @@ jobs:
       - name: Generate Release Assets
         run: |
           # Generate changelog from PR data
-          CHANGELOG=$(npx claude-flow@3.84.1 github release-changelog \
+          CHANGELOG=$(ruflo github release-changelog \
             --format markdown)
           
           # Update release notes
@@ -346,7 +346,7 @@ jobs:
             --notes "$CHANGELOG"
           
           # Generate and upload assets
-          npx claude-flow@3.84.1 github release-assets \
+          ruflo github release-assets \
             --changelog \
             --binaries \
             --documentation
@@ -361,7 +361,7 @@ jobs:
       - name: Publish Release
         run: |
           # Publish to package registries
-          npx claude-flow@3.84.1 github release-publish \
+          ruflo github release-publish \
             --platforms all
           
           # Create announcement issue
@@ -374,7 +374,7 @@ jobs:
 ### Continuous Deployment
 ```bash
 # Automated deployment pipeline
-npx claude-flow@3.84.1 github cd-pipeline \
+ruflo github cd-pipeline \
   --trigger "merge-to-main" \
   --auto-version \
   --deploy-on-success \
@@ -386,7 +386,7 @@ npx claude-flow@3.84.1 github cd-pipeline \
 ### Pre-Release Checks
 ```bash
 # Comprehensive validation
-npx claude-flow@3.84.1 github release-validate \
+ruflo github release-validate \
   --checks "
     version-conflicts,
     dependency-compatibility,
@@ -401,7 +401,7 @@ npx claude-flow@3.84.1 github release-validate \
 ### Compatibility Testing
 ```bash
 # Test backward compatibility
-npx claude-flow@3.84.1 github compat-test \
+ruflo github compat-test \
   --previous-versions "v1.0,v1.1,v1.2" \
   --api-contracts \
   --data-migrations \
@@ -411,7 +411,7 @@ npx claude-flow@3.84.1 github compat-test \
 ### Security Scanning
 ```bash
 # Security validation
-npx claude-flow@3.84.1 github release-security \
+ruflo github release-security \
   --scan-dependencies \
   --check-secrets \
   --audit-permissions \
@@ -423,7 +423,7 @@ npx claude-flow@3.84.1 github release-security \
 ### Release Monitoring
 ```bash
 # Monitor release health
-npx claude-flow@3.84.1 github release-monitor \
+ruflo github release-monitor \
   --version v2.0.0 \
   --metrics "error-rate,latency,throughput" \
   --alert-thresholds \
@@ -433,7 +433,7 @@ npx claude-flow@3.84.1 github release-monitor \
 ### Automated Rollback
 ```bash
 # Configure auto-rollback
-npx claude-flow@3.84.1 github rollback-config \
+ruflo github rollback-config \
   --triggers '{
     "error-rate": ">5%",
     "latency-p99": ">1000ms",
@@ -446,7 +446,7 @@ npx claude-flow@3.84.1 github rollback-config \
 ### Release Analytics
 ```bash
 # Analyze release performance
-npx claude-flow@3.84.1 github release-analytics \
+ruflo github release-analytics \
   --version v2.0.0 \
   --compare-with v1.9.0 \
   --metrics "adoption,performance,stability" \
@@ -458,7 +458,7 @@ npx claude-flow@3.84.1 github release-analytics \
 ### Auto-Generated Docs
 ```bash
 # Update documentation
-npx claude-flow@3.84.1 github release-docs \
+ruflo github release-docs \
   --api-changes \
   --migration-guide \
   --example-updates \
@@ -531,7 +531,7 @@ Thanks to all contributors who made this release possible!
 ### NPM Package Release
 ```bash
 # NPM package release
-npx claude-flow@3.84.1 github npm-release \
+ruflo github npm-release \
   --version patch \
   --test-all \
   --publish-beta \
@@ -541,7 +541,7 @@ npx claude-flow@3.84.1 github npm-release \
 ### Docker Image Release
 ```bash
 # Docker multi-arch release
-npx claude-flow@3.84.1 github docker-release \
+ruflo github docker-release \
   --platforms "linux/amd64,linux/arm64" \
   --tags "latest,v2.0.0,stable" \
   --scan-vulnerabilities \
@@ -551,7 +551,7 @@ npx claude-flow@3.84.1 github docker-release \
 ### Mobile App Release
 ```bash
 # Mobile app store release
-npx claude-flow@3.84.1 github mobile-release \
+ruflo github mobile-release \
   --platforms "ios,android" \
   --build-release \
   --submit-review \
@@ -563,7 +563,7 @@ npx claude-flow@3.84.1 github mobile-release \
 ### Hotfix Process
 ```bash
 # Emergency hotfix
-npx claude-flow@3.84.1 github emergency-release \
+ruflo github emergency-release \
   --severity critical \
   --bypass-checks security-only \
   --fast-track \
@@ -573,7 +573,7 @@ npx claude-flow@3.84.1 github emergency-release \
 ### Rollback Procedure
 ```bash
 # Immediate rollback
-npx claude-flow@3.84.1 github rollback \
+ruflo github rollback \
   --to-version v1.9.9 \
   --reason "Critical bug in v2.0.0" \
   --preserve-data \

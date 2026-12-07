@@ -9,10 +9,10 @@ description: "Semantic vector search and 1-bit RaBitQ quantization over ruflo me
 
 | Need | Use | Backed by |
 |---|---|---|
-| Search stored memories by meaning | `mcp__claude-flow__memory_search` | ONNX all-MiniLM-L6-v2 (384-dim) + HNSW |
-| Store a memory with an embedding | `mcp__claude-flow__memory_store` | same |
-| Compress a large store, fast approximate search | `mcp__claude-flow__embeddings_rabitq_build` then `mcp__claude-flow__embeddings_rabitq_search` | `@ruvector/rabitq-wasm` (1-bit RaBitQ + exact rerank) |
-| Check what the quantized index holds | `mcp__claude-flow__embeddings_rabitq_status` | same |
+| Search stored memories by meaning | `mcp__plugin_ruflo-core_ruflo__memory_search` | ONNX all-MiniLM-L6-v2 (384-dim) + HNSW |
+| Store a memory with an embedding | `mcp__plugin_ruflo-core_ruflo__memory_store` | same |
+| Compress a large store, fast approximate search | `mcp__plugin_ruflo-core_ruflo__embeddings_rabitq_build` then `mcp__plugin_ruflo-core_ruflo__embeddings_rabitq_search` | `@ruvector/rabitq-wasm` (1-bit RaBitQ + exact rerank) |
+| Check what the quantized index holds | `mcp__plugin_ruflo-core_ruflo__embeddings_rabitq_status` | same |
 | A standalone vector DB in your own code | `npm i ruvector` (`new VectorDb({ dimensions })`) | ruvector native/WASM |
 
 ## Workflow
@@ -30,7 +30,7 @@ description: "Semantic vector search and 1-bit RaBitQ quantization over ruflo me
 ## CLI equivalents (for shells and Codex)
 
 ```bash
-npx @claude-flow/cli memory search --query "auth token refresh" --limit 10
-npx @claude-flow/cli memory store --key "pattern-auth" --value "JWT with refresh" --namespace patterns
-npx @claude-flow/cli mcp exec -t embeddings_rabitq_status
+ruflo memory search --query "auth token refresh" --limit 10
+ruflo memory store --key "pattern-auth" --value "JWT with refresh" --namespace patterns
+ruflo mcp exec -t embeddings_rabitq_status
 ```

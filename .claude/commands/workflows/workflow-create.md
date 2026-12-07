@@ -4,7 +4,7 @@ Create reusable workflow templates.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 workflow create [options]
+ruflo workflow create [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 workflow create [options]
 ## Examples
 ```bash
 # Create workflow
-npx @claude-flow/cli@3.84.1 workflow create --name "deploy-api"
+ruflo workflow create --name "deploy-api"
 
 # From history
-npx @claude-flow/cli@3.84.1 workflow create --name "test-suite" --from-history
+ruflo workflow create --name "test-suite" --from-history
 
 # Interactive mode
-npx @claude-flow/cli@3.84.1 workflow create --interactive
+ruflo workflow create --interactive
 ```

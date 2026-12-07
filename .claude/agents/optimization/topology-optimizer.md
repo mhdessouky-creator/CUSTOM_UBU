@@ -726,31 +726,31 @@ class SimulatedAnnealingOptimizer {
 ### Topology Optimization Commands
 ```bash
 # Analyze current topology
-npx @claude-flow/cli@3.84.1 topology-analyze --swarm-id <id> --metrics performance
+ruflo topology-analyze --swarm-id <id> --metrics performance
 
 # Optimize topology automatically
-npx @claude-flow/cli@3.84.1 topology-optimize --swarm-id <id> --strategy adaptive
+ruflo topology-optimize --swarm-id <id> --strategy adaptive
 
 # Compare topology configurations
-npx @claude-flow/cli@3.84.1 topology-compare --topologies ["hierarchical", "mesh", "hybrid"]
+ruflo topology-compare --topologies ["hierarchical", "mesh", "hybrid"]
 
 # Generate topology recommendations
-npx @claude-flow/cli@3.84.1 topology-recommend --workload-profile <file> --constraints <file>
+ruflo topology-recommend --workload-profile <file> --constraints <file>
 
 # Monitor topology performance
-npx @claude-flow/cli@3.84.1 topology-monitor --swarm-id <id> --interval 60
+ruflo topology-monitor --swarm-id <id> --interval 60
 ```
 
 ### Agent Placement Commands
 ```bash
 # Optimize agent placement
-npx @claude-flow/cli@3.84.1 placement-optimize --algorithm genetic --agents <agent-list>
+ruflo placement-optimize --algorithm genetic --agents <agent-list>
 
 # Analyze placement efficiency
-npx @claude-flow/cli@3.84.1 placement-analyze --current-placement <config>
+ruflo placement-analyze --current-placement <config>
 
 # Generate placement recommendations
-npx @claude-flow/cli@3.84.1 placement-recommend --communication-patterns <file>
+ruflo placement-recommend --communication-patterns <file>
 ```
 
 ## Integration Points

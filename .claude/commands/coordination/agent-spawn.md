@@ -4,7 +4,7 @@ Spawn a new agent in the current swarm.
 
 ## Usage
 ```bash
-npx @claude-flow/cli@3.84.1 agent spawn [options]
+ruflo agent spawn [options]
 ```
 
 ## Options
@@ -15,11 +15,11 @@ npx @claude-flow/cli@3.84.1 agent spawn [options]
 ## Examples
 ```bash
 # Spawn coder agent
-npx @claude-flow/cli@3.84.1 agent spawn --type coder
+ruflo agent spawn --type coder
 
 # With custom name
-npx @claude-flow/cli@3.84.1 agent spawn --type researcher --name "API Expert"
+ruflo agent spawn --type researcher --name "API Expert"
 
 # With specific skills
-npx @claude-flow/cli@3.84.1 agent spawn --type coder --skills "python,fastapi,testing"
+ruflo agent spawn --type coder --skills "python,fastapi,testing"
 ```

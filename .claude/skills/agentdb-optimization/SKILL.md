@@ -106,8 +106,8 @@ Check recall against an unquantized search on a sample of your own queries befor
 ### 1-bit (RaBitQ) quantization
 
 `agentdb` does not export a binary quantizer. For 1-bit compression of ruflo's memory store use the
-ruflo MCP tools `mcp__claude-flow__embeddings_rabitq_build`,
-`mcp__claude-flow__embeddings_rabitq_search` and `mcp__claude-flow__embeddings_rabitq_status`
+ruflo MCP tools `mcp__plugin_ruflo-core_ruflo__embeddings_rabitq_build`,
+`mcp__plugin_ruflo-core_ruflo__embeddings_rabitq_search` and `mcp__plugin_ruflo-core_ruflo__embeddings_rabitq_status`
 (see the `vector-quantization` skill).
 
 ---

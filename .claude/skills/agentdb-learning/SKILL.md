@@ -181,11 +181,11 @@ Run `npx agentdb@latest --help` for every verb and its options.
 
 Inside a ruflo session the same learning loop is exposed as MCP tools, with no code to write:
 
-- `mcp__claude-flow__agentdb_pattern-store` / `mcp__claude-flow__agentdb_pattern-search` - store
+- `mcp__plugin_ruflo-core_ruflo__agentdb_pattern-store` / `mcp__plugin_ruflo-core_ruflo__agentdb_pattern-search` - store
   and retrieve learned patterns.
-- `mcp__claude-flow__agentdb_feedback` - record the outcome of a task.
-- `mcp__claude-flow__agentdb_episode-recall` - recall past episodes.
-- `mcp__claude-flow__neural_train` / `mcp__claude-flow__neural_status` - ruflo's own pattern
+- `mcp__plugin_ruflo-core_ruflo__agentdb_feedback` - record the outcome of a task.
+- `mcp__plugin_ruflo-core_ruflo__agentdb_episode-recall` - recall past episodes.
+- `mcp__plugin_ruflo-core_ruflo__neural_train` / `mcp__plugin_ruflo-core_ruflo__neural_status` - ruflo's own pattern
   training and its status.
 
 ---

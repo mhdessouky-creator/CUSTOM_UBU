@@ -4,5 +4,5 @@ Command documentation for hive-mind-memory in category hive-mind.
 
 Usage:
 ```bash
-npx @claude-flow/cli@3.84.1 hive-mind hive-mind-memory [options]
+ruflo hive-mind hive-mind-memory [options]
 ```

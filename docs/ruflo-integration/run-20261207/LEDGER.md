@@ -38,3 +38,27 @@ Pre-existing uncommitted destination changes (preserve): `.claude-flow/neural/{p
 ## Agent registry (IDs as reported by runtime)
 | Task | Agent type | Model requested | Agent ID | Result |
 |---|---|---|---|---|
+
+## Agent registry (final)
+
+Model evidence: each agent was spawned with an explicit `model` (haiku / opus); the runtime's
+per-agent usage (tokens, tool calls, duration) is recorded in the session transcript. Agent IDs are
+runtime-internal handles and are not reproduced here.
+
+| Task | Agent type | Model | Validator | Result |
+|---|---|---|---|---|
+| T1a coverage manifest | general-purpose | haiku | V1 | PASS-WITH-NOTES |
+| T1b agent catalog | general-purpose | haiku | V1 | PASS-WITH-NOTES |
+| T2.01–T2.04 | general-purpose | haiku | V2a | PASS / PASS-WITH-NOTES |
+| T2.05–T2.08 | general-purpose | haiku | V2b | PASS-WITH-NOTES (T2.06 repaired R1) |
+| T2.09–T2.12 | general-purpose | haiku | V2c | PASS / PASS-WITH-NOTES |
+| T2.13–T2.16 | general-purpose | haiku | V2d | PASS-WITH-NOTES |
+| T2.11, T2.15 | general-purpose | haiku | V2c, V2d | re-dispatched after concurrency cap (20) |
+| T2.P1–P3 plugin extraction | general-purpose | haiku | V2P | PASS |
+| T2.L loading mechanism | system-architect | opus | V2L | CONFIRMED |
+| T3 architecture | system-architect | opus | (DELIVERY review) | done |
+| T3.S bootstrap rewrite (+R1) | backend-dev | opus | V3S + orchestrator re-run | PASS after R1 |
+| T4.W1–W3, T4.Q staging copies | backend-dev | haiku | T4.V | PASS (816/816) |
+| Integrator placement, marketplace.json, settings, R6.1 | orchestrator | — | T4.V, V6 | PASS |
+| T5 runtime boot | tdd-london-swarm | opus | V5 | PASS after R6.1 (V6) |
+| V1, V2a–d, V2P, V2L, T4.V, V3S, V5, V6 | production-validator | opus | — | see 02-validation/ |

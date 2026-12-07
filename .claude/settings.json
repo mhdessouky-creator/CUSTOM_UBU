@@ -90,6 +90,11 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/helpers/auto-memory-hook.mjs\" import",
             "timeout": 8000
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/ruflo-bun.sh\" daemon start",
+            "timeout": 120
           }
         ]
       }
@@ -286,10 +291,9 @@
   },
   "mcpServers": {
     "claude-flow": {
-      "command": "npx",
+      "command": "bash",
       "args": [
-        "-y",
-        "ruflo@latest",
+        "scripts/ruflo-bun.sh",
         "mcp",
         "start"
       ]
@@ -299,12 +303,37 @@
     "claude-flow"
   ],
   "enabledPlugins": {
-    "ruflo-mods@ruflo": true,
-    "ruflo-swarm@ruflo": true,
-    "ruflo-console@ruflo": true,
-    "ruflo-protector@ruflo": true
+    "ruflo-mods@ruflo-local": true,
+    "ruflo-console@ruflo-local": true,
+    "ruflo-core@ruflo-local": true,
+    "ruflo-swarm@ruflo-local": true,
+    "ruflo-autopilot@ruflo-local": true,
+    "ruflo-loop-workers@ruflo-local": true,
+    "ruflo-workflows@ruflo-local": true,
+    "ruflo-agentdb@ruflo-local": true,
+    "ruflo-ruvector@ruflo-local": true,
+    "ruflo-knowledge-graph@ruflo-local": true,
+    "ruflo-intelligence@ruflo-local": true,
+    "ruflo-adr@ruflo-local": true,
+    "ruflo-ddd@ruflo-local": true,
+    "ruflo-sparc@ruflo-local": true,
+    "ruflo-security-audit@ruflo-local": true,
+    "ruflo-aidefence@ruflo-local": true,
+    "ruflo-protector@ruflo-local": true,
+    "ruflo-testgen@ruflo-local": true,
+    "ruflo-browser@ruflo-local": true,
+    "agentic-qe-fleet@ruflo-local": true,
+    "ruflo-docs@ruflo-local": true,
+    "ruflo-ruvllm@ruflo-local": true,
+    "ruflo-agent@ruflo-local": true,
+    "ruflo-plugin-creator@ruflo-local": true,
+    "ruflo-migrations@ruflo-local": true,
+    "ruflo-observability@ruflo-local": true,
+    "ruflo-goals@ruflo-local": true,
+    "ruflo-federation@ruflo-local": true,
+    "ruflo-iot-cognitum@ruflo-local": true
   },
   "extraKnownMarketplaces": {
-    "ruflo": { "source": { "source": "github", "repo": "ruvnet/ruflo" } }
+    "ruflo-local": { "source": { "source": "directory", "path": "./.plugins" } }
   }
 }

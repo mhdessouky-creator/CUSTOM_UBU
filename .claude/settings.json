@@ -177,8 +177,8 @@
     "version": "3.6.11",
     "enabled": true,
     "modelPreferences": {
-      "default": "claude-sonnet-5",
-      "routing": "claude-haiku-4-5-20251001"
+      "default": "claude-opus-5.5",
+      "routing": "claude-haiku-5-5"
     },
     "agentTeams": {
       "enabled": true,
@@ -206,7 +206,7 @@
     },
     "swarm": {
       "topology": "hierarchical-mesh",
-      "maxAgents": 15
+      "maxAgents": 8
     },
     "memory": {
       "backend": "hybrid",
@@ -218,6 +218,11 @@
     "neural": {
       "enabled": true
     },
+  "helpers": {
+    "directory": ".claude/helpers",
+    "enabled": true,
+    "v3ProgressUpdater": ".claude/helpers/update-v3-progress.sh"
+   },
     "daemon": {
       "autoStart": true,
       "workers": [

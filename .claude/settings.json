@@ -90,6 +90,11 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/helpers/auto-memory-hook.mjs\" import",
             "timeout": 8000
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/ruflo-bun.sh\" daemon start",
+            "timeout": 90000
           }
         ]
       }
@@ -286,10 +291,9 @@
   },
   "mcpServers": {
     "claude-flow": {
-      "command": "npx",
+      "command": "bash",
       "args": [
-        "-y",
-        "ruflo@latest",
+        "scripts/ruflo-bun.sh",
         "mcp",
         "start"
       ]

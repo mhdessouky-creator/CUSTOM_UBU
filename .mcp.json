@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "claude-flow": {
+      "command": "bash",
+      "args": ["scripts/ruflo-bun.sh", "mcp", "start"]
+    }
+  }
+}

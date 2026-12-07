@@ -20,7 +20,7 @@ Claude Code project with the full Ruflo CLI install (`ruflo@3.84.1`, pinned).
 
 Everything starts on its own:
 
-1. **Plugins** load from the `ruflo` marketplace: `ruflo-core`, `ruflo-swarm`, `ruflo-mods`, `ruflo-agentdb`, `ruflo-console`.
+1. **Plugins** load from the `ruflo` marketplace: `ruflo-core`, `ruflo-swarm`, `ruflo-mods`, `ruflo-agentdb`, `ruflo-rag-memory`, `ruflo-console`. Claude Code installs them under `~/.claude/plugins/` from `enabledPlugins` and `extraKnownMarketplaces` in `.claude/settings.json`; nothing is copied into the repo.
 2. **MCP server** `ruflo` comes from `ruflo-core` (tools are named `mcp__plugin_ruflo-core_ruflo__*`). There is no project `.mcp.json`, so the server is not registered twice.
 3. **Hooks** in `.claude/settings.json` run from `.claude/helpers/`. `ruflo-core` adds its own hooks; both share one dedupe key, so each side effect runs once.
 4. **Daemon** starts the first time the Ruflo CLI runs (`claudeFlow.daemon.autoStart`). AI workers are off by default, so it does not spend tokens. It stops itself after 30 minutes idle or 12 hours.
@@ -44,9 +44,15 @@ Do not run `ruflo init` in the setup script: it runs outside the repo and writes
 
 `ruflo hooks model-route --task "..."` returns a tier: `haiku`, `sonnet` or `opus`. Pass the alias to the Agent tool; Claude Code maps it to the current model. Do not use full model IDs from Ruflo: 3.84.1 hardcodes older ones for its direct-API path (`agent_execute`), which needs `ANTHROPIC_API_KEY`.
 
+## Memory
+
+`ruflo-rag-memory` gives semantic store/search/recall over AgentDB (`/recall`, `/memory-search`, `/memory-bridge`) and refuses to store secrets.
+
+- **Embeddings** come with the global `ruflo@3.84.1` install: local ONNX model `Xenova/all-MiniLM-L6-v2`, 384 dimensions. No extra package.
+- **Storage** is `.swarm/` (AgentDB SQLite), gitignored. A cloud session starts on a fresh machine, so memory does not carry over between sessions.
+
 ## Not included
 
-- **ONNX embeddings**: removed. They did not change the MetaHarness score, are not part of Ruflo's standard install, and memory does not survive a cloud session.
 - **`ruflo-protector`** and other plugins: add them to `enabledPlugins` in `.claude/settings.json`.
 
 ## Checks

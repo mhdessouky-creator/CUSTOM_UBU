@@ -103,10 +103,8 @@ SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
 ## Swarm & Routing
 
 ### Config
-- **Topology**: hierarchical (prevents drift via central coordination)
-- **Max Agents**: 8 (smaller team = less drift)
-- **Strategy**: specialized (clear roles, no overlap)
-- **Consensus**: raft (leader maintains authoritative state)
+- **Topology**: hierarchical-mesh (anti-drift)
+- **Max Agents**: 15
 - **Memory**: hybrid
 - **HNSW**: Enabled
 - **Neural**: Enabled
@@ -117,18 +115,15 @@ ruflo swarm init --topology hierarchical --max-agents 8 --strategy specialized
 
 ### Agent Routing
 
-| Code | Task | Agents | Topology |
-|------|------|--------|----------|
-| 1 | Bug Fix | ruflo-swarm:coordinator, ruflo-core:researcher, ruflo-core:coder, tdd-london-swarm | hierarchical/specialized |
-| 3 | Feature | ruflo-swarm:coordinator, ruflo-swarm:architect, ruflo-core:coder, tdd-london-swarm, ruflo-core:reviewer | hierarchical/specialized |
-| 5 | Refactor | ruflo-swarm:coordinator, ruflo-swarm:architect, ruflo-core:coder, ruflo-core:reviewer | hierarchical/specialized |
-| 7 | Performance | ruflo-swarm:coordinator, performance-engineer, ruflo-core:coder | hierarchical/specialized |
-| 9 | Security | ruflo-swarm:coordinator, security-architect, ruflo-core:reviewer | hierarchical/specialized |
-| 11 | Memory | ruflo-swarm:coordinator, swarm-memory-manager, performance-engineer | hierarchical/specialized |
-| 13 | Docs | ruflo-core:researcher, api-docs | mesh/balanced |
+| Task | Agents | Topology |
+|------|--------|----------|
+| Bug Fix | ruflo-core:researcher, ruflo-core:coder, tdd-london-swarm | hierarchical |
+| Feature | ruflo-swarm:architect, ruflo-core:coder, tdd-london-swarm, ruflo-core:reviewer | hierarchical |
+| Refactor | ruflo-swarm:architect, ruflo-core:coder, ruflo-core:reviewer | hierarchical |
+| Performance | performance-engineer, ruflo-core:coder | hierarchical |
+| Security | security-architect, ruflo-core:reviewer | hierarchical |
 
-- Coding swarms: hierarchical, 6-8 agents, specialized roles, short task cycles with a verification gate.
-- Call the MCP coordination tool and spawn the Agent-tool workers in the same message; MCP coordinates, agents do the work.
+Lead every team with `ruflo-swarm:coordinator`.
 
 ### When to Swarm
 - **YES**: 3+ files, new features, cross-module refactoring, API changes, security, performance
@@ -138,24 +133,15 @@ ruflo swarm init --topology hierarchical --max-agents 8 --strategy specialized
 
 | Tier | Handler | Use Cases |
 |------|---------|-----------|
-| 1 | Deterministic codemod (`hooks_codemod`) | Structural transforms with no LLM: `var-to-const`, `remove-console`, `add-logging` |
+| 1 | Agent Booster (WASM) | Simple transforms — skip LLM, use Edit directly |
 | 2 | Haiku | Simple tasks, low complexity |
 | 3 | Sonnet/Opus | Architecture, security, complex reasoning |
 
-- Tier 1 is allowed: `.harness/mcp-policy.json` sets `allowFileWrite: true` so `hooks_codemod` (and `hooks_fast-apply`) can write project files. Shell and network MCP tools stay denied.
-- Agent Booster is a fast-apply merge engine, not the Tier-1 path (ADR-143).
-- Before spawning an agent for a non-trivial task, get a tier with `hooks_model-route` (or the `/ruflo-intelligence:intelligence-route` skill, only once the ruflo-intelligence plugin is installed) and pass that `model` to the Agent tool.
-- After the task, record the result with `hooks_model-outcome` (`success`, `failure` or `escalated`). The router learns only from these calls.
-
-- `ruflo hooks model-route --task "..."` picks the tier. Pass it to the Agent tool as the alias `haiku`, `sonnet` or `opus`; Claude Code maps aliases to the current models (Haiku 5.5, Sonnet 5.5, Opus 5.5).
-- Never pass a full model ID taken from Ruflo's output: ruflo 3.84.1 hardcodes older IDs (`claude-sonnet-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`) for its direct-API path (`agent_execute`), which needs `ANTHROPIC_API_KEY` and is not used here.
+- Tier 1 here: `hooks_codemod` / `hooks_fast-apply` (allowed by `.harness/mcp-policy.json`).
+- Pick the tier with `hooks_model-route` (or `/ruflo-intelligence:intelligence-route`) and pass it to the Agent tool as `haiku`, `sonnet` or `opus`; never a full model ID from Ruflo's output.
+- After the task, record `hooks_model-outcome` (`success`, `failure` or `escalated`); the router learns only from these calls.
 
 ## Memory & Learning
-
-### Persistence across cloud sessions
-- Memory lives in `.swarm/` (gitignored). `scripts/memory-sync.sh` keeps it in `.claude-flow/memory/ruflo-memory.json`: imported at SessionStart, exported by the Stop hook.
-- When `.claude-flow/memory/ruflo-memory.json` has changed, commit and push it with the rest of the work. Uncommitted memory is lost when the session ends.
-- Never store secrets in memory: the file is committed (ruflo-rag-memory also refuses them).
 
 ### Before Any Task
 ```bash
@@ -170,8 +156,6 @@ ruflo hooks post-task --task-id "[id]" --success true --store-results true
 ```
 
 ### MCP Tools (use `ToolSearch("keyword")` to discover)
-
-The server is `ruflo` from the ruflo-core plugin: tool names are `mcp__plugin_ruflo-core_ruflo__<tool>`. Shell and network tools are denied by `.harness/mcp-policy.json`; file-write tools are allowed.
 
 | Category | Key Tools |
 |----------|-----------|
@@ -199,14 +183,14 @@ ruflo hooks worker dispatch --trigger audit
 
 ## Agents
 
-**Core (plugin)**: `ruflo-core:coder`, `ruflo-core:reviewer`, `ruflo-core:researcher`, `ruflo-swarm:architect`, `ruflo-swarm:coordinator`; testing: `tdd-london-swarm`, `production-validator`; planning: `planner`
+**Core (plugins)**: `ruflo-core:coder`, `ruflo-core:reviewer`, `ruflo-core:researcher`, `ruflo-swarm:architect`, `ruflo-swarm:coordinator`; testing `tdd-london-swarm`, `production-validator`; planning `planner`
 **Architecture**: `system-architect`, `backend-dev`, `mobile-dev`
-**Security**: `security-architect`, `security-architect-aidefence`, `security-manager`
+**Security**: `security-architect`, `security-manager`
 **Performance**: `performance-engineer`, `perf-analyzer`
 **Coordination**: `hierarchical-coordinator`, `mesh-coordinator`, `adaptive-coordinator`
 **GitHub**: `pr-manager`, `code-review-swarm`, `issue-tracker`, `release-manager`
 
-Use only agent names that exist in `.claude/agents` or an enabled plugin; an unknown name fails.
+Use only agent types that exist in `.claude/agents` or an installed plugin; an unknown type fails.
 
 ## Build & Test
 
@@ -231,12 +215,49 @@ ruflo performance benchmark    # Benchmarks
 
 26 commands, 140+ subcommands. Use `--help` on any command for details.
 
+## How to run work the Ruflo way
+
+Source: upstream README "Run your first task" and the ruflo-swarm plugin (`commands/swarm.md`, `skills/swarm-init/SKILL.md`).
+
+1. The user asks in plain words, e.g. "Use a ruflo swarm to review this repo: find the riskiest module, write tests for it, and summarise what you changed."
+2. Claude calls `mcp__plugin_ruflo-core_ruflo__swarm_init({ topology: "hierarchical", maxAgents: 8, strategy: "specialized" })`; Ruflo records the swarm.
+3. In ONE message Claude spawns the named workers with the Agent tool (`name:`, `run_in_background: true`, Ruflo agent types below); writers get their own worktree (`EnterWorktree`).
+4. Workers coordinate with `SendMessage`; health via `swarm_status` / `swarm_health`; stop with `swarm_shutdown` (ask first if agents are running).
+5. The user watches in `/ruflo` (console). At the end Claude reports what changed, the test command and its result; the user reviews the diff.
+
+- Ruflo coordinates and records; Claude Code's agents do the work. Ruflo's own `agent_spawn` registers metadata only, and `agent_execute` needs `ANTHROPIC_API_KEY` (not set here).
+- `ruflo hive-mind spawn --claude` starts a separate headless `claude -p`; it is not the documented Claude Code workflow, so do not use it unless the user asks for it.
+
+## Installed plugins and how to use them
+
+Enabled in `.claude/settings.json` → `enabledPlugins` (marketplace `ruflo` = github `ruvnet/ruflo`). Plugin commands are namespaced: `/<plugin>:<command>`.
+
+| Plugin | What it gives | How to use |
+|--------|---------------|------------|
+| `ruflo-core` | The `ruflo` MCP server (`mcp__plugin_ruflo-core_ruflo__*`), agents `coder`, `researcher`, `reviewer`, `witness-curator` | Agents: `ruflo-core:coder` etc. Skills/commands: `/ruflo-core:ruflo-status`, `/ruflo-core:ruflo-doctor`, `/ruflo-core:discover-plugins`, `/ruflo-core:witness` |
+| `ruflo-swarm` | Swarm lifecycle (12 `swarm_*`/`agent_*` tools), 6 topologies, agents `architect`, `coordinator` | `/ruflo-swarm:swarm [init|status|stop]`, `/ruflo-swarm:swarm-init`, `/ruflo-swarm:watch`, `/ruflo-swarm:monitor-stream`; agents `ruflo-swarm:coordinator`, `ruflo-swarm:architect` |
+| `ruflo-console` | The cockpit: `/ruflo` with Missions, Overview, Hive-Mind, Claims, Security & Doctor, Cost, Memory, Plugins & Mods | `/ruflo`, `/ruflo room`, `/ruflo themes`. Claude reads it with `console_state` and acts with `console_run` within the user's control level |
+| `ruflo-mods` | In-process prompt routing, edit-learning signals, tighten-only tool checks from policy, cost budget ladder, mod trust gate | No commands; runs as a function-hook mod. The classic `.claude/helpers` hooks stay the fallback |
+| `ruflo-agentdb` | AgentDB bridge (15 `agentdb_*`), ONNX embeddings (10 `embeddings_*`), WASM HNSW router (3 `ruvllm_hnsw_*`); mod: safe recall + secret write-guard | `/ruflo-agentdb:agentdb`, `/ruflo-agentdb:embeddings`; skills `agentdb-query`, `vector-search`; agent `ruflo-agentdb:agentdb-specialist` |
+| `ruflo-rag-memory` | HNSW semantic memory; mod: secret write-guard, `/rag-mod` | `/ruflo-rag-memory:recall`, `/ruflo-rag-memory:ruflo-memory`; skills `memory-search`, `memory-bridge`; agent `ruflo-rag-memory:memory-specialist` |
+| `ruflo-knowledge-graph` | Entity/relation extraction and pathfinder traversal; mod: confirms graph deletes, `/kg-mod` | `/ruflo-knowledge-graph:kg`; skills `kg-extract`, `kg-traverse`; agent `ruflo-knowledge-graph:graph-navigator` |
+| `ruflo-intelligence` | Self-learning: 6 `neural_*`, 10 `hooks_intelligence_*`, 3 `hooks_model-*`, SONA/MicroLoRA (29 tools); RETRIEVE → JUDGE → DISTILL → CONSOLIDATE | `/ruflo-intelligence:intelligence`, `/ruflo-intelligence:neural`; skills `intelligence-route` (pick a model tier), `intelligence-transfer`, `neural-train`; agent `ruflo-intelligence:intelligence-specialist` |
+
+- The mods in `ruflo-mods`, `ruflo-console`, `ruflo-agentdb`, `ruflo-rag-memory` and `ruflo-knowledge-graph` run only when Claude Code function hooks are on (`CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1`, set by upstream `ruflo init`); without it they do nothing. Their commands, skills, agents and MCP tools load either way.
+- Upstream `ruflo init` also enables `ruflo-protector` (watchdog: off / learn / notify / enforce); `ruflo doctor` reports a partial mods install without it.
+- A plugin listed here but missing from `claude plugin list` is not loaded: install it with `claude plugin install <name>@ruflo --scope project`.
+
 ## Setup (Claude Code cloud sessions)
 
-- The environment setup script runs `npm install -g --no-audit --no-fund ruflo@3.84.1`, so `ruflo` is on PATH pinned to 3.84.1.
-- A plugin in `enabledPlugins` (`.claude/settings.json`) loads only if it is also installed. Check with `claude plugin list`; install a missing one with `claude plugin install <name>@ruflo --scope project`. The MCP server `ruflo` comes from ruflo-core: do NOT run `claude mcp add`, it would start a second server.
-- Hooks, memory import/export and learned state (`.swarm/model-router-state.json`, `.swarm/ewc-fisher.json`, `.claude-flow/neural/`) need no manual step. Commit and push them when they change.
-- The daemon auto-starts with AI workers off, so it spends no tokens. Check whether it is running with `ruflo daemon status`.
-- Diagnostics: `ruflo doctor`.
+- Every session is a new machine. The environment setup script runs `npm install -g --no-audit --no-fund ruflo@3.84.1`, so `ruflo` is on PATH pinned to 3.84.1.
+- The MCP server `ruflo` comes from the ruflo-core plugin (`mcp__plugin_ruflo-core_ruflo__*`): do NOT run `claude mcp add`, it would start a second server.
+- Memory lives in `.swarm/`; `scripts/memory-sync.sh` imports it at SessionStart and exports it to `.claude-flow/memory/ruflo-memory.json` at Stop. Commit and push that file and the learned state (`.swarm/model-router-state.json`, `.swarm/ewc-fisher.json`, `.claude-flow/neural/`) when they change; never store secrets in memory.
+- `.harness/mcp-policy.json` denies shell and network MCP tools and allows file-write tools.
+- Config gate: `sh tests/config-check.sh` must exit 0. Diagnostics: `ruflo doctor`.
+
+> The background `daemon` is optional. It runs interval workers that each spawn
+> a headless `claude` session, so it consumes tokens continuously. Start it only
+> if you want those sweeps: `ruflo daemon start` (self-stops after 12h
+> by default; `--ttl 0` to disable, `daemon status --all` to audit running daemons).
 
 **Agent tool** handles execution (agents, files, code, git). **MCP tools** handle coordination (swarm, memory, hooks). **CLI** is the same via Bash.

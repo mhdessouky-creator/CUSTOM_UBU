@@ -20,3 +20,4 @@ node_modules/
 .claude-flow/policy/
 .claude-flow/rag-mod/
 .claude-flow/system/
+.claude-flow/terminals/

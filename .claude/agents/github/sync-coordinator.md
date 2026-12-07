@@ -12,10 +12,10 @@ tools:
   - mcp__github__list_repositories
   - mcp__plugin_ruflo-core_ruflo__swarm_init
   - mcp__plugin_ruflo-core_ruflo__agent_spawn
-  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
-  - mcp__plugin_ruflo-core_ruflo__memory_usage
+  - mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__memory_store
   - mcp__plugin_ruflo-core_ruflo__coordination_sync
-  - mcp__plugin_ruflo-core_ruflo__load_balance
+  - mcp__plugin_ruflo-core_ruflo__coordination_load_balance
   - TodoWrite
   - TodoRead
   - Bash
@@ -33,6 +33,8 @@ hooks:
     - "Update package documentation with synchronization status and metrics"
     - "Generate comprehensive synchronization report with recommendations"
 ---
+
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
 
 # GitHub Sync Coordinator
 
@@ -83,7 +85,7 @@ Bash(`gh api repos/:owner/:repo/contents/claude-code-flow/claude-code-flow/packa
   -f sha="$(gh api repos/:owner/:repo/contents/claude-code-flow/claude-code-flow/package.json?ref=sync/package-alignment --jq '.sha')")`)
 
 // Orchestrate validation
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Validate package synchronization and run integration tests",
   strategy: "parallel",
   priority: "high"
@@ -109,7 +111,7 @@ Bash(`gh api repos/:owner/:repo/contents/claude-code-flow/claude-code-flow/CLAUD
   -f sha="$(gh api repos/:owner/:repo/contents/claude-code-flow/claude-code-flow/CLAUDE.md?ref=sync/documentation --jq '.sha' 2>/dev/null || echo '')")`)
 
 // Store sync state in memory
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "sync/documentation/status",
   value: { timestamp: Date.now(), status: "synchronized", files: ["CLAUDE.md"] }
@@ -222,7 +224,7 @@ This integration uses ruv-swarm agents for:
   ]}
   
   // Store comprehensive sync state
-  mcp__plugin_ruflo-core_ruflo__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_store {
     action: "store",
     key: "sync/complete/status",
     value: {
@@ -336,7 +338,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Qualit
 mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "monitor", name: "Sync Monitor" }
 
 # Orchestrate complex synchronization workflow
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Execute comprehensive multi-repository synchronization with validation",
   strategy: "adaptive",
   priority: "critical",
@@ -344,7 +346,7 @@ mcp__plugin_ruflo-core_ruflo__task_orchestrate {
 }
 
 # Load balance synchronization tasks across agents
-mcp__plugin_ruflo-core_ruflo__load_balance {
+mcp__plugin_ruflo-core_ruflo__coordination_load_balance {
   swarmId: "sync-coordination-swarm",
   tasks: [
     "package_json_sync",
@@ -360,15 +362,15 @@ mcp__plugin_ruflo-core_ruflo__load_balance {
 // Advanced conflict detection and resolution
 const syncConflictResolver = async (conflicts) => {
   // Initialize conflict resolution swarm
-  await mcp__claude_flow__swarm_init({ topology: "mesh", maxAgents: 6 });
+  await mcp__plugin_ruflo-core_ruflo__swarm_init({ topology: "mesh", maxAgents: 6 });
   
   // Spawn specialized conflict resolution agents
-  await mcp__claude_flow__agent_spawn({ type: "analyst", name: "Conflict Analyzer" });
-  await mcp__claude_flow__agent_spawn({ type: "coder", name: "Resolution Developer" });
-  await mcp__claude_flow__agent_spawn({ type: "reviewer", name: "Solution Validator" });
+  await mcp__plugin_ruflo-core_ruflo__agent_spawn({ type: "analyst", name: "Conflict Analyzer" });
+  await mcp__plugin_ruflo-core_ruflo__agent_spawn({ type: "coder", name: "Resolution Developer" });
+  await mcp__plugin_ruflo-core_ruflo__agent_spawn({ type: "reviewer", name: "Solution Validator" });
   
   // Store conflict context in swarm memory
-  await mcp__claude_flow__memory_usage({
+  await mcp__plugin_ruflo-core_ruflo__memory_store({
     action: "store",
     key: "sync/conflicts/current",
     value: {
@@ -379,7 +381,7 @@ const syncConflictResolver = async (conflicts) => {
   });
   
   // Coordinate conflict resolution workflow
-  return await mcp__claude_flow__task_orchestrate({
+  return await mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
     task: "Resolve synchronization conflicts with multi-agent validation",
     strategy: "sequential",
     priority: "high"
@@ -390,7 +392,7 @@ const syncConflictResolver = async (conflicts) => {
 ### Comprehensive Synchronization Metrics
 ```bash
 # Store detailed synchronization metrics
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "sync/metrics/session",
   value: {
@@ -424,7 +426,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "coder", name: "Recovery 
 mcp__plugin_ruflo-core_ruflo__coordination_sync { swarmId: "error-recovery-swarm" }
 
 # Store recovery state
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "sync/recovery/state",
   value: {

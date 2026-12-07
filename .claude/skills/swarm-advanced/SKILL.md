@@ -120,7 +120,7 @@ researchAgents.forEach(agent => {
 #### Phase 1: Information Gathering
 ```javascript
 // Parallel information collection
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     {
       "id": "web-search",
@@ -142,7 +142,7 @@ mcp__plugin_ruflo-core_ruflo__parallel_execute({
 })
 
 // Store research findings in memory
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "store",
   "key": "research-findings-" + Date.now(),
   "value": JSON.stringify(findings),
@@ -154,20 +154,14 @@ mcp__plugin_ruflo-core_ruflo__memory_usage({
 #### Phase 2: Analysis and Validation
 ```javascript
 // Pattern recognition in findings
-mcp__plugin_ruflo-core_ruflo__pattern_recognize({
+mcp__plugin_ruflo-core_ruflo__neural_patterns({
   "data": researchData,
   "patterns": ["trend", "correlation", "outlier", "emerging-pattern"]
 })
 
 // Cognitive analysis
-mcp__plugin_ruflo-core_ruflo__cognitive_analyze({
+mcp__plugin_ruflo-core_ruflo__daa_cognitive_pattern({
   "behavior": "research-synthesis"
-})
-
-// Quality assessment
-mcp__plugin_ruflo-core_ruflo__quality_assess({
-  "target": "research-sources",
-  "criteria": ["credibility", "relevance", "recency", "authority"]
 })
 
 // Cross-reference validation
@@ -199,7 +193,7 @@ mcp__plugin_ruflo-core_ruflo__neural_patterns({
 })
 
 // Store connections for future use
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "store",
   "key": "knowledge-graph-X",
   "value": JSON.stringify(knowledgeGraph),
@@ -293,7 +287,7 @@ mcp__plugin_ruflo-core_ruflo__task_create({
 })
 
 // Store architecture decisions
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "store",
   "key": "architecture-decisions",
   "value": JSON.stringify(architectureDoc),
@@ -304,7 +298,7 @@ mcp__plugin_ruflo-core_ruflo__memory_usage({
 #### Phase 2: Parallel Implementation
 ```javascript
 // Parallel development tasks
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     {
       "id": "backend-api",
@@ -336,7 +330,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_status({})
 #### Phase 3: Testing and Validation
 ```javascript
 // Comprehensive testing
-mcp__plugin_ruflo-core_ruflo__batch_process({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "items": [
     { type: "unit", target: "all-modules" },
     { type: "integration", target: "api-endpoints" },
@@ -346,11 +340,6 @@ mcp__plugin_ruflo-core_ruflo__batch_process({
   "operation": "execute-tests"
 })
 
-// Quality assessment
-mcp__plugin_ruflo-core_ruflo__quality_assess({
-  "target": "codebase",
-  "criteria": ["coverage", "complexity", "maintainability", "security"]
-})
 ```
 
 #### Phase 4: Review and Deployment
@@ -365,7 +354,7 @@ mcp__plugin_ruflo-core_ruflo__workflow_execute({
 })
 
 // CI/CD pipeline
-mcp__plugin_ruflo-core_ruflo__pipeline_create({
+mcp__plugin_ruflo-core_ruflo__workflow_create({
   "config": {
     "stages": ["build", "test", "security-scan", "deploy"],
     "environment": "production"
@@ -451,19 +440,9 @@ testingTeam.forEach(tester => {
 
 #### Phase 1: Test Planning
 ```javascript
-// Analyze test coverage requirements
-mcp__plugin_ruflo-core_ruflo__quality_assess({
-  "target": "test-coverage",
-  "criteria": [
-    "line-coverage",
-    "branch-coverage",
-    "function-coverage",
-    "edge-cases"
-  ]
-})
 
 // Identify test scenarios
-mcp__plugin_ruflo-core_ruflo__pattern_recognize({
+mcp__plugin_ruflo-core_ruflo__neural_patterns({
   "data": testScenarios,
   "patterns": [
     "edge-case",
@@ -474,7 +453,7 @@ mcp__plugin_ruflo-core_ruflo__pattern_recognize({
 })
 
 // Store test plan
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "store",
   "key": "test-plan-" + Date.now(),
   "value": JSON.stringify(testPlan),
@@ -485,7 +464,7 @@ mcp__plugin_ruflo-core_ruflo__memory_usage({
 #### Phase 2: Parallel Test Execution
 ```javascript
 // Execute all test suites in parallel
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     {
       "id": "unit-tests",
@@ -516,7 +495,7 @@ mcp__plugin_ruflo-core_ruflo__parallel_execute({
 })
 
 // Batch process test suites
-mcp__plugin_ruflo-core_ruflo__batch_process({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "items": testSuites,
   "operation": "execute-test-suite"
 })
@@ -525,26 +504,22 @@ mcp__plugin_ruflo-core_ruflo__batch_process({
 #### Phase 3: Performance and Security
 ```javascript
 // Run performance benchmarks
-mcp__plugin_ruflo-core_ruflo__benchmark_run({
+mcp__plugin_ruflo-core_ruflo__performance_benchmark({
   "suite": "comprehensive-performance"
 })
 
 // Bottleneck analysis
-mcp__plugin_ruflo-core_ruflo__bottleneck_analyze({
+mcp__plugin_ruflo-core_ruflo__performance_bottleneck({
   "component": "application",
   "metrics": ["response-time", "throughput", "memory", "cpu"]
 })
 
 // Security scanning
-mcp__plugin_ruflo-core_ruflo__security_scan({
+mcp__plugin_ruflo-core_ruflo__aidefence_scan({
   "target": "application",
   "depth": "comprehensive"
 })
 
-// Vulnerability analysis
-mcp__plugin_ruflo-core_ruflo__error_analysis({
-  "logs": securityScanLogs
-})
 ```
 
 #### Phase 4: Monitoring and Reporting
@@ -564,7 +539,7 @@ mcp__plugin_ruflo-core_ruflo__task_status({
 })
 
 // Trend analysis
-mcp__plugin_ruflo-core_ruflo__trend_analysis({
+mcp__plugin_ruflo-core_ruflo__performance_report({
   "metric": "test-coverage",
   "period": "30d"
 })
@@ -636,7 +611,7 @@ analysisTeam.forEach(analyst => {
 ### Analysis Workflow
 ```javascript
 // Parallel analysis execution
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     { "id": "analyze-code", "command": "analyze codebase structure and quality" },
     { "id": "analyze-security", "command": "scan for security vulnerabilities" },
@@ -652,7 +627,7 @@ mcp__plugin_ruflo-core_ruflo__performance_report({
 })
 
 // Cost analysis
-mcp__plugin_ruflo-core_ruflo__cost_analysis({
+mcp__plugin_ruflo-core_ruflo__performance_metrics({
   "timeframe": "30d"
 })
 ```
@@ -663,7 +638,7 @@ mcp__plugin_ruflo-core_ruflo__cost_analysis({
 
 ```javascript
 // Setup fault tolerance for all agents
-mcp__plugin_ruflo-core_ruflo__daa_fault_tolerance({
+mcp__plugin_ruflo-core_ruflo__agent_health({
   "agentId": "all",
   "strategy": "auto-recovery"
 })
@@ -679,11 +654,6 @@ try {
   // Check swarm health
   const status = await mcp__plugin_ruflo-core_ruflo__swarm_status({})
 
-  // Analyze error patterns
-  await mcp__plugin_ruflo-core_ruflo__error_analysis({
-    "logs": [error.message]
-  })
-
   // Auto-recovery attempt
   if (status.healthy) {
     await mcp__plugin_ruflo-core_ruflo__task_create({
@@ -698,28 +668,28 @@ try {
 
 ```javascript
 // Cross-session persistence
-mcp__plugin_ruflo-core_ruflo__memory_persist({
+mcp__plugin_ruflo-core_ruflo__session_save({
   "sessionId": "swarm-session-001"
 })
 
 // Namespace management for different swarms
-mcp__plugin_ruflo-core_ruflo__memory_namespace({
+mcp__plugin_ruflo-core_ruflo__memory_list_scopes({
   "namespace": "research-swarm",
   "action": "create"
 })
 
 // Create state snapshot
-mcp__plugin_ruflo-core_ruflo__state_snapshot({
+mcp__plugin_ruflo-core_ruflo__session_save({
   "name": "development-checkpoint-1"
 })
 
 // Restore from snapshot if needed
-mcp__plugin_ruflo-core_ruflo__context_restore({
+mcp__plugin_ruflo-core_ruflo__session_restore({
   "snapshotId": "development-checkpoint-1"
 })
 
 // Backup memory stores
-mcp__plugin_ruflo-core_ruflo__memory_backup({
+mcp__plugin_ruflo-core_ruflo__memory_export({
   "path": "/workspaces/claude-code-flow/backups/swarm-memory.json"
 })
 ```
@@ -735,7 +705,7 @@ mcp__plugin_ruflo-core_ruflo__neural_train({
 })
 
 // Adaptive learning from experience
-mcp__plugin_ruflo-core_ruflo__learning_adapt({
+mcp__plugin_ruflo-core_ruflo__daa_agent_adapt({
   "experience": {
     "workflow": "research-to-report",
     "success": true,
@@ -745,7 +715,7 @@ mcp__plugin_ruflo-core_ruflo__learning_adapt({
 })
 
 // Pattern recognition for optimization
-mcp__plugin_ruflo-core_ruflo__pattern_recognize({
+mcp__plugin_ruflo-core_ruflo__neural_patterns({
   "data": workflowMetrics,
   "patterns": ["bottleneck", "optimization-opportunity", "efficiency-gain"]
 })
@@ -768,7 +738,7 @@ mcp__plugin_ruflo-core_ruflo__workflow_create({
 })
 
 // Setup automation rules
-mcp__plugin_ruflo-core_ruflo__automation_setup({
+mcp__plugin_ruflo-core_ruflo__workflow_create({
   "rules": [
     {
       "trigger": "file-changed",
@@ -783,7 +753,7 @@ mcp__plugin_ruflo-core_ruflo__automation_setup({
 })
 
 // Event-driven triggers
-mcp__plugin_ruflo-core_ruflo__trigger_setup({
+mcp__plugin_ruflo-core_ruflo__workflow_create({
   "events": ["code-commit", "PR-merge", "deployment"],
   "actions": ["test", "analyze", "document"]
 })
@@ -793,12 +763,12 @@ mcp__plugin_ruflo-core_ruflo__trigger_setup({
 
 ```javascript
 // Topology optimization
-mcp__plugin_ruflo-core_ruflo__topology_optimize({
+mcp__plugin_ruflo-core_ruflo__coordination_topology({
   "swarmId": "current-swarm"
 })
 
 // Load balancing
-mcp__plugin_ruflo-core_ruflo__load_balance({
+mcp__plugin_ruflo-core_ruflo__coordination_load_balance({
   "swarmId": "development-swarm",
   "tasks": taskQueue
 })
@@ -824,22 +794,22 @@ mcp__plugin_ruflo-core_ruflo__coordination_sync({
 mcp__plugin_ruflo-core_ruflo__swarm_status({})
 
 // Collect comprehensive metrics
-mcp__plugin_ruflo-core_ruflo__metrics_collect({
+mcp__plugin_ruflo-core_ruflo__performance_metrics({
   "components": ["agents", "tasks", "memory", "performance"]
 })
 
 // Health monitoring
-mcp__plugin_ruflo-core_ruflo__health_check({
+mcp__plugin_ruflo-core_ruflo__system_health({
   "components": ["swarm", "agents", "neural", "memory"]
 })
 
 // Usage statistics
-mcp__plugin_ruflo-core_ruflo__usage_stats({
+mcp__plugin_ruflo-core_ruflo__performance_metrics({
   "component": "swarm-orchestration"
 })
 
 // Trend analysis
-mcp__plugin_ruflo-core_ruflo__trend_analysis({
+mcp__plugin_ruflo-core_ruflo__performance_report({
   "metric": "agent-performance",
   "period": "7d"
 })

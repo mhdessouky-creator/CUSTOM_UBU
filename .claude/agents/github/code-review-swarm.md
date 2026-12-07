@@ -16,10 +16,10 @@ capabilities:
 tools:
   - mcp__plugin_ruflo-core_ruflo__swarm_init
   - mcp__plugin_ruflo-core_ruflo__agent_spawn
-  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
-  - mcp__agentic-flow__agentdb_pattern_store
-  - mcp__agentic-flow__agentdb_pattern_search
-  - mcp__agentic-flow__agentdb_pattern_stats
+  - mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-store
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-search
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-list
   - Bash
   - Read
   - Write
@@ -295,14 +295,6 @@ console.log(`Prioritized review order based on risk: ${prioritizedFiles.map(f =>
 # Get PR details
 PR_DATA=$(gh pr view 123 --json files,additions,deletions,title,body)
 PR_DIFF=$(gh pr diff 123)
-
-# Initialize swarm with PR context
-ruflo github review-init \
-  --pr 123 \
-  --pr-data "$PR_DATA" \
-  --diff "$PR_DIFF" \
-  --agents "security,performance,style,architecture,accessibility" \
-  --depth comprehensive
 
 # Post initial review status
 gh pr comment 123 --body "🔍 Multi-agent code review initiated"

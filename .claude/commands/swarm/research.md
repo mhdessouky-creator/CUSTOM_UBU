@@ -15,7 +15,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({
 })
 
 // Orchestrate research task
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "research topic X",
   "strategy": "parallel",
   "priority": "medium"
@@ -60,7 +60,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 ### Information Gathering
 ```javascript
 // Parallel information collection
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     { "id": "web-search", "command": "search recent publications" },
     { "id": "academic-search", "command": "search academic databases" },
@@ -69,7 +69,7 @@ mcp__plugin_ruflo-core_ruflo__parallel_execute({
 })
 
 // Store research findings
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "store",
   "key": "research-findings-" + Date.now(),
   "value": JSON.stringify(findings),
@@ -81,21 +81,16 @@ mcp__plugin_ruflo-core_ruflo__memory_usage({
 ### Analysis and Validation
 ```javascript
 // Pattern recognition in findings
-mcp__plugin_ruflo-core_ruflo__pattern_recognize({
+mcp__plugin_ruflo-core_ruflo__neural_patterns({
   "data": researchData,
   "patterns": ["trend", "correlation", "outlier"]
 })
 
 // Cognitive analysis
-mcp__plugin_ruflo-core_ruflo__cognitive_analyze({
+mcp__plugin_ruflo-core_ruflo__daa_cognitive_pattern({
   "behavior": "research-synthesis"
 })
 
-// Cross-reference validation
-mcp__plugin_ruflo-core_ruflo__quality_assess({
-  "target": "research-sources",
-  "criteria": ["credibility", "relevance", "recency"]
-})
 ```
 
 ### Knowledge Management

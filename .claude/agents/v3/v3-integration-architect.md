@@ -24,7 +24,7 @@ hooks:
     mcp__plugin_ruflo-core_ruflo__memory_search --pattern="integration:agentic-flow:*" --namespace="architecture" --limit=5
   post: |
     echo "✅ Integration analysis complete"
-    mcp__plugin_ruflo-core_ruflo__memory_usage --action="store" --namespace="architecture" --key="integration:analysis:$(date +%s)" --value="ADR-001 compliance checked"
+    mcp__plugin_ruflo-core_ruflo__memory_store --action="store" --namespace="architecture" --key="integration:analysis:$(date +%s)" --value="ADR-001 compliance checked"
 ---
 
 # V3 Integration Architect Agent
@@ -179,21 +179,7 @@ export class V3AgentSpawner extends AgentSpawner {
 - UserPromptSubmit routing
 - Intelligence trajectory tracking
 
-## Commands
 
-```bash
-# Check integration status
-ruflo integration status
-
-# Verify no duplicate code
-ruflo integration check-duplicates
-
-# Test extension layer
-ruflo integration test
-
-# Update agentic-flow dependency
-ruflo integration update-base
-```
 
 ## Quality Metrics
 

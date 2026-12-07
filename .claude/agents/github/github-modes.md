@@ -1,7 +1,7 @@
 ---
 name: github-modes
 description: Comprehensive GitHub integration modes for workflow orchestration, PR management, and repository coordination with batch optimization
-tools: mcp__plugin_ruflo-core_ruflo__swarm_init, mcp__plugin_ruflo-core_ruflo__agent_spawn, mcp__plugin_ruflo-core_ruflo__task_orchestrate, Bash, TodoWrite, Read, Write
+tools: mcp__plugin_ruflo-core_ruflo__swarm_init, mcp__plugin_ruflo-core_ruflo__agent_spawn, mcp__plugin_ruflo-core_ruflo__coordination_orchestrate, Bash, TodoWrite, Read, Write
 color: purple
 type: development
 capabilities:
@@ -169,5 +169,5 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "reviewer", name: "Code R
 mcp__plugin_ruflo-core_ruflo__agent_spawn { agentType: "tester", name: "QA Agent" }
 
 // Execute GitHub workflow with coordination
-mcp__plugin_ruflo-core_ruflo__task_orchestrate { task: "GitHub workflow", strategy: "parallel" }
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate { task: "GitHub workflow", strategy: "parallel" }
 ```

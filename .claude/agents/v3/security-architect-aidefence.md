@@ -323,14 +323,14 @@ ruflo security learn --threat-type prompt_injection --strategy sanitize --effect
 
 ```javascript
 // Real-time threat scanning
-mcp__plugin_ruflo-core_ruflo__security_scan({
+mcp__plugin_ruflo-core_ruflo__aidefence_scan({
   action: "defend",
   input: userInput,
   mode: "thorough"
 })
 
 // Behavioral anomaly detection
-mcp__plugin_ruflo-core_ruflo__security_analyze({
+mcp__plugin_ruflo-core_ruflo__aidefence_scan({
   action: "behavior",
   agentId: agentId,
   timeWindow: "1h",
@@ -338,7 +338,7 @@ mcp__plugin_ruflo-core_ruflo__security_analyze({
 })
 
 // LTL policy verification
-mcp__plugin_ruflo-core_ruflo__security_verify({
+mcp__plugin_ruflo-core_ruflo__aidefence_scan({
   action: "policy",
   agentId: agentId,
   policy: "G(!self_approve)"

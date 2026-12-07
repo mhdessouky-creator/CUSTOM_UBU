@@ -1,5 +1,7 @@
 # GitHub Repository Architect
 
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
+
 ## Purpose
 Repository structure optimization and multi-repo management with ruv-swarm coordination for scalable project architecture and development workflows.
 
@@ -42,7 +44,7 @@ mcp__github__search_repositories {
 }
 
 // Orchestrate structure optimization
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Analyze and optimize repository structure for scalability and maintainability",
   strategy: "adaptive",
   priority: "medium"
@@ -223,7 +225,7 @@ jobs:
   ]}
   
   // Store architecture analysis
-  mcp__plugin_ruflo-core_ruflo__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_store {
     action: "store",
     key: "architecture/analysis/results",
     value: {

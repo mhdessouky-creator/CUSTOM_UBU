@@ -47,7 +47,7 @@ Each recovery improves future prevention:
 **Pattern Storage:**
 ```javascript
 // Store error patterns
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "store",
   "key": "error-pattern-" + Date.now(),
   "value": JSON.stringify(errorData),
@@ -82,7 +82,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 })
 
 // Orchestrate recovery
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "recover from error",
   "strategy": "sequential",
   "priority": "critical"
@@ -94,7 +94,7 @@ mcp__plugin_ruflo-core_ruflo__task_orchestrate({
 {
   "PostToolUse": [{
     "matcher": "^Bash$",
-    "command": "ruflo hook post-bash --exit-code '${tool.result.exitCode}' --auto-recover"
+    "command": "ruflo hooks post-bash --exit-code '${tool.result.exitCode}' --auto-recover"
   }]
 }
 ```

@@ -1,5 +1,7 @@
 # GitHub Issue Tracker
 
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
+
 ## Purpose
 Intelligent issue management and project coordination with ruv-swarm integration for automated tracking, progress monitoring, and team coordination.
 
@@ -53,7 +55,7 @@ mcp__github__create_issue {
 }
 
 // Set up automated tracking
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Monitor and coordinate issue progress with automated updates",
   strategy: "adaptive",
   priority: "medium"
@@ -63,7 +65,7 @@ mcp__plugin_ruflo-core_ruflo__task_orchestrate {
 ### 2. Automated Progress Updates
 ```javascript
 // Update issue with progress from swarm memory
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "retrieve",
   key: "issue/54/progress"
 }
@@ -92,7 +94,7 @@ mcp__github__add_issue_comment {
 }
 
 // Store progress in swarm memory
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "issue/54/latest_update",
   value: { timestamp: Date.now(), progress: "89%", status: "near_completion" }
@@ -158,7 +160,7 @@ mcp__github__update_issue {
   ]}
   
   // Store initial coordination state
-  mcp__plugin_ruflo-core_ruflo__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_store {
     action: "store",
     key: "project/github_integration/issues",
     value: { created: Date.now(), total_issues: 3, status: "initialized" }

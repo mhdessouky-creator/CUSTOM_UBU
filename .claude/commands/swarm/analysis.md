@@ -15,7 +15,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({
 })
 
 // Orchestrate analysis task
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "analyze system performance",
   "strategy": "parallel",
   "priority": "medium"
@@ -69,13 +69,13 @@ mcp__plugin_ruflo-core_ruflo__performance_report({
 })
 
 // Identify bottlenecks
-mcp__plugin_ruflo-core_ruflo__bottleneck_analyze({
+mcp__plugin_ruflo-core_ruflo__performance_bottleneck({
   "component": "api",
   "metrics": ["response-time", "throughput"]
 })
 
 // Pattern recognition
-mcp__plugin_ruflo-core_ruflo__pattern_recognize({
+mcp__plugin_ruflo-core_ruflo__neural_patterns({
   "data": performanceData,
   "patterns": ["anomaly", "trend", "cycle"]
 })
@@ -89,7 +89,7 @@ mcp__plugin_ruflo-core_ruflo__task_status({
 })
 
 // Get analysis results
-mcp__plugin_ruflo-core_ruflo__task_results({
+mcp__plugin_ruflo-core_ruflo__task_status({
   "taskId": "analysis-task-001"
 })
 ```

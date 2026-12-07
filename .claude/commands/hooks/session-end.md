@@ -5,7 +5,7 @@ Cleanup and persist session state before ending work.
 ## Usage
 
 ```bash
-ruflo hook session-end [options]
+ruflo hooks session-end [options]
 ```
 
 ## Options
@@ -21,25 +21,25 @@ ruflo hook session-end [options]
 ### Basic session end
 
 ```bash
-ruflo hook session-end --session-id "dev-session-2024"
+ruflo hooks session-end --session-id "dev-session-2024"
 ```
 
 ### With full export
 
 ```bash
-ruflo hook session-end -s "feature-auth" --export-metrics --generate-summary
+ruflo hooks session-end -s "feature-auth" --export-metrics --generate-summary
 ```
 
 ### Quick close
 
 ```bash
-ruflo hook session-end -s "quick-fix" --save-state false --cleanup-temp
+ruflo hooks session-end -s "quick-fix" --save-state false --cleanup-temp
 ```
 
 ### Complete persistence
 
 ```bash
-ruflo hook session-end -s "major-refactor" --save-state --export-metrics --generate-summary
+ruflo hooks session-end -s "major-refactor" --save-state --export-metrics --generate-summary
 ```
 
 ## Features
@@ -86,7 +86,7 @@ Manual usage in agents:
 
 ```bash
 # At session end
-ruflo hook session-end --session-id "your-session" --generate-summary
+ruflo hooks session-end --session-id "your-session" --generate-summary
 ```
 
 ## Output

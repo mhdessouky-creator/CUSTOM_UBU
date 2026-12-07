@@ -21,7 +21,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 })
 
 // Orchestrate research
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "research AI trends",
   "strategy": "parallel",
   "priority": "medium"
@@ -70,14 +70,14 @@ devAgents.forEach(agent => {
 })
 
 // Orchestrate development
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "build REST API",
   "strategy": "sequential",
   "dependencies": ["design", "implement", "test", "document"]
 })
 
 // Enable monitoring
-mcp__plugin_ruflo-core_ruflo__swarm_monitor({
+mcp__plugin_ruflo-core_ruflo__swarm_status({
   "swarmId": "dev-swarm",
   "interval": 5000
 })
@@ -117,7 +117,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 })
 
 // Parallel analysis execution
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     { "id": "analyze-code", "command": "analyze codebase structure" },
     { "id": "analyze-security", "command": "scan for vulnerabilities" },
@@ -145,14 +145,14 @@ ruflo swarm "analyze codebase" \
 
 ```javascript
 // Setup fault tolerance
-mcp__plugin_ruflo-core_ruflo__daa_fault_tolerance({
+mcp__plugin_ruflo-core_ruflo__agent_health({
   "agentId": "all",
   "strategy": "auto-recovery"
 })
 
 // Handle errors gracefully
 try {
-  await mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+  await mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
     "task": "complex operation",
     "strategy": "parallel"
   })
@@ -160,9 +160,5 @@ try {
   // Check swarm health
   const status = await mcp__plugin_ruflo-core_ruflo__swarm_status({})
   
-  // Log error patterns
-  await mcp__plugin_ruflo-core_ruflo__error_analysis({
-    "logs": [error.message]
-  })
 }
 ```

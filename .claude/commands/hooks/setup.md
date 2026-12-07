@@ -15,10 +15,10 @@ This automatically creates:
 ### 2. Test Hook Functionality
 ```bash
 # Test pre-edit hook
-ruflo hook pre-edit --file test.js
+ruflo hooks pre-edit --file test.js
 
 # Test session summary
-ruflo hook session-end --summary
+ruflo hooks session-end --summary
 ```
 
 ### 3. Customize Hooks
@@ -33,7 +33,7 @@ Edit `.claude/settings.json` to customize:
         "matcher": "^Write$",
         "hooks": [{
           "type": "command",
-          "command": "ruflo hook pre-write --file '${tool.params.file_path}'"
+          "command": "ruflo hooks pre-write --file '${tool.params.file_path}'"
         }]
       }
     ]
@@ -72,7 +72,7 @@ Example blocking response:
 export CLAUDE_FLOW_DEBUG=true
 
 # Test specific hook
-ruflo hook pre-edit --file app.js --debug
+ruflo hooks pre-edit --file app.js --debug
 ```
 
 ## Common Patterns
@@ -86,7 +86,7 @@ Already configured by default for common file types.
   "matcher": "^(Write|Edit)$",
   "hooks": [{
     "type": "command",
-    "command": "ruflo hook check-protected --file '${tool.params.file_path}'"
+    "command": "ruflo hooks check-protected --file '${tool.params.file_path}'"
   }]
 }
 ```

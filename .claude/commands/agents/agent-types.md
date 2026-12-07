@@ -75,7 +75,7 @@ Complete guide to all 87 available agent types in Claude Flow V3.
 | `swarm-issue` | Issue-based swarms | Task decomposition |
 | `swarm-pr` | PR-based swarms | Review workflows |
 | `sync-coordinator` | Multi-repo sync | Version alignment |
-| `github-pr-manager` | PR management template | PR workflows |
+| `pr-manager` | PR management template | PR workflows |
 
 ## SPARC Methodology (5)
 
@@ -184,7 +184,7 @@ Complete guide to all 87 available agent types in Claude Flow V3.
 |-------|-------------|----------|
 | `automation-smart-agent` | Smart automation | Auto-spawning |
 | `coordinator-swarm-init` | Swarm setup | Initialization |
-| `github-pr-manager` | PR workflows | GitHub PRs |
+| `pr-manager` | PR workflows | GitHub PRs |
 | `implementer-sparc-coder` | SPARC coding | Implementation |
 | `memory-coordinator` | Memory management | State coordination |
 | `orchestrator-task` | Task orchestration | Workflow management |

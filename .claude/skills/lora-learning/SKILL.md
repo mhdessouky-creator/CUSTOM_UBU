@@ -5,7 +5,7 @@ description: "Train and use ruflo's on-device learning: MicroLoRA adapters on @r
 
 # LoRA Learning
 
-ruflo adapts small low-rank (LoRA) weights from task outcomes. The fast path is `@ruvector/learning-wasm`, which ships with `@claude-flow/cli`. It provides `WasmMicroLoRA`, `WasmScopedLoRA` (per-operator adapters) and `WasmTrajectoryBuffer`. Without it the same code runs on a slower JS fallback.
+Ruflo adapts small low-rank (LoRA) weights from task outcomes. The fast path is `@ruvector/learning-wasm`, which ships with `@claude-flow/cli`. It provides `WasmMicroLoRA`, `WasmScopedLoRA` (per-operator adapters) and `WasmTrajectoryBuffer`. Without it the same code runs on a slower JS fallback.
 
 ## Check the backend
 

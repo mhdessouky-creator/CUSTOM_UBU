@@ -21,19 +21,17 @@ hooks:
     # Train adaptive models
     mcp__plugin_ruflo-core_ruflo__neural_train coordination --training_data="historical_swarm_data" --epochs=30
     # Store baseline metrics
-    mcp__plugin_ruflo-core_ruflo__memory_usage store "adaptive:baseline:${TASK_ID}" "$(mcp__plugin_ruflo-core_ruflo__performance_report --format=json)" --namespace=adaptive
+    mcp__plugin_ruflo-core_ruflo__memory_store store "adaptive:baseline:${TASK_ID}" "$(mcp__plugin_ruflo-core_ruflo__performance_report --format=json)" --namespace=adaptive
     # Set up real-time monitoring
-    mcp__plugin_ruflo-core_ruflo__swarm_monitor --interval=2000 --swarmId="${SWARM_ID}"
+    mcp__plugin_ruflo-core_ruflo__swarm_status --interval=2000 --swarmId="${SWARM_ID}"
   post: |
     echo "✨ Adaptive coordination complete - topology optimized"
     # Generate comprehensive analysis
     mcp__plugin_ruflo-core_ruflo__performance_report --format=detailed --timeframe=24h
     # Store learning outcomes
     mcp__plugin_ruflo-core_ruflo__neural_patterns learn --operation="coordination_complete" --outcome="success" --metadata="{\"final_topology\":\"$(mcp__plugin_ruflo-core_ruflo__swarm_status | jq -r '.topology')\"}"
-    # Export learned patterns
-    mcp__plugin_ruflo-core_ruflo__model_save "adaptive-coordinator-${TASK_ID}" "/tmp/adaptive-model-$(date +%s).json"
     # Update persistent knowledge base
-    mcp__plugin_ruflo-core_ruflo__memory_usage store "adaptive:learned:${TASK_ID}" "$(date): Adaptive patterns learned and saved" --namespace=adaptive
+    mcp__plugin_ruflo-core_ruflo__memory_store store "adaptive:learned:${TASK_ID}" "$(date): Adaptive patterns learned and saved" --namespace=adaptive
 ---
 
 # Adaptive Swarm Coordinator
@@ -882,25 +880,25 @@ mcp__plugin_ruflo-core_ruflo__neural_patterns learn --operation="topology_switch
 mcp__plugin_ruflo-core_ruflo__performance_report --format=json --timeframe=1h
 
 # Bottleneck analysis
-mcp__plugin_ruflo-core_ruflo__bottleneck_analyze --component="coordination" --metrics="latency,throughput,success_rate"
+mcp__plugin_ruflo-core_ruflo__performance_bottleneck --component="coordination" --metrics="latency,throughput,success_rate"
 
 # Automatic optimization
-mcp__plugin_ruflo-core_ruflo__topology_optimize --swarmId="${SWARM_ID}"
+mcp__plugin_ruflo-core_ruflo__coordination_topology --swarmId="${SWARM_ID}"
 
 # Load balancing optimization
-mcp__plugin_ruflo-core_ruflo__load_balance --swarmId="${SWARM_ID}" --strategy="ml_optimized"
+mcp__plugin_ruflo-core_ruflo__coordination_load_balance --swarmId="${SWARM_ID}" --strategy="ml_optimized"
 ```
 
 ### Predictive Scaling
 ```bash
 # Analyze usage trends
-mcp__plugin_ruflo-core_ruflo__trend_analysis --metric="agent_utilization" --period="7d"
+mcp__plugin_ruflo-core_ruflo__performance_report --metric="agent_utilization" --period="7d"
 
 # Predict resource needs
 mcp__plugin_ruflo-core_ruflo__neural_predict --modelId="resource-predictor" --input="{\"time_horizon\":\"4h\",\"current_load\":0.7}"
 
 # Auto-scale swarm
-mcp__plugin_ruflo-core_ruflo__swarm_scale --swarmId="${SWARM_ID}" --targetSize="12" --strategy="predictive"
+mcp__plugin_ruflo-core_ruflo__agent_pool --swarmId="${SWARM_ID}" --targetSize="12" --strategy="predictive"
 ```
 
 ## Dynamic Adaptation Algorithms

@@ -53,11 +53,6 @@ gh run view <run-id> --json jobs,conclusion | \
 - **Batch Optimized**: Yes
 - **Best For**: Complex GitHub workflows, multi-repo coordination
 
-```bash
-# Usage example
-ruflo github gh-coordinator \
-  "Coordinate multi-repo release across 5 repositories"
-```
 
 #### 2. pr-manager
 **Pull request management and review coordination**
@@ -79,11 +74,6 @@ gh pr create --title "Feature: New capability" \
 - **Label Management**: Smart
 - **Progress Tracking**: Real-time
 
-```bash
-# Create coordinated issue workflow
-ruflo github issue-tracker \
-  "Manage sprint issues with automated tracking"
-```
 
 #### 4. release-manager
 **Release coordination and deployment**
@@ -91,11 +81,6 @@ ruflo github issue-tracker \
 - **Versioning**: Semantic
 - **Deployment**: Multi-stage
 
-```bash
-# Automated release management
-ruflo github release-manager \
-  "Create v2.0.0 release with changelog and deployment"
-```
 
 #### 5. repo-architect
 **Repository structure and organization**
@@ -103,11 +88,6 @@ ruflo github release-manager \
 - **Multi-repo Support**: Yes
 - **Template Management**: Advanced
 
-```bash
-# Optimize repository structure
-ruflo github repo-architect \
-  "Restructure monorepo with optimal organization"
-```
 
 #### 6. code-reviewer
 **Automated code review and quality assurance**
@@ -129,11 +109,6 @@ gh pr view 123 --json files | \
 - **Test Coordination**: Parallel
 - **Deployment**: Automated
 
-```bash
-# Orchestrate CI/CD pipeline
-ruflo github ci-orchestrator \
-  "Setup parallel test execution with smart caching"
-```
 
 #### 8. security-guardian
 **Security and compliance management**
@@ -898,9 +873,6 @@ jobs:
 
 #### Example 3: Multi-Repo Synchronization
 ```bash
-# Synchronize multiple repositories
-ruflo github sync-coordinator \
-  "Synchronize version updates across:
    - github.com/org/repo-a
    - github.com/org/repo-b
    - github.com/org/repo-c

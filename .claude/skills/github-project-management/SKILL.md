@@ -5,6 +5,8 @@ description: |
 allowed-tools: "mcp__github__*, mcp__plugin_ruflo-core_ruflo__*, Bash, Read, Write, TodoWrite"
 ---
 
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
+
 # GitHub Project Management
 
 ## Overview

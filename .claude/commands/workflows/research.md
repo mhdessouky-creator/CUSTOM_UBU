@@ -25,7 +25,7 @@ Sets up different analytical approaches for Claude Code to use.
 
 ### 3. Execute Coordinated Research
 ```
-Tool: mcp__plugin_ruflo-core_ruflo__task_orchestrate
+Tool: mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
 Parameters: {
   "task": "Research modern web frameworks performance",
   "strategy": "adaptive",
@@ -35,7 +35,7 @@ Parameters: {
 
 ### 4. Store Research Findings
 ```
-Tool: mcp__plugin_ruflo-core_ruflo__memory_usage
+Tool: mcp__plugin_ruflo-core_ruflo__memory_store
 Parameters: {
   "action": "store",
   "key": "research_findings",

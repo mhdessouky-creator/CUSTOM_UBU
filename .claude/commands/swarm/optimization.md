@@ -15,7 +15,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({
 })
 
 // Orchestrate optimization task
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "optimize performance",
   "strategy": "parallel",
   "priority": "high"
@@ -60,37 +60,33 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 ### Performance Analysis
 ```javascript
 // Analyze bottlenecks
-mcp__plugin_ruflo-core_ruflo__bottleneck_analyze({
+mcp__plugin_ruflo-core_ruflo__performance_bottleneck({
   "component": "all",
   "metrics": ["cpu", "memory", "io", "network"]
 })
 
 // Run benchmarks
-mcp__plugin_ruflo-core_ruflo__benchmark_run({
+mcp__plugin_ruflo-core_ruflo__performance_benchmark({
   "suite": "performance"
 })
 
-// WASM optimization
-mcp__plugin_ruflo-core_ruflo__wasm_optimize({
-  "operation": "simd-acceleration"
-})
 ```
 
 ### Optimization Operations
 ```javascript
 // Optimize topology
-mcp__plugin_ruflo-core_ruflo__topology_optimize({
+mcp__plugin_ruflo-core_ruflo__coordination_topology({
   "swarmId": "optimization-swarm"
 })
 
 // DAA optimization
-mcp__plugin_ruflo-core_ruflo__daa_optimization({
+mcp__plugin_ruflo-core_ruflo__daa_agent_adapt({
   "target": "performance",
   "metrics": ["speed", "memory", "efficiency"]
 })
 
 // Load balancing
-mcp__plugin_ruflo-core_ruflo__load_balance({
+mcp__plugin_ruflo-core_ruflo__coordination_load_balance({
   "swarmId": "optimization-swarm",
   "tasks": optimizationTasks
 })
@@ -105,13 +101,13 @@ mcp__plugin_ruflo-core_ruflo__performance_report({
 })
 
 // Trend analysis
-mcp__plugin_ruflo-core_ruflo__trend_analysis({
+mcp__plugin_ruflo-core_ruflo__performance_report({
   "metric": "performance",
   "period": "30d"
 })
 
 // Cost analysis
-mcp__plugin_ruflo-core_ruflo__cost_analysis({
+mcp__plugin_ruflo-core_ruflo__performance_metrics({
   "timeframe": "30d"
 })
 ```

@@ -17,11 +17,11 @@ capabilities:
 tools:
   - mcp__plugin_ruflo-core_ruflo__swarm_init
   - mcp__plugin_ruflo-core_ruflo__agent_spawn
-  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
-  - mcp__plugin_ruflo-core_ruflo__memory_usage
-  - mcp__agentic-flow__agentdb_pattern_store
-  - mcp__agentic-flow__agentdb_pattern_search
-  - mcp__agentic-flow__agentdb_pattern_stats
+  - mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__memory_store
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-store
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-search
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-list
   - Bash
   - TodoWrite
   - Read
@@ -85,6 +85,8 @@ hooks:
         --epochs 50
     fi
 ---
+
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
 
 # GitHub Issue Tracker
 
@@ -337,7 +339,7 @@ mcp__github__create_issue {
 }
 
 // Set up automated tracking
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Monitor and coordinate issue progress with automated updates",
   strategy: "adaptive",
   priority: "medium"
@@ -347,7 +349,7 @@ mcp__plugin_ruflo-core_ruflo__task_orchestrate {
 ### 2. Automated Progress Updates
 ```javascript
 // Update issue with progress from swarm memory
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "retrieve",
   key: "issue/54/progress"
 }
@@ -376,7 +378,7 @@ mcp__github__add_issue_comment {
 }
 
 // Store progress in swarm memory
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "issue/54/latest_update",
   value: { timestamp: Date.now(), progress: "89%", status: "near_completion" }
@@ -442,7 +444,7 @@ mcp__github__update_issue {
   ]}
   
   // Store initial coordination state
-  mcp__plugin_ruflo-core_ruflo__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_store {
     action: "store",
     key: "project/github_integration/issues",
     value: { created: Date.now(), total_issues: 3, status: "initialized" }

@@ -5,7 +5,7 @@ Execute pre-edit validations and agent assignment before file modifications.
 ## Usage
 
 ```bash
-ruflo hook pre-edit [options]
+ruflo hooks pre-edit [options]
 ```
 
 ## Options
@@ -21,25 +21,25 @@ ruflo hook pre-edit [options]
 ### Basic pre-edit hook
 
 ```bash
-ruflo hook pre-edit --file "src/auth/login.js"
+ruflo hooks pre-edit --file "src/auth/login.js"
 ```
 
 ### With validation
 
 ```bash
-ruflo hook pre-edit -f "config/database.js" --validate-syntax
+ruflo hooks pre-edit -f "config/database.js" --validate-syntax
 ```
 
 ### Manual agent assignment
 
 ```bash
-ruflo hook pre-edit -f "api/users.ts" --auto-assign-agent false
+ruflo hooks pre-edit -f "api/users.ts" --auto-assign-agent false
 ```
 
 ### Safe editing with backup
 
 ```bash
-ruflo hook pre-edit -f "production.env" --backup-file --check-conflicts
+ruflo hooks pre-edit -f "production.env" --backup-file --check-conflicts
 ```
 
 ## Features
@@ -86,7 +86,7 @@ Manual usage in agents:
 
 ```bash
 # Before editing files
-ruflo hook pre-edit --file "path/to/file.js" --validate-syntax
+ruflo hooks pre-edit --file "path/to/file.js" --validate-syntax
 ```
 
 ## Output

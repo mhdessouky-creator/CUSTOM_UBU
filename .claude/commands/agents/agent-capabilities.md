@@ -4,6 +4,8 @@ description: Capability matrix for all agent types
 type: reference
 ---
 
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
+
 # Agent Capabilities Reference
 
 Matrix of agent capabilities and their specializations for Claude Flow V3.
@@ -91,7 +93,7 @@ tester: Read, Write, Bash, Glob
 ```
 hierarchical-coordinator: mcp__plugin_ruflo-core_ruflo__swarm_*, mcp__plugin_ruflo-core_ruflo__agent_*
 mesh-coordinator: mcp__plugin_ruflo-core_ruflo__swarm_*, mcp__plugin_ruflo-core_ruflo__coordination_*
-adaptive-coordinator: mcp__plugin_ruflo-core_ruflo__topology_*, mcp__plugin_ruflo-core_ruflo__swarm_*
+adaptive-coordinator: mcp__plugin_ruflo-core_ruflo__coordination_topology, mcp__plugin_ruflo-core_ruflo__swarm_*
 ```
 
 ### GitHub Tools

@@ -16,21 +16,21 @@ At session end, automatically saves:
 ### 2. Session Restoration
 ```javascript
 // Using MCP tools for memory operations
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "retrieve",
   "key": "session-state",
   "namespace": "sessions"
 })
 
 // Restore swarm state
-mcp__plugin_ruflo-core_ruflo__context_restore({
+mcp__plugin_ruflo-core_ruflo__session_restore({
   "snapshotId": "sess-123"
 })
 ```
 
 **Fallback with npx:**
 ```bash
-ruflo hook session-restore --session-id "sess-123"
+ruflo hooks session-restore --session-id "sess-123"
 ```
 
 ### 3. Memory Types
@@ -56,20 +56,20 @@ ruflo hook session-restore --session-id "sess-123"
 ### 4. Privacy & Control
 ```javascript
 // List memory contents
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "list",
   "namespace": "sessions"
 })
 
 // Delete specific memory
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   "action": "delete",
   "key": "session-123",
   "namespace": "sessions"
 })
 
 // Backup memory
-mcp__plugin_ruflo-core_ruflo__memory_backup({
+mcp__plugin_ruflo-core_ruflo__memory_export({
   "path": "./backups/memory-backup.json"
 })
 ```

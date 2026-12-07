@@ -572,37 +572,8 @@ const benchmarkIntegration = {
 };
 ```
 
-## Operational Commands
 
-### Benchmarking Commands
-```bash
-# Run comprehensive benchmark suite
-ruflo benchmark-run --suite comprehensive --duration 300
 
-# Execute specific benchmark
-ruflo benchmark-run --suite throughput --iterations 10
-
-# Compare with baseline
-ruflo benchmark-compare --current <results> --baseline <baseline>
-
-# Quality assessment
-ruflo quality-assess --target swarm-performance --criteria throughput,latency
-
-# Performance validation
-ruflo validate-performance --results <file> --criteria <file>
-```
-
-### Regression Detection Commands
-```bash
-# Detect performance regressions
-ruflo detect-regression --current <results> --historical <data>
-
-# Set up automated regression monitoring
-ruflo regression-monitor --enable --sensitivity 0.95
-
-# Analyze error patterns
-ruflo error-analysis --logs <log-files>
-```
 
 ## Integration Points
 

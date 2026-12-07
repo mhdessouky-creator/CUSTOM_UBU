@@ -19,7 +19,7 @@ Reduce token consumption while maintaining quality through intelligent coordinat
 
 ```bash
 # Check token savings after session
-Tool: mcp__plugin_ruflo-core_ruflo__token_usage
+Tool: mcp__plugin_ruflo-core_ruflo__performance_metrics
 Parameters: {"operation": "session", "timeframe": "24h"}
 
 # Result shows:

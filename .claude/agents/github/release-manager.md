@@ -24,11 +24,11 @@ tools:
   - mcp__github__create_issue
   - mcp__plugin_ruflo-core_ruflo__swarm_init
   - mcp__plugin_ruflo-core_ruflo__agent_spawn
-  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
-  - mcp__plugin_ruflo-core_ruflo__memory_usage
-  - mcp__agentic-flow__agentdb_pattern_store
-  - mcp__agentic-flow__agentdb_pattern_search
-  - mcp__agentic-flow__agentdb_pattern_stats
+  - mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__memory_store
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-store
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-search
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-list
 priority: critical
 hooks:
   pre: |
@@ -78,6 +78,8 @@ hooks:
         --epochs 50
     fi
 ---
+
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
 
 # GitHub Release Manager
 
@@ -307,7 +309,7 @@ mcp__github__create_branch {
 }
 
 // Orchestrate release preparation
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Prepare release v1.0.72 with comprehensive testing and validation",
   strategy: "sequential",
   priority: "critical"
@@ -489,7 +491,7 @@ This release is production-ready with comprehensive validation and testing.
   ]}
   
   // Store release state
-  mcp__plugin_ruflo-core_ruflo__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_store {
     action: "store", 
     key: "release/v1.0.72/status",
     value: {

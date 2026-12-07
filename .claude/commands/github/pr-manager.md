@@ -1,5 +1,7 @@
 # GitHub PR Manager
 
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
+
 ## Purpose
 Comprehensive pull request management with ruv-swarm coordination for automated reviews, testing, and merge workflows.
 
@@ -45,7 +47,7 @@ mcp__github__create_pull_request {
 }
 
 // Orchestrate review process
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Complete PR review with testing and validation",
   strategy: "parallel",
   priority: "high"
@@ -87,7 +89,7 @@ mcp__github__merge_pull_request {
 }
 
 // Post-merge coordination
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "pr/54/merged",
   value: { timestamp: Date.now(), status: "success" }

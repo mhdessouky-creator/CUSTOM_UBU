@@ -144,7 +144,7 @@ ruflo swarm init --topology hierarchical --max-agents 8 --strategy specialized
 
 - Tier 1 is allowed: `.harness/mcp-policy.json` sets `allowFileWrite: true` so `hooks_codemod` (and `hooks_fast-apply`) can write project files. Shell and network MCP tools stay denied.
 - Agent Booster is a fast-apply merge engine, not the Tier-1 path (ADR-143).
-- Before spawning an agent for a non-trivial task, get a tier with `hooks_model-route` (or the `/ruflo-intelligence:intelligence-route` skill) and pass that `model` to the Agent tool.
+- Before spawning an agent for a non-trivial task, get a tier with `hooks_model-route` (or the `/ruflo-intelligence:intelligence-route` skill, only once the ruflo-intelligence plugin is installed) and pass that `model` to the Agent tool.
 - After the task, record the result with `hooks_model-outcome` (`success`, `failure` or `escalated`). The router learns only from these calls.
 
 - `ruflo hooks model-route --task "..."` picks the tier. Pass it to the Agent tool as the alias `haiku`, `sonnet` or `opus`; Claude Code maps aliases to the current models (Haiku 5.5, Sonnet 5.5, Opus 5.5).
@@ -234,9 +234,9 @@ ruflo performance benchmark    # Benchmarks
 ## Setup (Claude Code cloud sessions)
 
 - The environment setup script runs `npm install -g --no-audit --no-fund ruflo@3.84.1`, so `ruflo` is on PATH pinned to 3.84.1.
-- Plugins install from `enabledPlugins` in `.claude/settings.json`. The MCP server `ruflo` comes from ruflo-core: do NOT run `claude mcp add`, it would start a second server.
+- A plugin in `enabledPlugins` (`.claude/settings.json`) loads only if it is also installed. Check with `claude plugin list`; install a missing one with `claude plugin install <name>@ruflo --scope project`. The MCP server `ruflo` comes from ruflo-core: do NOT run `claude mcp add`, it would start a second server.
 - Hooks, memory import/export and learned state (`.swarm/model-router-state.json`, `.swarm/ewc-fisher.json`, `.claude-flow/neural/`) need no manual step. Commit and push them when they change.
-- The daemon auto-starts with AI workers off, so it spends no tokens. It stops after 30 minutes idle.
+- The daemon auto-starts with AI workers off, so it spends no tokens. Check whether it is running with `ruflo daemon status`.
 - Diagnostics: `ruflo doctor`.
 
 **Agent tool** handles execution (agents, files, code, git). **MCP tools** handle coordination (swarm, memory, hooks). **CLI** is the same via Bash.

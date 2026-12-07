@@ -15,7 +15,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({
 })
 
 // Orchestrate testing task
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "test application",
   "strategy": "parallel",
   "priority": "high"
@@ -65,14 +65,9 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 
 ### Coverage Analysis
 ```javascript
-// Quality assessment
-mcp__plugin_ruflo-core_ruflo__quality_assess({
-  "target": "test-coverage",
-  "criteria": ["line-coverage", "branch-coverage", "function-coverage"]
-})
 
 // Edge case detection
-mcp__plugin_ruflo-core_ruflo__pattern_recognize({
+mcp__plugin_ruflo-core_ruflo__neural_patterns({
   "data": testScenarios,
   "patterns": ["edge-case", "boundary-condition", "error-path"]
 })
@@ -81,7 +76,7 @@ mcp__plugin_ruflo-core_ruflo__pattern_recognize({
 ### Test Execution
 ```javascript
 // Parallel test execution
-mcp__plugin_ruflo-core_ruflo__parallel_execute({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "tasks": [
     { "id": "unit-tests", "command": "npm run test:unit" },
     { "id": "integration-tests", "command": "npm run test:integration" },
@@ -90,7 +85,7 @@ mcp__plugin_ruflo-core_ruflo__parallel_execute({
 })
 
 // Batch processing for test suites
-mcp__plugin_ruflo-core_ruflo__batch_process({
+mcp__plugin_ruflo-core_ruflo__workflow_execute({
   "items": testSuites,
   "operation": "execute-test-suite"
 })
@@ -99,12 +94,12 @@ mcp__plugin_ruflo-core_ruflo__batch_process({
 ### Performance Testing
 ```javascript
 // Run performance benchmarks
-mcp__plugin_ruflo-core_ruflo__benchmark_run({
+mcp__plugin_ruflo-core_ruflo__performance_benchmark({
   "suite": "performance-tests"
 })
 
 // Security scanning
-mcp__plugin_ruflo-core_ruflo__security_scan({
+mcp__plugin_ruflo-core_ruflo__aidefence_scan({
   "target": "application",
   "depth": "comprehensive"
 })
@@ -113,7 +108,7 @@ mcp__plugin_ruflo-core_ruflo__security_scan({
 ### Monitoring and Reporting
 ```javascript
 // Monitor test execution
-mcp__plugin_ruflo-core_ruflo__swarm_monitor({
+mcp__plugin_ruflo-core_ruflo__swarm_status({
   "swarmId": "testing-swarm",
   "interval": 2000
 })
@@ -125,7 +120,7 @@ mcp__plugin_ruflo-core_ruflo__performance_report({
 })
 
 // Get test results
-mcp__plugin_ruflo-core_ruflo__task_results({
+mcp__plugin_ruflo-core_ruflo__task_status({
   "taskId": "test-execution-001"
 })
 ```

@@ -14,4 +14,15 @@ check "env CLAUDE_FLOW_MCP_TOOLS set" "$(jq -r '.env.CLAUDE_FLOW_MCP_TOOLS|type'
 check "env CLAUDE_FLOW_MAX_UNCERTAINTY set" "$(jq -r '.env.CLAUDE_FLOW_MAX_UNCERTAINTY|type' "$S")" string
 check "no wildcard MCP allow" "$(jq '[.permissions.allow[]|select(test("^mcp__.*\\*$"))]|length' "$S")" 0
 check "no stale claude-flow refs" "$(grep -rlE 'npx (-y )?claude-flow|mcp__claude-flow__' .claude/agents .claude/commands .claude/skills "$S" CLAUDE.md 2>/dev/null | wc -l | tr -d ' ')" 0
+# Every ruflo-core MCP tool name and every `ruflo <cmd>` must exist in the installed ruflo.
+D=".claude/agents .claude/commands .claude/skills CLAUDE.md $S"
+T=$(mktemp) C=$(mktemp); trap 'rm -f "$T" "$C"' EXIT
+ruflo mcp tools --format json 2>/dev/null | jq -r '.[].name' | sort -u > "$T"
+ruflo --help 2>/dev/null | awk '/^  [a-z][a-z-]+  /{print $1}' | sort -u > "$C"
+check "ruflo mcp tools list readable" "$([ -s "$T" ] && echo yes)" yes
+check "ruflo --help command list readable" "$([ -s "$C" ] && echo yes)" yes
+check "mcp__plugin_ruflo-core_ruflo__ tools exist" "$(grep -rhoE 'mcp__plugin_ruflo-core_ruflo__[A-Za-z0-9_-]+[*]?' $D \
+  | grep -v '[*]$' | sed 's/^mcp__plugin_ruflo-core_ruflo__//' | sort -u | comm -23 - "$T" | tr '\n' ' ')" ""
+check "ruflo CLI commands exist" "$(grep -rhoE '(^[[:space:]]*([$] )?|[`"]|npx (-y )?)ruflo(@[0-9a-z.]+)? [a-z][a-z-]*' $D \
+  | sed -E 's/.*ruflo(@[0-9a-z.]+)? //' | sort -u | comm -23 - "$C" | tr '\n' ' ')" ""
 exit $fail

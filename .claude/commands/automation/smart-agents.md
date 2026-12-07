@@ -35,7 +35,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_status({
 })
 
 // Monitor agent performance
-mcp__plugin_ruflo-core_ruflo__agent_metrics({
+mcp__plugin_ruflo-core_ruflo__agent_health({
   "agentId": "agent-123"
 })
 ```
@@ -63,7 +63,7 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 ### Fallback Configuration
 If MCP tools are unavailable:
 ```bash
-ruflo hook pre-task --auto-spawn-agents
+ruflo hooks pre-task --auto-spawn-agents
 ```
 
 ## Benefits

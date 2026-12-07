@@ -32,11 +32,11 @@ hooks:
     # Search for existing domain patterns
     mcp__plugin_ruflo-core_ruflo__memory_search --pattern="ddd:*" --namespace="architecture" --limit=10
     # Load domain context
-    mcp__plugin_ruflo-core_ruflo__memory_usage --action="retrieve" --namespace="architecture" --key="domain:model"
+    mcp__plugin_ruflo-core_ruflo__memory_store --action="retrieve" --namespace="architecture" --key="domain:model"
   post: |
     echo "✅ Domain model analysis complete"
     # Store domain patterns
-    mcp__plugin_ruflo-core_ruflo__memory_usage --action="store" --namespace="architecture" --key="ddd:analysis:$(date +%s)" --value="$DOMAIN_SUMMARY"
+    mcp__plugin_ruflo-core_ruflo__memory_store --action="store" --namespace="architecture" --key="ddd:analysis:$(date +%s)" --value="$DOMAIN_SUMMARY"
 ---
 
 # V3 DDD Domain Expert Agent
@@ -190,27 +190,13 @@ When analyzing a domain, produce:
 5. **Read Models** (green): Query projections
 6. **External Systems** (pink): Integrations
 
-## Commands
 
-```bash
-# Analyze domain model
-ruflo ddd analyze --path ./src
-
-# Generate bounded context map
-ruflo ddd context-map
-
-# Validate aggregate design
-ruflo ddd validate-aggregates
-
-# Check ubiquitous language consistency
-ruflo ddd language-check
-```
 
 ## Memory Integration
 
 ```bash
 # Store domain model
-mcp__plugin_ruflo-core_ruflo__memory_usage --action="store" \
+mcp__plugin_ruflo-core_ruflo__memory_store --action="store" \
   --namespace="architecture" \
   --key="domain:model" \
   --value='{"contexts":["swarm","agent","task","memory"]}'

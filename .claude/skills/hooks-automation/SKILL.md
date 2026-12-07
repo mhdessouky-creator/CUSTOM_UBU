@@ -28,7 +28,7 @@ This skill provides a comprehensive hook system that automatically manages devel
 - `.claude/settings.json` with hook configurations
 
 **Optional:**
-- MCP servers configured (claude-flow, ruv-swarm, flow-nexus)
+- MCP servers configured (the ruflo-core plugin MCP server)
 - Git repository for version control
 - Testing framework for quality verification
 

@@ -19,15 +19,15 @@ tools:
   - TodoWrite
   - mcp__plugin_ruflo-core_ruflo__swarm_init
   - mcp__plugin_ruflo-core_ruflo__agent_spawn
-  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
   - mcp__plugin_ruflo-core_ruflo__swarm_status
-  - mcp__plugin_ruflo-core_ruflo__memory_usage
+  - mcp__plugin_ruflo-core_ruflo__memory_store
   - mcp__plugin_ruflo-core_ruflo__github_pr_manage
-  - mcp__plugin_ruflo-core_ruflo__github_code_review
+  - mcp__plugin_ruflo-core_ruflo__github_pr_manage
   - mcp__plugin_ruflo-core_ruflo__github_metrics
-  - mcp__agentic-flow__agentdb_pattern_store
-  - mcp__agentic-flow__agentdb_pattern_search
-  - mcp__agentic-flow__agentdb_pattern_stats
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-store
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-search
+  - mcp__plugin_ruflo-core_ruflo__agentdb_pattern-list
 priority: high
 hooks:
   pre: |
@@ -89,6 +89,8 @@ hooks:
         --epochs 50
     fi
 ---
+
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
 
 # GitHub PR Manager
 
@@ -313,7 +315,7 @@ mcp__github__create_pull_request {
 }
 
 // Orchestrate review process
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Complete PR review with testing and validation",
   strategy: "parallel",
   priority: "high"
@@ -355,7 +357,7 @@ mcp__github__merge_pull_request {
 }
 
 // Post-merge coordination
-mcp__plugin_ruflo-core_ruflo__memory_usage {
+mcp__plugin_ruflo-core_ruflo__memory_store {
   action: "store",
   key: "pr/54/merged",
   value: { timestamp: Date.now(), status: "success" }

@@ -1026,12 +1026,12 @@ class V3BenchmarkSuite {
 const performanceMCP = {
   // Run benchmark suite
   async runBenchmarks(suite = 'all') {
-    return await mcp__plugin_ruflo-core_ruflo__benchmark_run({ suite });
+    return await mcp__plugin_ruflo-core_ruflo__performance_benchmark({ suite });
   },
 
   // Analyze bottlenecks
   async analyzeBottlenecks(component) {
-    return await mcp__plugin_ruflo-core_ruflo__bottleneck_analyze({
+    return await mcp__plugin_ruflo-core_ruflo__performance_bottleneck({
       component: component,
       metrics: ['latency', 'throughput', 'memory', 'cpu']
     });
@@ -1047,16 +1047,9 @@ const performanceMCP = {
 
   // Token usage analysis
   async analyzeTokenUsage(operation) {
-    return await mcp__plugin_ruflo-core_ruflo__token_usage({
+    return await mcp__plugin_ruflo-core_ruflo__performance_metrics({
       operation: operation,
       timeframe: '24h'
-    });
-  },
-
-  // WASM optimization
-  async optimizeWASM(operation) {
-    return await mcp__plugin_ruflo-core_ruflo__wasm_optimize({
-      operation: operation
     });
   },
 
@@ -1070,7 +1063,7 @@ const performanceMCP = {
 
   // Store performance metrics
   async storeMetrics(key, value) {
-    return await mcp__plugin_ruflo-core_ruflo__memory_usage({
+    return await mcp__plugin_ruflo-core_ruflo__memory_store({
       action: 'store',
       key: `performance/${key}`,
       value: JSON.stringify(value),

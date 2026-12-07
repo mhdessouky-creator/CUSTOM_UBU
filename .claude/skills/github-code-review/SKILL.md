@@ -1098,7 +1098,7 @@ npx ruv-swarm github review-init --pr 123 --parallel --cache-results
 ## 📖 Additional Resources
 
 ### Related Skills
-- `github-pr-manager` - Comprehensive PR lifecycle management
+- `pr-manager` - Comprehensive PR lifecycle management
 - `github-workflow-automation` - Automate GitHub workflows
 - `swarm-coordination` - Advanced swarm orchestration
 

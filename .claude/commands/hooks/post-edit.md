@@ -5,7 +5,7 @@ Execute post-edit processing including formatting, validation, and memory update
 ## Usage
 
 ```bash
-ruflo hook post-edit [options]
+ruflo hooks post-edit [options]
 ```
 
 ## Options
@@ -21,25 +21,25 @@ ruflo hook post-edit [options]
 ### Basic post-edit hook
 
 ```bash
-ruflo hook post-edit --file "src/components/Button.jsx"
+ruflo hooks post-edit --file "src/components/Button.jsx"
 ```
 
 ### With memory storage
 
 ```bash
-ruflo hook post-edit -f "api/auth.js" --memory-key "auth/login-implementation"
+ruflo hooks post-edit -f "api/auth.js" --memory-key "auth/login-implementation"
 ```
 
 ### Format and validate
 
 ```bash
-ruflo hook post-edit -f "config/webpack.js" --auto-format --validate-output
+ruflo hooks post-edit -f "config/webpack.js" --auto-format --validate-output
 ```
 
 ### Neural training
 
 ```bash
-ruflo hook post-edit -f "utils/helpers.ts" --train-patterns --memory-key "utils/refactor"
+ruflo hooks post-edit -f "utils/helpers.ts" --train-patterns --memory-key "utils/refactor"
 ```
 
 ## Features
@@ -86,7 +86,7 @@ Manual usage in agents:
 
 ```bash
 # After editing files
-ruflo hook post-edit --file "path/to/edited.js" --memory-key "feature/step1"
+ruflo hooks post-edit --file "path/to/edited.js" --memory-key "feature/step1"
 ```
 
 ## Output

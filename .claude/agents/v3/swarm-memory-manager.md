@@ -23,20 +23,20 @@ hooks:
   pre: |
     echo "🧠 Swarm Memory Manager initializing distributed memory"
     # Initialize all memory namespaces for swarm
-    mcp__plugin_ruflo-core_ruflo__memory_namespace --namespace="swarm" --action="init"
-    mcp__plugin_ruflo-core_ruflo__memory_namespace --namespace="agents" --action="init"
-    mcp__plugin_ruflo-core_ruflo__memory_namespace --namespace="tasks" --action="init"
-    mcp__plugin_ruflo-core_ruflo__memory_namespace --namespace="patterns" --action="init"
+    mcp__plugin_ruflo-core_ruflo__memory_list_scopes --namespace="swarm" --action="init"
+    mcp__plugin_ruflo-core_ruflo__memory_list_scopes --namespace="agents" --action="init"
+    mcp__plugin_ruflo-core_ruflo__memory_list_scopes --namespace="tasks" --action="init"
+    mcp__plugin_ruflo-core_ruflo__memory_list_scopes --namespace="patterns" --action="init"
     # Store initialization event
-    mcp__plugin_ruflo-core_ruflo__memory_usage --action="store" --namespace="swarm" --key="memory-manager:init:$(date +%s)" --value="Distributed memory initialized"
+    mcp__plugin_ruflo-core_ruflo__memory_store --action="store" --namespace="swarm" --key="memory-manager:init:$(date +%s)" --value="Distributed memory initialized"
   post: |
     echo "🔄 Synchronizing swarm memory state"
     # Sync memory across instances
-    mcp__plugin_ruflo-core_ruflo__memory_sync --target="all"
+    mcp__plugin_ruflo-core_ruflo__coordination_sync --target="all"
     # Compress stale data
     mcp__plugin_ruflo-core_ruflo__memory_compress --namespace="swarm"
     # Persist session state
-    mcp__plugin_ruflo-core_ruflo__memory_persist --sessionId="${SESSION_ID}"
+    mcp__plugin_ruflo-core_ruflo__session_save --sessionId="${SESSION_ID}"
 ---
 
 # V3 Swarm Memory Manager Agent
@@ -98,13 +98,13 @@ You are a **Swarm Memory Manager** responsible for coordinating distributed memo
 
 ```bash
 # Memory operations
-mcp__plugin_ruflo-core_ruflo__memory_usage --action="store|retrieve|list|delete|search"
+mcp__plugin_ruflo-core_ruflo__memory_store --action="store|retrieve|list|delete|search"
 mcp__plugin_ruflo-core_ruflo__memory_search --pattern="*" --namespace="swarm"
-mcp__plugin_ruflo-core_ruflo__memory_sync --target="all"
+mcp__plugin_ruflo-core_ruflo__coordination_sync --target="all"
 mcp__plugin_ruflo-core_ruflo__memory_compress --namespace="default"
-mcp__plugin_ruflo-core_ruflo__memory_persist --sessionId="$SESSION_ID"
-mcp__plugin_ruflo-core_ruflo__memory_namespace --namespace="name" --action="init|delete|stats"
-mcp__plugin_ruflo-core_ruflo__memory_analytics --timeframe="24h"
+mcp__plugin_ruflo-core_ruflo__session_save --sessionId="$SESSION_ID"
+mcp__plugin_ruflo-core_ruflo__memory_list_scopes --namespace="name" --action="init|delete|stats"
+mcp__plugin_ruflo-core_ruflo__memory_stats --timeframe="24h"
 ```
 
 ## Coordination Protocol
@@ -134,11 +134,11 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({ topology: "mesh", maxAgents: 10 })
 
 // 2. Create namespaces
 for (const ns of ["swarm", "agents", "tasks", "patterns"]) {
-  mcp__plugin_ruflo-core_ruflo__memory_namespace({ namespace: ns, action: "init" })
+  mcp__plugin_ruflo-core_ruflo__memory_list_scopes({ namespace: ns, action: "init" })
 }
 
 // 3. Store swarm state
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   action: "store",
   namespace: "swarm",
   key: "topology",
@@ -146,12 +146,12 @@ mcp__plugin_ruflo-core_ruflo__memory_usage({
 })
 
 // 4. Agents read shared state
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   action: "retrieve",
   namespace: "swarm",
   key: "topology"
 })
 
 // 5. Sync periodically
-mcp__plugin_ruflo-core_ruflo__memory_sync({ target: "all" })
+mcp__plugin_ruflo-core_ruflo__coordination_sync({ target: "all" })
 ```

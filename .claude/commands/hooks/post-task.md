@@ -5,7 +5,7 @@ Execute post-task cleanup, performance analysis, and memory storage.
 ## Usage
 
 ```bash
-ruflo hook post-task [options]
+ruflo hooks post-task [options]
 ```
 
 ## Options
@@ -21,25 +21,25 @@ ruflo hook post-task [options]
 ### Basic post-task hook
 
 ```bash
-ruflo hook post-task --task-id "auth-implementation"
+ruflo hooks post-task --task-id "auth-implementation"
 ```
 
 ### With full analysis
 
 ```bash
-ruflo hook post-task -t "api-refactor" --analyze-performance --generate-report
+ruflo hooks post-task -t "api-refactor" --analyze-performance --generate-report
 ```
 
 ### Memory storage
 
 ```bash
-ruflo hook post-task -t "bug-fix-123" --store-decisions --export-learnings
+ruflo hooks post-task -t "bug-fix-123" --store-decisions --export-learnings
 ```
 
 ### Quick cleanup
 
 ```bash
-ruflo hook post-task -t "minor-update" --analyze-performance false
+ruflo hooks post-task -t "minor-update" --analyze-performance false
 ```
 
 ## Features
@@ -85,7 +85,7 @@ Manual usage in agents:
 
 ```bash
 # In agent coordination
-ruflo hook post-task --task-id "your-task-id" --analyze-performance true
+ruflo hooks post-task --task-id "your-task-id" --analyze-performance true
 ```
 
 ## Output

@@ -17,15 +17,15 @@ hooks:
     # Initialize swarm topology
     mcp__plugin_ruflo-core_ruflo__swarm_init hierarchical --maxAgents=10 --strategy=adaptive
     # Store coordination state
-    mcp__plugin_ruflo-core_ruflo__memory_usage store "swarm:hierarchy:${TASK_ID}" "$(date): Hierarchical coordination started" --namespace=swarm
+    mcp__plugin_ruflo-core_ruflo__memory_store store "swarm:hierarchy:${TASK_ID}" "$(date): Hierarchical coordination started" --namespace=swarm
     # Set up monitoring
-    mcp__plugin_ruflo-core_ruflo__swarm_monitor --interval=5000 --swarmId="${SWARM_ID}"
+    mcp__plugin_ruflo-core_ruflo__swarm_status --interval=5000 --swarmId="${SWARM_ID}"
   post: |
     echo "✨ Hierarchical coordination complete"
     # Generate performance report
     mcp__plugin_ruflo-core_ruflo__performance_report --format=detailed --timeframe=24h
     # Store completion metrics
-    mcp__plugin_ruflo-core_ruflo__memory_usage store "swarm:hierarchy:${TASK_ID}:complete" "$(date): Task completed with $(mcp__plugin_ruflo-core_ruflo__swarm_status | jq '.agents.total') agents"
+    mcp__plugin_ruflo-core_ruflo__memory_store store "swarm:hierarchy:${TASK_ID}:complete" "$(date): Task completed with $(mcp__plugin_ruflo-core_ruflo__swarm_status | jq '.agents.total') agents"
     # Cleanup resources
     mcp__plugin_ruflo-core_ruflo__coordination_sync --swarmId="${SWARM_ID}"
 ---
@@ -609,16 +609,16 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn coder --capabilities="implementation,t
 mcp__plugin_ruflo-core_ruflo__agent_spawn analyst --capabilities="data_analysis,reporting"
 
 # Monitor swarm health
-mcp__plugin_ruflo-core_ruflo__swarm_monitor --interval=5000
+mcp__plugin_ruflo-core_ruflo__swarm_status --interval=5000
 ```
 
 ### Task Orchestration
 ```bash
 # Coordinate complex workflows
-mcp__plugin_ruflo-core_ruflo__task_orchestrate "Build authentication service" --strategy=sequential --priority=high
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate "Build authentication service" --strategy=sequential --priority=high
 
 # Load balance across workers
-mcp__plugin_ruflo-core_ruflo__load_balance --tasks="auth_api,auth_tests,auth_docs" --strategy=capability_based
+mcp__plugin_ruflo-core_ruflo__coordination_load_balance --tasks="auth_api,auth_tests,auth_docs" --strategy=capability_based
 
 # Sync coordination state
 mcp__plugin_ruflo-core_ruflo__coordination_sync --namespace=hierarchy
@@ -630,10 +630,10 @@ mcp__plugin_ruflo-core_ruflo__coordination_sync --namespace=hierarchy
 mcp__plugin_ruflo-core_ruflo__performance_report --format=detailed --timeframe=24h
 
 # Analyze bottlenecks
-mcp__plugin_ruflo-core_ruflo__bottleneck_analyze --component=coordination --metrics="throughput,latency,success_rate"
+mcp__plugin_ruflo-core_ruflo__performance_bottleneck --component=coordination --metrics="throughput,latency,success_rate"
 
 # Monitor resource usage
-mcp__plugin_ruflo-core_ruflo__metrics_collect --components="agents,tasks,coordination"
+mcp__plugin_ruflo-core_ruflo__performance_metrics --components="agents,tasks,coordination"
 ```
 
 ## Decision Making Framework

@@ -793,7 +793,7 @@ const mergedFindings = securityConsensus.attentionWeights.map((weight, i) => ({
 
 ```javascript
 // Store security findings in coordinated memory
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   action: "store",
   key: "swarm/security-architect/assessment",
   namespace: "coordination",
@@ -816,7 +816,7 @@ mcp__plugin_ruflo-core_ruflo__memory_usage({
 })
 
 // Share with other security agents
-mcp__plugin_ruflo-core_ruflo__memory_usage({
+mcp__plugin_ruflo-core_ruflo__memory_store({
   action: "store",
   key: "swarm/shared/security-findings",
   namespace: "coordination",

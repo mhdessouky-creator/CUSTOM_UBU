@@ -15,7 +15,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({
 })
 
 // Orchestrate development task
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "build feature X",
   "strategy": "parallel",
   "priority": "high"
@@ -75,12 +75,12 @@ mcp__plugin_ruflo-core_ruflo__swarm_status({
 })
 
 // Monitor agent performance
-mcp__plugin_ruflo-core_ruflo__agent_metrics({
+mcp__plugin_ruflo-core_ruflo__agent_health({
   "agentId": "architect-001"
 })
 
 // Real-time monitoring
-mcp__plugin_ruflo-core_ruflo__swarm_monitor({
+mcp__plugin_ruflo-core_ruflo__swarm_status({
   "swarmId": "development-swarm",
   "interval": 5000
 })
@@ -89,7 +89,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_monitor({
 ## Error Handling
 ```javascript
 // Enable fault tolerance
-mcp__plugin_ruflo-core_ruflo__daa_fault_tolerance({
+mcp__plugin_ruflo-core_ruflo__agent_health({
   "agentId": "all",
   "strategy": "auto-recovery"
 })

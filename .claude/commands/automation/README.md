@@ -4,6 +4,6 @@ Commands for automation operations in Claude Flow.
 
 ## Available Commands
 
-- [auto-agent](./auto-agent.md)
-- [smart-spawn](./smart-spawn.md)
-- [workflow-select](./workflow-select.md)
+- [self-healing](./self-healing.md)
+- [session-memory](./session-memory.md)
+- [smart-agents](./smart-agents.md)

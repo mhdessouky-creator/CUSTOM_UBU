@@ -15,7 +15,7 @@ mcp__plugin_ruflo-core_ruflo__swarm_init({
 })
 
 // Orchestrate maintenance task
-mcp__plugin_ruflo-core_ruflo__task_orchestrate({
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate({
   "task": "update dependencies",
   "strategy": "sequential",
   "priority": "medium",
@@ -61,18 +61,18 @@ mcp__plugin_ruflo-core_ruflo__agent_spawn({
 ### Backup and Recovery
 ```javascript
 // Create system backup
-mcp__plugin_ruflo-core_ruflo__backup_create({
+mcp__plugin_ruflo-core_ruflo__memory_export({
   "components": ["code", "config", "dependencies"],
   "destination": "./backups/maintenance-" + Date.now()
 })
 
 // Create state snapshot
-mcp__plugin_ruflo-core_ruflo__state_snapshot({
+mcp__plugin_ruflo-core_ruflo__session_save({
   "name": "pre-maintenance-" + Date.now()
 })
 
 // Enable fault tolerance
-mcp__plugin_ruflo-core_ruflo__daa_fault_tolerance({
+mcp__plugin_ruflo-core_ruflo__agent_health({
   "agentId": "all",
   "strategy": "checkpoint-recovery"
 })
@@ -81,7 +81,7 @@ mcp__plugin_ruflo-core_ruflo__daa_fault_tolerance({
 ### Security Scanning
 ```javascript
 // Run security scan
-mcp__plugin_ruflo-core_ruflo__security_scan({
+mcp__plugin_ruflo-core_ruflo__aidefence_scan({
   "target": "./",
   "depth": "comprehensive"
 })
@@ -90,12 +90,12 @@ mcp__plugin_ruflo-core_ruflo__security_scan({
 ### Monitoring
 ```javascript
 // Health check before/after
-mcp__plugin_ruflo-core_ruflo__health_check({
+mcp__plugin_ruflo-core_ruflo__system_health({
   "components": ["dependencies", "tests", "build"]
 })
 
 // Monitor maintenance progress
-mcp__plugin_ruflo-core_ruflo__swarm_monitor({
+mcp__plugin_ruflo-core_ruflo__swarm_status({
   "swarmId": "maintenance-swarm",
   "interval": 3000
 })

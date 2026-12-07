@@ -355,27 +355,8 @@ class CircuitBreaker {
 # Initialize load balancer
 ruflo agent spawn load-balancer --type coordinator
 
-# Start load balancing
-ruflo load-balance --swarm-id <id> --strategy adaptive
-
-# Monitor load distribution
-ruflo agent-metrics --type load-balancer
-
-# Adjust balancing parameters
-ruflo config-manage --action update --config '{"stealThreshold": 5, "agingBoost": 10}'
 ```
 
-### Performance Monitoring
-```bash
-# Real-time load monitoring
-ruflo performance-report --format detailed
-
-# Bottleneck analysis
-ruflo bottleneck-analyze --component swarm-coordination
-
-# Resource utilization tracking
-ruflo metrics-collect --components ["load-balancer", "task-queue"]
-```
 
 ## Integration Points
 

@@ -5,7 +5,7 @@ Execute pre-task preparations and context loading.
 ## Usage
 
 ```bash
-ruflo hook pre-task [options]
+ruflo hooks pre-task [options]
 ```
 
 ## Options
@@ -21,25 +21,25 @@ ruflo hook pre-task [options]
 ### Basic pre-task hook
 
 ```bash
-ruflo hook pre-task --description "Implement user authentication"
+ruflo hooks pre-task --description "Implement user authentication"
 ```
 
 ### With memory loading
 
 ```bash
-ruflo hook pre-task -d "Continue API development" --load-memory
+ruflo hooks pre-task -d "Continue API development" --load-memory
 ```
 
 ### Manual agent control
 
 ```bash
-ruflo hook pre-task -d "Debug issue #123" --auto-spawn-agents false
+ruflo hooks pre-task -d "Debug issue #123" --auto-spawn-agents false
 ```
 
 ### Full optimization
 
 ```bash
-ruflo hook pre-task -d "Refactor codebase" --optimize-topology --estimate-complexity
+ruflo hooks pre-task -d "Refactor codebase" --optimize-topology --estimate-complexity
 ```
 
 ## Features
@@ -85,7 +85,7 @@ Manual usage in agents:
 
 ```bash
 # In agent coordination
-ruflo hook pre-task --description "Your task here"
+ruflo hooks pre-task --description "Your task here"
 ```
 
 ## Output

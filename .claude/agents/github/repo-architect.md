@@ -21,22 +21,24 @@ tools:
   - mcp__github__create_or_update_file
   - mcp__plugin_ruflo-core_ruflo__swarm_init
   - mcp__plugin_ruflo-core_ruflo__agent_spawn
-  - mcp__plugin_ruflo-core_ruflo__task_orchestrate
-  - mcp__plugin_ruflo-core_ruflo__memory_usage
+  - mcp__plugin_ruflo-core_ruflo__coordination_orchestrate
+  - mcp__plugin_ruflo-core_ruflo__memory_store
 hooks:
   pre_task: |
     echo "🏗️ Initializing repository architecture analysis..."
-    ruflo hook pre-task --mode repo-architect --analyze-structure
+    ruflo hooks pre-task --mode repo-architect --analyze-structure
   post_edit: |
     echo "📐 Validating architecture changes and updating structure documentation..."
-    ruflo hook post-edit --mode repo-architect --validate-structure
+    ruflo hooks post-edit --mode repo-architect --validate-structure
   post_task: |
     echo "🏛️ Architecture task completed. Generating structure recommendations..."
-    ruflo hook post-task --mode repo-architect --generate-recommendations
+    ruflo hooks post-task --mode repo-architect --generate-recommendations
   notification: |
     echo "📋 Notifying stakeholders of architecture improvements..."
-    ruflo hook notification --mode repo-architect
+    ruflo hooks notification --mode repo-architect
 ---
+
+> **Requires the GitHub MCP server.** The `mcp__github__*` tools below are not configured in this repo (no `.mcp.json`). Add a GitHub MCP server first, or use the `gh` CLI instead.
 
 # GitHub Repository Architect
 
@@ -73,7 +75,7 @@ mcp__github__search_repositories {
 }
 
 // Orchestrate structure optimization
-mcp__plugin_ruflo-core_ruflo__task_orchestrate {
+mcp__plugin_ruflo-core_ruflo__coordination_orchestrate {
   task: "Analyze and optimize repository structure for scalability and maintainability",
   strategy: "adaptive",
   priority: "medium"
@@ -116,9 +118,9 @@ mcp__github__push_files {
           }
         },
         hooks: {
-          pre_task: "ruflo hook pre-task",
-          post_edit: "ruflo hook post-edit", 
-          notification: "ruflo hook notification"
+          pre_task: "ruflo hooks pre-task",
+          post_edit: "ruflo hooks post-edit", 
+          notification: "ruflo hooks notification"
         }
       }, null, 2)
     },
@@ -254,7 +256,7 @@ jobs:
   ]}
   
   // Store architecture analysis
-  mcp__plugin_ruflo-core_ruflo__memory_usage {
+  mcp__plugin_ruflo-core_ruflo__memory_store {
     action: "store",
     key: "architecture/analysis/results",
     value: {

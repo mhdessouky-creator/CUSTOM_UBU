@@ -24,3 +24,10 @@ node_modules/
 .claude-flow/system/
 .claude-flow/terminals/
 .claude-flow/graph/
+.hive-mind/
+/agentdb.db*
+.claude-flow/*-mod/
+.claude-flow/mods/
+.claude-flow/hive-mind/
+.claude-flow/cost/
+.claude-flow/agents.json

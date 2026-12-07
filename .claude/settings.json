@@ -269,6 +269,8 @@
     "ruflo-mods@ruflo": true,
     "ruflo-agentdb@ruflo": true,
     "ruflo-console@ruflo": true,
-    "ruflo-rag-memory@ruflo": true
+    "ruflo-rag-memory@ruflo": true,
+    "ruflo-knowledge-graph@ruflo": true,
+    "ruflo-intelligence@ruflo": true
   }
 }

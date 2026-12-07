@@ -20,7 +20,7 @@ Claude Code project with the full Ruflo CLI install (`ruflo@3.84.1`, pinned).
 
 Everything starts on its own:
 
-1. **Plugins** load from the `ruflo` marketplace: `ruflo-core`, `ruflo-swarm`, `ruflo-mods`, `ruflo-agentdb`, `ruflo-rag-memory`, `ruflo-console`. Claude Code installs them under `~/.claude/plugins/` from `enabledPlugins` and `extraKnownMarketplaces` in `.claude/settings.json`; nothing is copied into the repo.
+1. **Plugins** load from the `ruflo` marketplace: `ruflo-core`, `ruflo-swarm`, `ruflo-mods`, `ruflo-agentdb`, `ruflo-rag-memory`, `ruflo-console`, `ruflo-knowledge-graph`, `ruflo-intelligence`. Claude Code installs them under `~/.claude/plugins/` from `enabledPlugins` and `extraKnownMarketplaces` in `.claude/settings.json`; nothing is copied into the repo.
 2. **MCP server** `ruflo` comes from `ruflo-core` (tools are named `mcp__plugin_ruflo-core_ruflo__*`). There is no project `.mcp.json`, so the server is not registered twice.
 3. **Hooks** in `.claude/settings.json` run from `.claude/helpers/`. `ruflo-core` adds its own hooks; both share one dedupe key, so each side effect runs once.
 4. **Daemon** starts the first time the Ruflo CLI runs (`claudeFlow.daemon.autoStart`). AI workers are off by default, so it does not spend tokens. It stops itself after 30 minutes idle or 12 hours.

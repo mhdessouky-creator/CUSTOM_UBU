@@ -303,8 +303,8 @@
     "claude-flow"
   ],
   "enabledPlugins": {
-    "ruflo-mods@ruflo": true,
-    "ruflo-console@ruflo": true,
+    "ruflo-mods@ruflo-local": true,
+    "ruflo-console@ruflo-local": true,
     "ruflo-core@ruflo-local": true,
     "ruflo-swarm@ruflo-local": true,
     "ruflo-autopilot@ruflo-local": true,
@@ -334,7 +334,6 @@
     "ruflo-iot-cognitum@ruflo-local": true
   },
   "extraKnownMarketplaces": {
-    "ruflo": { "source": { "source": "github", "repo": "ruvnet/ruflo" } },
     "ruflo-local": { "source": { "source": "directory", "path": "./.plugins" } }
   }
 }
